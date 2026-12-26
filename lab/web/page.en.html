@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>The Paradox of Abundance</title>
+<meta name="description" content="An interactive model: what AI could do to output, wages and jobs in the United States by 2030, and who would get the gain."/>
+
+<style>
+/* include style.css */
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="masthead">
+    <p class="eyebrow"><a href="index.html">live-with-AI</a> &nbsp;·&nbsp; spin-off A &nbsp;·&nbsp; interactive model</p>
+    <h1>The Paradox of Abundance</h1>
+    <p class="thesis">The economy grows <span class="cool">richer</span>. Not <span class="hot">everyone</span> in it does.</p>
+    <div class="plate">
+      <div>MODEL <span>Korinek et al. 2026</span></div>
+      <div>COUNTRY <span>United States</span></div>
+      <div>HORIZON <span>2030</span></div>
+      <div>STATUS <span>scenarios, not a forecast</span></div>
+    </div>
+  </header>
+
+  <div class="controls">
+    <div class="control">
+      <div class="head"><label for="pace">How fast AI arrives, and how much it disrupts</label><output id="pace-out" for="pace"></output></div>
+      <input type="range" id="pace" min="0" max="2" step="0.05" value="1"/>
+      <div class="ticks">
+        <button type="button" data-control="pace" value="0">modest</button>
+        <button type="button" data-control="pace" value="1">substantial</button>
+        <button type="button" data-control="pace" value="2">extreme</button>
+      </div>
+    </div>
+    <div class="control">
+      <div class="head"><label for="shared">New capital income that everyone shares equally</label><output id="shared-out" for="shared"></output></div>
+      <input type="range" id="shared" min="0" max="100" step="5" value="0"/>
+      <div class="ticks">
+        <button type="button" data-control="shared" value="0">nothing: it follows today’s wealth</button>
+        <button type="button" data-control="shared" value="1">all of it</button>
+      </div>
+    </div>
+  </div>
+
+  <noscript><p class="problem" style="margin-top:28px">This page calculates in your browser and needs JavaScript for that.</p></noscript>
+
+  <div class="rail-layout">
+    <div class="rail"><p class="rail-label"><b>01</b> The economy</p></div>
+    <section>
+      <p class="problem" id="problem" role="status" hidden>The model finds no equilibrium at these assumptions. The figures still show the last setting that worked.</p>
+      <h2>What the technology does</h2>
+      <p class="lead live" id="readout" aria-live="polite"></p>
+      <p>The essay argues that two things decide which future we get: how fast machine capability
+        climbs, and who holds it. The first slider moves the first of these. It runs through the
+        three scenarios that Anton Korinek, Charles Jones and their co-authors published in
+        September 2026.</p>
+
+      <figure>
+        <p class="fig-title">One technology, two groups of workers</p>
+        <p class="fig-sub">United States, 2025 to 2030. The first three panels share one scale: percent above or below the path without AI. Orange is your setting; grey lines are the published scenarios.</p>
+        <div class="panels">
+          <div class="panel"><h4>Economic output</h4><p>% against no AI</p><div id="panel-gdp"></div></div>
+          <div class="panel"><h4>Pay in office and knowledge work</h4><p>% against no AI</p><div id="panel-wage_C"></div></div>
+          <div class="panel"><h4>Pay in all other work</h4><p>% against no AI</p><div id="panel-wage_N"></div></div>
+          <div class="panel"><h4>Office and knowledge workers without a job</h4><p>% of the group, own scale</p><div id="panel-jobless"></div></div>
+        </div>
+        <details><summary>Table: the start of 2030</summary><div class="scroll" id="table-paths"></div></details>
+        <figcaption>“Office and knowledge work” is the paper’s group of <em>cognitive occupations</em>:
+          management, professional, sales and office jobs, 62 percent of all employment. Teachers and
+          registered nurses count among them. “All other work” is the trades, care aides, kitchens,
+          transport and production. In the model AI takes over tasks only in the first group.</figcaption>
+      </figure>
+    </section>
+
+    <div class="rail"><p class="rail-label"><b>02</b> The people</p></div>
+    <section>
+      <h2>What reaches a household</h2>
+      <p>The model says how much income there is, not who receives it. So we added the second
+        slider. It takes the capital income that exists only because of AI and asks how much of it
+        goes to everyone in equal parts. The rest goes to the owners of capital, in proportion to
+        what they own today.</p>
+
+      <figure>
+        <p class="fig-title">Income in 2030 against the same household without AI</p>
+        <p class="fig-sub">Pay plus capital income, before taxes and benefits. The dot is your setting. The grey line runs from nothing shared (circle) to everything shared (bar).</p>
+        <div id="households"></div>
+        <details><summary>Table: all six households</summary><div class="scroll" id="table-households"></div></details>
+        <figcaption>Six examples, not a cross-section of the country. Wealth follows the Federal Reserve’s
+          distribution for the second quarter of 2026: a household in the bottom half owns on average
+          5 percent of the mean, one in the next 40 percent owns 72 percent of it, one in the richest
+          percent 32 times the mean. In the model, everyone in a group earns the same.</figcaption>
+      </figure>
+
+      <h3>The catch</h3>
+      <p class="live" id="pool"></p>
+      <p>That is why the second slider is a question of ownership more than of taxes. Most of this
+        capital still has to be built, and whoever pays for it expects the return. The figure above
+        does not count what they give up to do so. Nor does it count what happens if sharing makes
+        investment less attractive.</p>
+    </section>
+
+    <div class="rail"><p class="rail-label"><b>03</b> The map</p></div>
+    <section>
+      <h2>Where a household starts to lose</h2>
+      <p>Both sliders together span the essay’s map of futures. Drag the point, or pick another
+        household.</p>
+
+      <figure>
+        <p class="fig-title">Change in income at every combination of pace and sharing</p>
+        <p class="fig-sub">In the orange area the household has less than it would have had without AI. Thin lines connect equal changes in income.</p>
+        <div class="pick"><label for="household">Household</label><select id="household"></select></div>
+        <div class="map" id="map"></div>
+        <p class="verdict live" id="verdict" aria-live="polite"></p>
+        <figcaption>Horizontal: pace, from modest to extreme. Vertical: the shared part of the new capital
+          income, from nothing to all of it. The names are the essay’s. They fit loosely: the essay asks
+          who <em>controls</em> the machines, and this map shows only who receives the income from
+          them. The essay’s two futures of sharp acceleration lie beyond the right edge.</figcaption>
+      </figure>
+    </section>
+
+    <div class="rail"><p class="rail-label"><b>04</b> The assumptions</p></div>
+    <section>
+      <h2>Change them one at a time</h2>
+      <p>Pace bundles several guesses. The values that set the three scenarios apart are assumptions,
+        not measurements; the authors say so themselves. Move one of these and it stays where you put
+        it, whatever the pace. Everything above follows.</p>
+
+      <div class="dials">
+        <div class="dial"><div class="head"><label for="dial-reach">Reach</label><output id="dial-reach-out" for="dial-reach"></output></div>
+          <input type="range" id="dial-reach"/><p>Share of all work tasks that AI can take part in by 2030. Today about 14%.</p></div>
+        <div class="dial"><div class="head"><label for="dial-use">Use</label><output id="dial-use-out" for="dial-use"></output></div>
+          <input type="range" id="dial-use"/><p>Share of those tasks for which it is really used in 2030. Today about 10%.</p></div>
+        <div class="dial"><div class="head"><label for="dial-gain">Speed-up</label><output id="dial-gain-out" for="dial-gain"></output></div>
+          <input type="range" id="dial-gain"/><p>How many times faster a task gets when AI does it.</p></div>
+        <div class="dial"><div class="head"><label for="dial-alone">Automation</label><output id="dial-alone-out" for="dial-alone"></output></div>
+          <input type="range" id="dial-alone"/><p>Share of AI work that needs no human. The rest helps people do their job.</p></div>
+        <div class="dial"><div class="head"><label for="dial-new_tasks">New tasks</label><output id="dial-new_tasks-out" for="dial-new_tasks"></output></div>
+          <input type="range" id="dial-new_tasks"/><p>How much new human work appears for each task automated.</p></div>
+        <div class="dial"><div class="head"><label for="dial-months">Changing occupation</label><output id="dial-months-out" for="dial-months"></output></div>
+          <input type="range" id="dial-months"/><p>How long someone who lost their job needs to find work in the other group.</p></div>
+        <div class="dial"><div class="head"><label for="dial-capital_supply">Supply of capital</label><output id="dial-capital_supply-out" for="dial-capital_supply"></output></div>
+          <input type="range" id="dial-capital_supply"/><p>How readily new capital appears when returns rise. Low: capital stays scarce and its owners gain more.</p></div>
+        <div class="dial"><div class="head"><label for="dial-wage_rigidity">Rigid pay</label><output id="dial-wage_rigidity-out" for="dial-wage_rigidity"></output></div>
+          <input type="range" id="dial-wage_rigidity"/><p>How slowly pay falls when demand falls. High: more people lose their job, fewer take a pay cut.</p></div>
+      </div>
+      <button type="button" class="reset" id="reset">Follow the pace again</button>
+    </section>
+
+    <div class="rail"><p class="rail-label"><b>05</b> The limits</p></div>
+    <section>
+      <h2>What this model cannot tell you</h2>
+      <ul class="limits">
+        <li><strong>It disagrees with the essay on one point.</strong> The essay expects income from work to
+          thin out. In the three published scenarios it does not: even in the extreme one, all pay together
+          is about what it would have been without AI, and average pay per job is 9.7% higher. But the
+          growth goes to capital, and within work, income moves from offices to everyone else. If capital
+          stays scarce, average pay falls too.</li>
+        <li><strong>There are only two kinds of worker.</strong> Whoever changes group earns the other group’s pay
+          at once. In life, people lose years of experience when they change occupation.</li>
+        <li><strong>There are no robots.</strong> Largely for that reason the authors stop in 2030. The gain for the trades
+          and for care depends on machines not learning that work too.</li>
+        <li><strong>There are no taxes, no unemployment benefits and no pensions.</strong> That is why the household
+          without a job stands almost at minus 100%.</li>
+        <li><strong>There are no crises.</strong> If people who fear for their job spend less, things can get worse
+          than shown here.</li>
+        <li><strong>Values between the three scenarios are ours.</strong> We draw a straight line from one to the
+          next. The second slider and the households are ours as well.</li>
+      </ul>
+
+      <footer>
+        <p>Model: A. Korinek, C. I. Jones, S. Sacher, T. Cotter, P. McCrory,
+          <a href="https://www.anthropic.com/institute/econ-scenarios">Economic Scenarios for Transformative AI</a>,
+          The Anthropic Institute, Working Paper 2026-02. The institute belongs to a company that sells AI.</p>
+        <p>Code: based on Alan Lujan’s independent reproduction,
+          <a href="https://github.com/econ-ark/econ-scenarios">econ-ark/econ-scenarios</a>
+          (<a href="https://doi.org/10.5281/zenodo.22839070">DOI</a>, MIT License). Our copy matches the
+          paper’s Tables 3, 5 and 6 to the printed digit;
+          <a href="https://github.com/ccabos/live-with-AI/tree/main/lab">source, additions and tests</a>.</p>
+        <p>Wealth: Federal Reserve,
+          <a href="https://www.federalreserve.gov/releases/z1/dataviz/dfa/">Distributional Financial Accounts</a>,
+          second quarter of 2026, as released on 18 September 2026. Later releases revise these shares.</p>
+        <p><a href="abundance.de.html" hreflang="de">Deutsche Fassung</a> ·
+          <a href="essay-draft.html">The essay</a> · <a href="essay-map.html">The essay in one map</a></p>
+      </footer>
+    </section>
+  </div>
+</div>
+
+<div class="tip" id="tip" aria-hidden="true"></div>
+
+<script type="application/json" id="strings">
+{
+  "percent": "{x}%",
+  "months": "{x} months",
+  "presets": { "modest": "modest", "substantial": "substantial", "extreme": "extreme" },
+  "between": "{a} to {b}",
+  "yours": "your setting",
+  "readout": "In 2030 the economy is {gdp} larger than it would have been without AI. Labor receives {labor} of all income, against 60% before. Of the office and knowledge workers, {jobless} are looking for a job; without AI it would be {before}.",
+  "readout_less": "In 2030 the economy is {gdp} smaller than it would have been without AI. Labor receives {labor} of all income, against 60% before. Of the office and knowledge workers, {jobless} are looking for a job; without AI it would be {before}.",
+  "pool": "At this setting the new capital income amounts to {pool} of the output without AI. Only {existing} of it comes from existing capital that now earns more. The other {fresh} is the return on machines and data centers that would not exist without AI.",
+  "pool_none": "At this setting AI brings no additional capital income. There is nothing to share.",
+  "panels": {
+    "gdp": "Economic output",
+    "wage_C": "Pay in office and knowledge work",
+    "wage_N": "Pay in all other work",
+    "jobless": "Office and knowledge workers without a job"
+  },
+  "panel_label": "{what}, 2025 to 2030. In 2030: your setting {value}; modest {modest}, substantial {substantial}, extreme {extreme}.",
+  "households": {
+    "knowledge_low": ["Office or knowledge work", "bottom half by wealth"],
+    "knowledge_mid": ["Office or knowledge work", "with a home or savings (next 40%)"],
+    "knowledge_out": ["Office or knowledge work, job lost", "bottom half by wealth"],
+    "manual_low": ["Trades, care aide, kitchen, transport", "bottom half by wealth"],
+    "manual_mid": ["Trades, care aide, kitchen, transport", "with a home or savings (next 40%)"],
+    "owner": ["The richest 1%", "with an office job"]
+  },
+  "households_label": "Change in income in 2030 against the same household without AI.",
+  "as_before": "as without AI",
+  "map_label": "Map of pace against sharing for this household: {household}. The sentence below the figure gives the result at your setting.",
+  "breaks_even": "breaks even",
+  "axis_shared": "part of the new capital income that everyone shares equally",
+  "beyond": "sharper acceleration: singleton, wildfire →",
+  "places": { "mundane": "mundane", "feudal": "feudal abundance", "pluralist": "pluralist" },
+  "verdict": {
+    "no_loss": "{household}: {change} at your setting. At this pace the household loses nothing, even if nothing is shared.",
+    "needs": "{household}: {change} at your setting. At this pace {share} of the new capital income has to be shared before the household breaks even.",
+    "never": "{household}: {change} at your setting. At this pace not even sharing all of it makes up for the loss."
+  },
+  "table": {
+    "measure": "Start of 2030",
+    "wage_avg": "Average pay, all work",
+    "jobless_all": "All workers without a job",
+    "labor_share": "Labor’s share of income",
+    "net_return": "Net return on capital per year",
+    "household": "Household",
+    "none": "nothing shared",
+    "all": "everything shared",
+    "break_even": "shared part needed to break even",
+    "no_loss": "none",
+    "never": "not enough at 100%"
+  }
+}
+</script>
+<script>
+/* include model.js */
+</script>
+<script>
+/* include app.js */
+</script>
+</body>
+</html>

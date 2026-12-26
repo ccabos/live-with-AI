@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Das Paradox des Überflusses</title>
+<meta name="description" content="Ein interaktives Modell: was KI bis 2030 mit Wirtschaftsleistung, Löhnen und Arbeitsplätzen in den USA machen könnte und wer den Gewinn bekäme."/>
+
+<style>
+/* include style.css */
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="masthead">
+    <p class="eyebrow"><a href="index.html">live-with-AI</a> &nbsp;·&nbsp; Ableger A &nbsp;·&nbsp; interaktives Modell</p>
+    <h1>Das Paradox des Über&shy;flusses</h1>
+    <p class="thesis">Die Wirtschaft wird <span class="cool">reicher</span>. Nicht <span class="hot">alle</span> in ihr.</p>
+    <div class="plate">
+      <div>MODELL <span>Korinek u. a. 2026</span></div>
+      <div>LAND <span>USA</span></div>
+      <div>HORIZONT <span>2030</span></div>
+      <div>STATUS <span>Szenarien, keine Prognose</span></div>
+    </div>
+  </header>
+
+  <div class="controls">
+    <div class="control">
+      <div class="head"><label for="pace">Wie schnell KI kommt und wie viel sie umwälzt</label><output id="pace-out" for="pace"></output></div>
+      <input type="range" id="pace" min="0" max="2" step="0.05" value="1"/>
+      <div class="ticks">
+        <button type="button" data-control="pace" value="0">moderat</button>
+        <button type="button" data-control="pace" value="1">erheblich</button>
+        <button type="button" data-control="pace" value="2">extrem</button>
+      </div>
+    </div>
+    <div class="control">
+      <div class="head"><label for="shared">Neues Kapitaleinkommen, das alle gleich teilen</label><output id="shared-out" for="shared"></output></div>
+      <input type="range" id="shared" min="0" max="100" step="5" value="0"/>
+      <div class="ticks">
+        <button type="button" data-control="shared" value="0">nichts: es folgt dem Vermögen</button>
+        <button type="button" data-control="shared" value="1">alles</button>
+      </div>
+    </div>
+  </div>
+
+  <noscript><p class="problem" style="margin-top:28px">Diese Seite rechnet in deinem Browser und braucht dafür JavaScript.</p></noscript>
+
+  <div class="rail-layout">
+    <div class="rail"><p class="rail-label"><b>01</b> Die Wirtschaft</p></div>
+    <section>
+      <p class="problem" id="problem" role="status" hidden>Bei diesen Annahmen findet das Modell kein Gleichgewicht. Die Grafiken zeigen noch die letzte Einstellung, die funktioniert hat.</p>
+      <h2>Was die Technik macht</h2>
+      <p class="lead live" id="readout" aria-live="polite"></p>
+      <p>Der Essay sagt: Zwei Dinge entscheiden, welche Zukunft wir bekommen – wie schnell die
+        Fähigkeiten der Maschinen steigen und wer über sie verfügt. Der erste Regler bewegt das erste
+        davon. Er führt durch die drei Szenarien, die Anton Korinek, Charles Jones und ihre
+        Mitautoren im September 2026 veröffentlicht haben.</p>
+
+      <figure>
+        <p class="fig-title">Eine Technik, zwei Gruppen von Beschäftigten</p>
+        <p class="fig-sub">USA, 2025 bis 2030. Die ersten drei Felder haben denselben Maßstab: Prozent über oder unter dem Verlauf ohne KI. Orange ist deine Einstellung, grau sind die veröffentlichten Szenarien.</p>
+        <div class="panels">
+          <div class="panel"><h4>Wirtschaftsleistung</h4><p>% gegenüber ohne KI</p><div id="panel-gdp"></div></div>
+          <div class="panel"><h4>Lohn in Büro- und Wissensberufen</h4><p>% gegenüber ohne KI</p><div id="panel-wage_C"></div></div>
+          <div class="panel"><h4>Lohn in allen anderen Berufen</h4><p>% gegenüber ohne KI</p><div id="panel-wage_N"></div></div>
+          <div class="panel"><h4>Büro- und Wissensberufe: ohne Stelle</h4><p>% der Gruppe, eigener Maßstab</p><div id="panel-jobless"></div></div>
+        </div>
+        <details><summary>Tabelle: Anfang 2030</summary><div class="scroll" id="table-paths"></div></details>
+        <figcaption>„Büro- und Wissensberufe“ sind im Paper die <em>cognitive occupations</em>: Leitung,
+          Fachberufe, Verkauf und Büro, zusammen 62 Prozent aller Beschäftigten. Auch Lehrkräfte und
+          examinierte Pflegekräfte zählen dazu. „Alle anderen Berufe“ sind Handwerk, Pflegehilfe, Küche,
+          Transport und Produktion. KI übernimmt im Modell nur Aufgaben der ersten Gruppe.</figcaption>
+      </figure>
+    </section>
+
+    <div class="rail"><p class="rail-label"><b>02</b> Die Menschen</p></div>
+    <section>
+      <h2>Was in einem Haushalt ankommt</h2>
+      <p>Das Modell sagt, wie viel Einkommen entsteht, aber nicht, wer es bekommt. Deshalb haben wir den
+        zweiten Regler ergänzt. Er nimmt das Kapitaleinkommen, das es nur wegen der KI gibt, und fragt,
+        wie viel davon alle zu gleichen Teilen erhalten. Der Rest geht an die Eigentümer des Kapitals,
+        im Verhältnis zu dem, was sie heute besitzen.</p>
+
+      <figure>
+        <p class="fig-title">Einkommen 2030, verglichen mit demselben Haushalt ohne KI</p>
+        <p class="fig-sub">Lohn plus Kapitaleinkommen, vor Steuern und Sozialleistungen. Der Punkt ist deine Einstellung. Die graue Linie reicht von „nichts geteilt“ (Kreis) bis „alles geteilt“ (Strich).</p>
+        <div id="households"></div>
+        <details><summary>Tabelle: alle sechs Haushalte</summary><div class="scroll" id="table-households"></div></details>
+        <figcaption>Sechs Beispiele, kein Querschnitt des Landes. Das Vermögen folgt der Verteilung, die die
+          US-Notenbank für das zweite Quartal 2026 ausweist: Ein Haushalt aus der ärmeren Hälfte besitzt im
+          Schnitt 5 Prozent des Durchschnitts, einer aus den nächsten 40 Prozent 72 Prozent davon, einer aus
+          dem reichsten Prozent das 32-Fache. Innerhalb einer Gruppe verdienen im Modell alle gleich.</figcaption>
+      </figure>
+
+      <h3>Der Haken</h3>
+      <p class="live" id="pool"></p>
+      <p>Deshalb geht es beim zweiten Regler mehr um Eigentum als um Steuern. Der größte Teil dieses
+        Kapitals muss erst entstehen, und wer es bezahlt, erwartet den Ertrag. Worauf diese Menschen dafür
+        verzichten, zählt die Grafik nicht mit. Sie zählt auch nicht mit, was passiert, wenn sich
+        Investieren durch das Teilen weniger lohnt.</p>
+    </section>
+
+    <div class="rail"><p class="rail-label"><b>03</b> Die Karte</p></div>
+    <section>
+      <h2>Wo ein Haushalt anfängt zu verlieren</h2>
+      <p>Beide Regler zusammen spannen die Karte der Zukünfte aus dem Essay auf. Zieh den Punkt oder
+        wähle einen anderen Haushalt.</p>
+
+      <figure>
+        <p class="fig-title">Änderung des Einkommens bei jeder Kombination aus Tempo und Teilen</p>
+        <p class="fig-sub">Im orangen Bereich hat der Haushalt weniger, als er ohne KI hätte. Dünne Linien verbinden gleiche Änderungen.</p>
+        <div class="pick"><label for="household">Haushalt</label><select id="household"></select></div>
+        <div class="map" id="map"></div>
+        <p class="verdict live" id="verdict" aria-live="polite"></p>
+        <figcaption>Waagerecht: das Tempo, von moderat bis extrem. Senkrecht: der geteilte Teil des neuen
+          Kapitaleinkommens, von nichts bis alles. Die Namen stammen aus dem Essay und passen nur ungefähr:
+          Der Essay fragt, wer die Maschinen <em>kontrolliert</em>, diese Karte zeigt nur, wer das Einkommen
+          aus ihnen bekommt. Die beiden Zukünfte mit scharfer Beschleunigung liegen jenseits des rechten
+          Rands.</figcaption>
+      </figure>
+    </section>
+
+    <div class="rail"><p class="rail-label"><b>04</b> Die Annahmen</p></div>
+    <section>
+      <h2>Einzeln verstellen</h2>
+      <p>Im Tempo stecken mehrere Vermutungen. Die Werte, in denen sich die drei Szenarien unterscheiden,
+        sind Annahmen, keine Messungen; das schreiben die Autoren selbst. Verstellst du eine davon, bleibt
+        sie dort, egal welches Tempo du wählst. Alle Grafiken oben rechnen mit.</p>
+
+      <div class="dials">
+        <div class="dial"><div class="head"><label for="dial-reach">Reichweite</label><output id="dial-reach-out" for="dial-reach"></output></div>
+          <input type="range" id="dial-reach"/><p>Anteil aller Arbeitsaufgaben, bei denen KI 2030 mitarbeiten kann. Heute rund 14&nbsp;%.</p></div>
+        <div class="dial"><div class="head"><label for="dial-use">Nutzung</label><output id="dial-use-out" for="dial-use"></output></div>
+          <input type="range" id="dial-use"/><p>Anteil dieser Aufgaben, für die sie 2030 wirklich genutzt wird. Heute rund 10&nbsp;%.</p></div>
+        <div class="dial"><div class="head"><label for="dial-gain">Tempogewinn</label><output id="dial-gain-out" for="dial-gain"></output></div>
+          <input type="range" id="dial-gain"/><p>Um wie viel schneller eine Aufgabe mit KI erledigt ist.</p></div>
+        <div class="dial"><div class="head"><label for="dial-alone">Automatisierung</label><output id="dial-alone-out" for="dial-alone"></output></div>
+          <input type="range" id="dial-alone"/><p>Anteil der KI-Arbeit, der ohne Menschen läuft. Der Rest hilft Menschen bei ihrer Arbeit.</p></div>
+        <div class="dial"><div class="head"><label for="dial-new_tasks">Neue Aufgaben</label><output id="dial-new_tasks-out" for="dial-new_tasks"></output></div>
+          <input type="range" id="dial-new_tasks"/><p>Wie viel neue menschliche Arbeit je automatisierter Aufgabe entsteht.</p></div>
+        <div class="dial"><div class="head"><label for="dial-months">Berufswechsel</label><output id="dial-months-out" for="dial-months"></output></div>
+          <input type="range" id="dial-months"/><p>Wie lange jemand nach dem Verlust der Stelle braucht, um in der anderen Gruppe Arbeit zu finden.</p></div>
+        <div class="dial"><div class="head"><label for="dial-capital_supply">Kapitalangebot</label><output id="dial-capital_supply-out" for="dial-capital_supply"></output></div>
+          <input type="range" id="dial-capital_supply"/><p>Wie leicht neues Kapital entsteht, wenn die Rendite steigt. Niedrig: Kapital bleibt knapp, seine Eigentümer gewinnen mehr.</p></div>
+        <div class="dial"><div class="head"><label for="dial-wage_rigidity">Starre Löhne</label><output id="dial-wage_rigidity-out" for="dial-wage_rigidity"></output></div>
+          <input type="range" id="dial-wage_rigidity"/><p>Wie langsam Löhne sinken, wenn die Nachfrage sinkt. Hoch: Mehr Menschen verlieren die Stelle, weniger verdienen schlechter.</p></div>
+      </div>
+      <button type="button" class="reset" id="reset">Wieder dem Tempo folgen</button>
+    </section>
+
+    <div class="rail"><p class="rail-label"><b>05</b> Die Grenzen</p></div>
+    <section>
+      <h2>Was dieses Modell nicht sagen kann</h2>
+      <ul class="limits">
+        <li><strong>In einem Punkt widerspricht es dem Essay.</strong> Der Essay erwartet, dass das Einkommen aus
+          Arbeit dünner wird. In den drei veröffentlichten Szenarien geschieht das nicht: Selbst im extremen
+          sind alle Löhne zusammen etwa so hoch wie ohne KI, und der Durchschnittslohn je Stelle liegt 9,7&nbsp;%
+          höher. Aber der Zuwachs geht ans Kapital, und innerhalb der Arbeit wandert Einkommen aus den Büros
+          zu allen anderen. Bleibt Kapital knapp, sinkt auch der Durchschnittslohn.</li>
+        <li><strong>Es gibt nur zwei Arten von Beschäftigten.</strong> Wer die Gruppe wechselt, verdient sofort so
+          viel wie die anderen dort. Im Leben verlieren Menschen beim Berufswechsel Jahre an Erfahrung.</li>
+        <li><strong>Es gibt keine Roboter.</strong> Vor allem deshalb hören die Autoren 2030 auf. Der Gewinn für
+          Handwerk und Pflegehilfe hängt daran, dass Maschinen diese Arbeit nicht auch noch lernen.</li>
+        <li><strong>Es gibt keine Steuern, kein Arbeitslosengeld und keine Renten.</strong> Darum steht der Haushalt
+          ohne Stelle fast bei minus 100&nbsp;%.</li>
+        <li><strong>Es gibt keine Krisen.</strong> Wenn Menschen aus Angst um ihre Stelle weniger ausgeben, kann es
+          schlimmer kommen als hier gezeigt.</li>
+        <li><strong>Werte zwischen den drei Szenarien stammen von uns.</strong> Wir ziehen eine gerade Linie vom
+          einen zum nächsten. Auch der zweite Regler und die Haushalte sind unsere Ergänzung.</li>
+      </ul>
+
+      <footer>
+        <p>Modell: A. Korinek, C. I. Jones, S. Sacher, T. Cotter, P. McCrory,
+          <a href="https://www.anthropic.com/institute/econ-scenarios">Economic Scenarios for Transformative AI</a>,
+          The Anthropic Institute, Working Paper 2026-02. Das Institut gehört zu einem Unternehmen, das KI
+          verkauft.</p>
+        <p>Code: auf Grundlage der unabhängigen Nachrechnung von Alan Lujan,
+          <a href="https://github.com/econ-ark/econ-scenarios">econ-ark/econ-scenarios</a>
+          (<a href="https://doi.org/10.5281/zenodo.22839070">DOI</a>, MIT-Lizenz). Unsere Kopie trifft die
+          Tabellen 3, 5 und 6 des Papers auf die gedruckte Stelle genau;
+          <a href="https://github.com/ccabos/live-with-AI/tree/main/lab">Quelltext, Ergänzungen und Tests</a>.</p>
+        <p>Vermögen: Federal Reserve,
+          <a href="https://www.federalreserve.gov/releases/z1/dataviz/dfa/">Distributional Financial Accounts</a>,
+          zweites Quartal 2026, Stand 18. September 2026. Spätere Veröffentlichungen korrigieren diese Anteile.</p>
+        <p><a href="abundance.html" hreflang="en">English version</a> ·
+          <a href="essay-draft.de.html">Der Essay</a> · <a href="essay-map.de.html">Der Essay auf einer Karte</a></p>
+      </footer>
+    </section>
+  </div>
+</div>
+
+<div class="tip" id="tip" aria-hidden="true"></div>
+
+<script type="application/json" id="strings">
+{
+  "percent": "{x}\u00a0%",
+  "months": "{x} Monate",
+  "presets": { "modest": "moderat", "substantial": "erheblich", "extreme": "extrem" },
+  "between": "{a} bis {b}",
+  "yours": "deine Einstellung",
+  "readout": "2030 ist die Wirtschaftsleistung {gdp} höher, als sie ohne KI wäre. Von allem Einkommen gehen {labor} an die Arbeit, vorher waren es 60\u00a0%. In den Büro- und Wissensberufen suchen {jobless} eine Stelle; ohne KI wären es {before}.",
+  "readout_less": "2030 ist die Wirtschaftsleistung {gdp} niedriger, als sie ohne KI wäre. Von allem Einkommen gehen {labor} an die Arbeit, vorher waren es 60\u00a0%. In den Büro- und Wissensberufen suchen {jobless} eine Stelle; ohne KI wären es {before}.",
+  "pool": "Bei dieser Einstellung macht das neue Kapitaleinkommen {pool} der Wirtschaftsleistung ohne KI aus. Nur {existing} davon stammen aus vorhandenem Kapital, das jetzt mehr abwirft. Die übrigen {fresh} sind der Ertrag von Maschinen und Rechenzentren, die es ohne KI nicht gäbe.",
+  "pool_none": "Bei dieser Einstellung bringt KI kein zusätzliches Kapitaleinkommen. Es gibt nichts zu teilen.",
+  "panels": {
+    "gdp": "Wirtschaftsleistung",
+    "wage_C": "Lohn in Büro- und Wissensberufen",
+    "wage_N": "Lohn in allen anderen Berufen",
+    "jobless": "Büro- und Wissensberufe: ohne Stelle"
+  },
+  "panel_label": "{what}, 2025 bis 2030. Im Jahr 2030: deine Einstellung {value}; moderat {modest}, erheblich {substantial}, extrem {extreme}.",
+  "households": {
+    "knowledge_low": ["Büro- oder Wissensberuf", "ärmere Hälfte nach Vermögen"],
+    "knowledge_mid": ["Büro- oder Wissensberuf", "mit Haus oder Erspartem (nächste 40\u00a0%)"],
+    "knowledge_out": ["Büro- oder Wissensberuf, Stelle verloren", "ärmere Hälfte nach Vermögen"],
+    "manual_low": ["Handwerk, Pflegehilfe, Küche, Transport", "ärmere Hälfte nach Vermögen"],
+    "manual_mid": ["Handwerk, Pflegehilfe, Küche, Transport", "mit Haus oder Erspartem (nächste 40\u00a0%)"],
+    "owner": ["Das reichste 1\u00a0%", "mit Büroberuf"]
+  },
+  "households_label": "Änderung des Einkommens 2030 gegenüber demselben Haushalt ohne KI.",
+  "as_before": "wie ohne KI",
+  "map_label": "Karte aus Tempo und Teilen für diesen Haushalt: {household}. Der Satz unter der Grafik nennt das Ergebnis deiner Einstellung.",
+  "breaks_even": "kein Verlust ab hier",
+  "axis_shared": "Teil des neuen Kapitaleinkommens, den alle gleich teilen",
+  "beyond": "schärfere Beschleunigung: Singleton, Flächenbrand →",
+  "places": { "mundane": "gewöhnlich", "feudal": "feudaler Überfluss", "pluralist": "pluralistisch" },
+  "verdict": {
+    "no_loss": "{household}: {change} bei deiner Einstellung. Bei diesem Tempo verliert der Haushalt nichts, auch wenn nichts geteilt wird.",
+    "needs": "{household}: {change} bei deiner Einstellung. Bei diesem Tempo müssen {share} des neuen Kapitaleinkommens geteilt werden, damit der Haushalt nichts verliert.",
+    "never": "{household}: {change} bei deiner Einstellung. Bei diesem Tempo gleicht nicht einmal vollständiges Teilen den Verlust aus."
+  },
+  "table": {
+    "measure": "Anfang 2030",
+    "wage_avg": "Durchschnittslohn, alle Berufe",
+    "jobless_all": "Alle Beschäftigten: ohne Stelle",
+    "labor_share": "Anteil der Arbeit am Einkommen",
+    "net_return": "Nettorendite des Kapitals pro Jahr",
+    "household": "Haushalt",
+    "none": "nichts geteilt",
+    "all": "alles geteilt",
+    "break_even": "nötiger geteilter Teil",
+    "no_loss": "keiner",
+    "never": "100\u00a0% reichen nicht"
+  }
+}
+</script>
+<script>
+/* include model.js */
+</script>
+<script>
+/* include app.js */
+</script>
+</body>
+</html>

@@ -20,17 +20,20 @@ The site renders everything as web pages: **https://ccabos.github.io/live-with-A
 | The Machines Will Be Smarter. The Question Is Whether We'll Be Wise. | [`op-ed.md`](op-ed.md) | The same argument at op-ed length |
 | More Code, Not Fewer Coders | [`software-developers.md`](software-developers.md) | Spin-off J: why cheap AI code multiplies developers rather than replacing them (Jevons's paradox) — and what the expansion costs the people it rewards |
 | The Attention Bottleneck | [`attention-bottleneck.html`](attention-bottleneck.html) | Infographic for spin-off K: capability got cheap, attention didn't |
+| The Paradox of Abundance | [`abundance.html`](abundance.html) | Interactive model for spin-off A: output, pay and jobs by 2030, and who gets the gain |
 | The essay, in one map | [`essay-map.html`](essay-map.html) | Infographic of the whole essay's argument |
 
 Everything exists in both languages: essays as `*.de.md`, infographics as `*.de.html`
-(*Der Aufmerksamkeitsengpass*, *Fähigkeit. Wert. Würde.*), each linked from its counterpart.
+(*Der Aufmerksamkeitsengpass*, *Fähigkeit. Wert. Würde.*, *Das Paradox des Überflusses*), each
+linked from its counterpart.
 
 ## Working material
 
 [`essay-outline.md`](essay-outline.md) / [`essay-outline.de.md`](essay-outline.de.md) are the
 scaffolding, not a finished piece: the section-by-section argument, a credibility checklist,
 and a lettered catalogue of possible follow-up articles (A–K) with their argument spines as
-Mermaid flowcharts. Spin-offs J and K are written; the rest are candidates.
+Mermaid flowcharts. Spin-offs J and K are written; A has its interactive model but no text
+yet; the rest are candidates.
 
 ## How the site is built
 
@@ -38,3 +41,7 @@ GitHub Pages with Jekyll. The Markdown files are the single source of truth;
 [`_layouts/default.html`](_layouts/default.html) renders them as reading pages and renders the
 outline's Mermaid diagrams client-side. The two infographics are standalone, self-contained
 HTML — no build step, no external assets beyond the Mermaid library on outline pages.
+
+The interactive model is self-contained too, but built: [`lab/`](lab/) holds the economic model, our
+additions, the tests and the page sources, and `python3 lab/build.py` writes `abundance.html` and
+`abundance.de.html`. `lab/` itself is not part of the site.

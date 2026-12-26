@@ -1,0 +1,1468 @@
+<!doctype html>
+<!-- Built by lab/build.py from lab/web/page.de.html. Edit that file, not this one. -->
+<html lang="de">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Das Paradox des Überflusses</title>
+<meta name="description" content="Ein interaktives Modell: was KI bis 2030 mit Wirtschaftsleistung, Löhnen und Arbeitsplätzen in den USA machen könnte und wer den Gewinn bekäme."/>
+
+<style>
+  :root {
+    color-scheme: light;
+    --ground:    #EAEDEC;
+    --surface:   #F7F8F7;
+    --sunken:    #E1E5E4;
+    --ink:       #141A18;
+    --ink-2:     #4E5754;
+    --muted:     #6A7471;
+    --rule:      #C9CFCD;
+    --hairline:  #D8DDDB;
+    --ghost:     #A9B2AF;
+    --steel:     #0086A8;
+    --ember:     #D2551F;
+    --steel-wash: rgba(0,134,168,0.10);
+    --ember-wash: rgba(210,85,31,0.14);
+
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --mono: ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", Menlo, Consolas, monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --ground:    #141918;
+      --surface:   #1C2322;
+      --sunken:    #101514;
+      --ink:       #EDF0EE;
+      --ink-2:     #A7B2AE;
+      --muted:     #8B9693;
+      --rule:      #333D3B;
+      --hairline:  #2A3433;
+      --ghost:     #5C6865;
+      --steel:     #1B9DB7;
+      --ember:     #DE6630;
+      --steel-wash: rgba(27,157,183,0.14);
+      --ember-wash: rgba(222,102,48,0.20);
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --ground:    #141918;
+    --surface:   #1C2322;
+    --sunken:    #101514;
+    --ink:       #EDF0EE;
+    --ink-2:     #A7B2AE;
+    --muted:     #8B9693;
+    --rule:      #333D3B;
+    --hairline:  #2A3433;
+    --ghost:     #5C6865;
+    --steel:     #1B9DB7;
+    --ember:     #DE6630;
+    --steel-wash: rgba(27,157,183,0.14);
+    --ember-wash: rgba(222,102,48,0.20);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0 20px 96px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+
+  /* ---------- measurement rail ---------- */
+  .rail-layout { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 0 32px; }
+  .rail { position: relative; border-right: 1px solid var(--rule); padding-top: 6px; }
+  .rail::before {
+    content: "";
+    position: absolute;
+    top: 0; bottom: 0; right: -1px;
+    width: 9px;
+    background-image: repeating-linear-gradient(to bottom, var(--hairline) 0 1px, transparent 1px 14px);
+  }
+  .rail-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-align: right;
+    padding-right: 18px;
+    margin-top: 56px;
+  }
+  .rail-label b { display: block; color: var(--ember); font-weight: 700; font-size: 12px; margin-bottom: 3px; }
+
+  section { padding: 56px 0; border-top: 1px solid var(--hairline); }
+  section:first-of-type { border-top: 0; }
+
+  /* ---------- type ---------- */
+  h1, h2, h3 { text-wrap: balance; margin: 0; font-family: var(--serif); font-weight: 400; }
+  h1 {
+    font-size: clamp(38px, 6.2vw, 66px);
+    line-height: 1.04;
+    letter-spacing: -0.015em;
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+  h2 { font-size: clamp(25px, 3.2vw, 34px); line-height: 1.2; letter-spacing: -0.01em; margin-bottom: 14px; }
+  h3 { font-size: 20px; line-height: 1.3; margin: 32px 0 8px; }
+  p { margin: 0 0 16px; max-width: 66ch; color: var(--ink-2); }
+  p.lead { font-family: var(--serif); font-size: clamp(19px, 2.1vw, 22px); line-height: 1.5; color: var(--ink); }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 18px;
+  }
+  .eyebrow a { color: inherit; }
+  em { font-style: italic; }
+  strong { color: var(--ink); font-weight: 600; }
+  a { color: var(--ink); text-decoration-color: var(--rule); text-underline-offset: 3px; }
+  a:hover { color: var(--ember); text-decoration-color: var(--ember); }
+  :focus-visible { outline: 2px solid var(--ember); outline-offset: 2px; }
+  .live { font-variant-numeric: tabular-nums; }
+
+  /* ---------- masthead ---------- */
+  .masthead { padding-top: 64px; padding-bottom: 40px; }
+  .thesis {
+    font-family: var(--serif);
+    font-size: clamp(28px, 4.4vw, 46px);
+    line-height: 1.16;
+    letter-spacing: -0.015em;
+    margin: 34px 0 0;
+    max-width: 22ch;
+    color: var(--ink);
+  }
+  .thesis .hot { color: var(--ember); font-style: italic; }
+  .thesis .cool { color: var(--steel); font-style: italic; }
+  .plate {
+    display: flex;
+    flex-wrap: wrap;
+    border: 1px solid var(--rule);
+    background: var(--surface);
+    margin: 40px 0 0;
+    font-family: var(--mono);
+    font-size: 11px;
+  }
+  .plate div { padding: 9px 16px; border-right: 1px solid var(--hairline); color: var(--muted); letter-spacing: 0.06em; }
+  .plate div:last-child { border-right: 0; }
+  .plate span { color: var(--ink); }
+
+  /* ---------- the two controls ---------- */
+  .controls {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 44px;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    padding: 14px 22px 10px;
+  }
+  .control label, .dial label { display: block; font-size: 14px; line-height: 1.35; color: var(--ink); }
+  .control .head { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; }
+  output {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 24px;
+    margin: 0;
+    background: none;
+    cursor: pointer;
+  }
+  input[type="range"]::-webkit-slider-runnable-track { height: 2px; background: var(--ghost); }
+  input[type="range"]::-moz-range-track { height: 2px; background: var(--ghost); }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px; height: 18px;
+    margin-top: -8px;
+    border-radius: 50%;
+    border: 2px solid var(--surface);
+    background: var(--ink);
+  }
+  input[type="range"]::-moz-range-thumb {
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    border: 2px solid var(--surface);
+    background: var(--ink);
+  }
+  input[type="range"]:focus-visible { outline-offset: 0; }
+  .ticks { display: flex; justify-content: space-between; }
+  .ticks button {
+    font: 11px/1.4 var(--mono);
+    letter-spacing: 0.02em;
+    color: var(--muted);
+    background: none;
+    border: 0;
+    padding: 2px 0 4px;
+    cursor: pointer;
+  }
+  .ticks button:hover { color: var(--ember); }
+  .ticks button[aria-pressed="true"] { color: var(--ink); }
+
+  /* ---------- figures ---------- */
+  figure { margin: 28px 0 0; background: var(--surface); border: 1px solid var(--rule); padding: 24px 22px 18px; }
+  figcaption {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 14px;
+    padding-top: 13px;
+    border-top: 1px solid var(--hairline);
+    line-height: 1.5;
+    max-width: 78ch;
+  }
+  .fig-title { font-size: 15px; font-weight: 600; color: var(--ink); margin-bottom: 3px; }
+  .fig-sub { font-size: 13px; color: var(--muted); margin-bottom: 18px; max-width: 78ch; }
+  .panels { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px 18px; }
+  .panel { display: flex; flex-direction: column; justify-content: flex-end; }
+  .panel h4 { font: 600 13px/1.35 var(--sans); color: var(--ink); margin: 0; }
+  .panel p { font-size: 12px; line-height: 1.35; color: var(--muted); margin: 0 0 6px; }
+  svg { display: block; width: 100%; height: auto; overflow: visible; }
+  svg text { font-family: var(--mono); font-size: 11px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+  svg text.strong { fill: var(--ink); font-weight: 600; }
+  svg text.name { font-family: var(--sans); font-size: 13.5px; fill: var(--ink); }
+  svg text.sub { font-family: var(--sans); font-size: 12px; }
+  svg text.tag { font-family: var(--sans); font-size: 11.5px; }
+  svg text.place { font-family: var(--serif); font-style: italic; font-size: 16px; fill: var(--ink-2); }
+  svg text.halo { paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+  .map svg { touch-action: none; cursor: crosshair; }
+  .pick { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; margin: 0 0 16px; font-size: 14px; }
+  select {
+    font: 14px var(--sans);
+    color: var(--ink);
+    background: var(--ground);
+    border: 1px solid var(--rule);
+    border-radius: 0;
+    padding: 6px 8px;
+    max-width: 100%;
+  }
+  .verdict { font-family: var(--serif); font-size: 18px; line-height: 1.45; color: var(--ink); margin: 18px 0 0; }
+
+  details { margin-top: 14px; font-size: 13px; }
+  summary {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    cursor: pointer;
+    padding: 4px 0;
+  }
+  summary:hover { color: var(--ink); }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; margin-top: 12px; font-size: 13px; width: 100%; }
+  th, td {
+    text-align: right;
+    padding: 7px 0 7px 14px;
+    border-bottom: 1px solid var(--hairline);
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-2);
+    vertical-align: top;
+  }
+  th:first-child, td:first-child { text-align: left; padding-left: 0; min-width: 150px; }
+  th { color: var(--muted); font-weight: 500; }
+
+  /* ---------- single assumptions ---------- */
+  .dials { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 44px; margin-top: 24px; }
+  .dial .head { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; }
+  .dial label { font-weight: 600; }
+  .dial p { font-size: 13px; line-height: 1.45; color: var(--muted); margin: 0; }
+  .dial.pinned output { color: var(--ember); }
+  .reset {
+    font: 13px var(--sans);
+    color: var(--ink);
+    background: none;
+    border: 1px solid var(--rule);
+    padding: 8px 14px;
+    margin-top: 22px;
+    cursor: pointer;
+  }
+  .reset:hover:not(:disabled) { border-color: var(--ember); color: var(--ember); }
+  .reset:disabled { color: var(--muted); cursor: default; }
+
+  .problem {
+    border: 1px dashed var(--ember);
+    padding: 12px 16px;
+    margin: 0 0 20px;
+    font-size: 14px;
+    color: var(--ink);
+  }
+  [hidden] { display: none !important; }
+
+  .limits { margin: 0; padding: 0; list-style: none; max-width: 72ch; }
+  .limits li { padding: 12px 0; border-bottom: 1px solid var(--hairline); font-size: 15px; line-height: 1.55; color: var(--ink-2); }
+  .limits li:last-child { border-bottom: 0; }
+
+  footer {
+    margin-top: 40px;
+    padding-top: 22px;
+    border-top: 1px solid var(--rule);
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  footer p { font-size: 13px; color: var(--muted); max-width: 84ch; margin-bottom: 10px; }
+  footer a { color: var(--ink-2); }
+
+  /* ---------- tooltip ---------- */
+  .tip {
+    position: fixed;
+    pointer-events: none;
+    background: var(--ink);
+    color: var(--ground);
+    font-family: var(--mono);
+    font-size: 11.5px;
+    line-height: 1.5;
+    padding: 7px 10px;
+    white-space: pre;
+    opacity: 0;
+    z-index: 20;
+  }
+  .tip.on { opacity: 1; }
+
+  @media (max-width: 860px) {
+    .rail-layout { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .rail { border-right: 0; border-bottom: 1px solid var(--rule); padding: 0 0 10px; }
+    .rail::before { display: none; }
+    .rail-label { text-align: left; padding-right: 0; margin: 40px 0 0; }
+    .rail-label b { display: inline; margin-right: 10px; }
+    section { padding: 24px 0 32px; border-top: 0; }
+    .panels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 620px) {
+    .controls { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 10px 14px 6px; margin: 0 -8px; }
+    .control label { font-size: 13px; }
+    .ticks { margin-top: -7px; }
+    .dials { grid-template-columns: minmax(0, 1fr); }
+    figure { padding: 18px 14px 14px; }
+    .panels { gap: 18px 10px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="masthead">
+    <p class="eyebrow"><a href="index.html">live-with-AI</a> &nbsp;·&nbsp; Ableger A &nbsp;·&nbsp; interaktives Modell</p>
+    <h1>Das Paradox des Über&shy;flusses</h1>
+    <p class="thesis">Die Wirtschaft wird <span class="cool">reicher</span>. Nicht <span class="hot">alle</span> in ihr.</p>
+    <div class="plate">
+      <div>MODELL <span>Korinek u. a. 2026</span></div>
+      <div>LAND <span>USA</span></div>
+      <div>HORIZONT <span>2030</span></div>
+      <div>STATUS <span>Szenarien, keine Prognose</span></div>
+    </div>
+  </header>
+
+  <div class="controls">
+    <div class="control">
+      <div class="head"><label for="pace">Wie schnell KI kommt und wie viel sie umwälzt</label><output id="pace-out" for="pace"></output></div>
+      <input type="range" id="pace" min="0" max="2" step="0.05" value="1"/>
+      <div class="ticks">
+        <button type="button" data-control="pace" value="0">moderat</button>
+        <button type="button" data-control="pace" value="1">erheblich</button>
+        <button type="button" data-control="pace" value="2">extrem</button>
+      </div>
+    </div>
+    <div class="control">
+      <div class="head"><label for="shared">Neues Kapitaleinkommen, das alle gleich teilen</label><output id="shared-out" for="shared"></output></div>
+      <input type="range" id="shared" min="0" max="100" step="5" value="0"/>
+      <div class="ticks">
+        <button type="button" data-control="shared" value="0">nichts: es folgt dem Vermögen</button>
+        <button type="button" data-control="shared" value="1">alles</button>
+      </div>
+    </div>
+  </div>
+
+  <noscript><p class="problem" style="margin-top:28px">Diese Seite rechnet in deinem Browser und braucht dafür JavaScript.</p></noscript>
+
+  <div class="rail-layout">
+    <div class="rail"><p class="rail-label"><b>01</b> Die Wirtschaft</p></div>
+    <section>
+      <p class="problem" id="problem" role="status" hidden>Bei diesen Annahmen findet das Modell kein Gleichgewicht. Die Grafiken zeigen noch die letzte Einstellung, die funktioniert hat.</p>
+      <h2>Was die Technik macht</h2>
+      <p class="lead live" id="readout" aria-live="polite"></p>
+      <p>Der Essay sagt: Zwei Dinge entscheiden, welche Zukunft wir bekommen – wie schnell die
+        Fähigkeiten der Maschinen steigen und wer über sie verfügt. Der erste Regler bewegt das erste
+        davon. Er führt durch die drei Szenarien, die Anton Korinek, Charles Jones und ihre
+        Mitautoren im September 2026 veröffentlicht haben.</p>
+
+      <figure>
+        <p class="fig-title">Eine Technik, zwei Gruppen von Beschäftigten</p>
+        <p class="fig-sub">USA, 2025 bis 2030. Die ersten drei Felder haben denselben Maßstab: Prozent über oder unter dem Verlauf ohne KI. Orange ist deine Einstellung, grau sind die veröffentlichten Szenarien.</p>
+        <div class="panels">
+          <div class="panel"><h4>Wirtschaftsleistung</h4><p>% gegenüber ohne KI</p><div id="panel-gdp"></div></div>
+          <div class="panel"><h4>Lohn in Büro- und Wissensberufen</h4><p>% gegenüber ohne KI</p><div id="panel-wage_C"></div></div>
+          <div class="panel"><h4>Lohn in allen anderen Berufen</h4><p>% gegenüber ohne KI</p><div id="panel-wage_N"></div></div>
+          <div class="panel"><h4>Büro- und Wissensberufe: ohne Stelle</h4><p>% der Gruppe, eigener Maßstab</p><div id="panel-jobless"></div></div>
+        </div>
+        <details><summary>Tabelle: Anfang 2030</summary><div class="scroll" id="table-paths"></div></details>
+        <figcaption>„Büro- und Wissensberufe“ sind im Paper die <em>cognitive occupations</em>: Leitung,
+          Fachberufe, Verkauf und Büro, zusammen 62 Prozent aller Beschäftigten. Auch Lehrkräfte und
+          examinierte Pflegekräfte zählen dazu. „Alle anderen Berufe“ sind Handwerk, Pflegehilfe, Küche,
+          Transport und Produktion. KI übernimmt im Modell nur Aufgaben der ersten Gruppe.</figcaption>
+      </figure>
+    </section>
+
+    <div class="rail"><p class="rail-label"><b>02</b> Die Menschen</p></div>
+    <section>
+      <h2>Was in einem Haushalt ankommt</h2>
+      <p>Das Modell sagt, wie viel Einkommen entsteht, aber nicht, wer es bekommt. Deshalb haben wir den
+        zweiten Regler ergänzt. Er nimmt das Kapitaleinkommen, das es nur wegen der KI gibt, und fragt,
+        wie viel davon alle zu gleichen Teilen erhalten. Der Rest geht an die Eigentümer des Kapitals,
+        im Verhältnis zu dem, was sie heute besitzen.</p>
+
+      <figure>
+        <p class="fig-title">Einkommen 2030, verglichen mit demselben Haushalt ohne KI</p>
+        <p class="fig-sub">Lohn plus Kapitaleinkommen, vor Steuern und Sozialleistungen. Der Punkt ist deine Einstellung. Die graue Linie reicht von „nichts geteilt“ (Kreis) bis „alles geteilt“ (Strich).</p>
+        <div id="households"></div>
+        <details><summary>Tabelle: alle sechs Haushalte</summary><div class="scroll" id="table-households"></div></details>
+        <figcaption>Sechs Beispiele, kein Querschnitt des Landes. Das Vermögen folgt der Verteilung, die die
+          US-Notenbank für das zweite Quartal 2026 ausweist: Ein Haushalt aus der ärmeren Hälfte besitzt im
+          Schnitt 5 Prozent des Durchschnitts, einer aus den nächsten 40 Prozent 72 Prozent davon, einer aus
+          dem reichsten Prozent das 32-Fache. Innerhalb einer Gruppe verdienen im Modell alle gleich.</figcaption>
+      </figure>
+
+      <h3>Der Haken</h3>
+      <p class="live" id="pool"></p>
+      <p>Deshalb geht es beim zweiten Regler mehr um Eigentum als um Steuern. Der größte Teil dieses
+        Kapitals muss erst entstehen, und wer es bezahlt, erwartet den Ertrag. Worauf diese Menschen dafür
+        verzichten, zählt die Grafik nicht mit. Sie zählt auch nicht mit, was passiert, wenn sich
+        Investieren durch das Teilen weniger lohnt.</p>
+    </section>
+
+    <div class="rail"><p class="rail-label"><b>03</b> Die Karte</p></div>
+    <section>
+      <h2>Wo ein Haushalt anfängt zu verlieren</h2>
+      <p>Beide Regler zusammen spannen die Karte der Zukünfte aus dem Essay auf. Zieh den Punkt oder
+        wähle einen anderen Haushalt.</p>
+
+      <figure>
+        <p class="fig-title">Änderung des Einkommens bei jeder Kombination aus Tempo und Teilen</p>
+        <p class="fig-sub">Im orangen Bereich hat der Haushalt weniger, als er ohne KI hätte. Dünne Linien verbinden gleiche Änderungen.</p>
+        <div class="pick"><label for="household">Haushalt</label><select id="household"></select></div>
+        <div class="map" id="map"></div>
+        <p class="verdict live" id="verdict" aria-live="polite"></p>
+        <figcaption>Waagerecht: das Tempo, von moderat bis extrem. Senkrecht: der geteilte Teil des neuen
+          Kapitaleinkommens, von nichts bis alles. Die Namen stammen aus dem Essay und passen nur ungefähr:
+          Der Essay fragt, wer die Maschinen <em>kontrolliert</em>, diese Karte zeigt nur, wer das Einkommen
+          aus ihnen bekommt. Die beiden Zukünfte mit scharfer Beschleunigung liegen jenseits des rechten
+          Rands.</figcaption>
+      </figure>
+    </section>
+
+    <div class="rail"><p class="rail-label"><b>04</b> Die Annahmen</p></div>
+    <section>
+      <h2>Einzeln verstellen</h2>
+      <p>Im Tempo stecken mehrere Vermutungen. Die Werte, in denen sich die drei Szenarien unterscheiden,
+        sind Annahmen, keine Messungen; das schreiben die Autoren selbst. Verstellst du eine davon, bleibt
+        sie dort, egal welches Tempo du wählst. Alle Grafiken oben rechnen mit.</p>
+
+      <div class="dials">
+        <div class="dial"><div class="head"><label for="dial-reach">Reichweite</label><output id="dial-reach-out" for="dial-reach"></output></div>
+          <input type="range" id="dial-reach"/><p>Anteil aller Arbeitsaufgaben, bei denen KI 2030 mitarbeiten kann. Heute rund 14&nbsp;%.</p></div>
+        <div class="dial"><div class="head"><label for="dial-use">Nutzung</label><output id="dial-use-out" for="dial-use"></output></div>
+          <input type="range" id="dial-use"/><p>Anteil dieser Aufgaben, für die sie 2030 wirklich genutzt wird. Heute rund 10&nbsp;%.</p></div>
+        <div class="dial"><div class="head"><label for="dial-gain">Tempogewinn</label><output id="dial-gain-out" for="dial-gain"></output></div>
+          <input type="range" id="dial-gain"/><p>Um wie viel schneller eine Aufgabe mit KI erledigt ist.</p></div>
+        <div class="dial"><div class="head"><label for="dial-alone">Automatisierung</label><output id="dial-alone-out" for="dial-alone"></output></div>
+          <input type="range" id="dial-alone"/><p>Anteil der KI-Arbeit, der ohne Menschen läuft. Der Rest hilft Menschen bei ihrer Arbeit.</p></div>
+        <div class="dial"><div class="head"><label for="dial-new_tasks">Neue Aufgaben</label><output id="dial-new_tasks-out" for="dial-new_tasks"></output></div>
+          <input type="range" id="dial-new_tasks"/><p>Wie viel neue menschliche Arbeit je automatisierter Aufgabe entsteht.</p></div>
+        <div class="dial"><div class="head"><label for="dial-months">Berufswechsel</label><output id="dial-months-out" for="dial-months"></output></div>
+          <input type="range" id="dial-months"/><p>Wie lange jemand nach dem Verlust der Stelle braucht, um in der anderen Gruppe Arbeit zu finden.</p></div>
+        <div class="dial"><div class="head"><label for="dial-capital_supply">Kapitalangebot</label><output id="dial-capital_supply-out" for="dial-capital_supply"></output></div>
+          <input type="range" id="dial-capital_supply"/><p>Wie leicht neues Kapital entsteht, wenn die Rendite steigt. Niedrig: Kapital bleibt knapp, seine Eigentümer gewinnen mehr.</p></div>
+        <div class="dial"><div class="head"><label for="dial-wage_rigidity">Starre Löhne</label><output id="dial-wage_rigidity-out" for="dial-wage_rigidity"></output></div>
+          <input type="range" id="dial-wage_rigidity"/><p>Wie langsam Löhne sinken, wenn die Nachfrage sinkt. Hoch: Mehr Menschen verlieren die Stelle, weniger verdienen schlechter.</p></div>
+      </div>
+      <button type="button" class="reset" id="reset">Wieder dem Tempo folgen</button>
+    </section>
+
+    <div class="rail"><p class="rail-label"><b>05</b> Die Grenzen</p></div>
+    <section>
+      <h2>Was dieses Modell nicht sagen kann</h2>
+      <ul class="limits">
+        <li><strong>In einem Punkt widerspricht es dem Essay.</strong> Der Essay erwartet, dass das Einkommen aus
+          Arbeit dünner wird. In den drei veröffentlichten Szenarien geschieht das nicht: Selbst im extremen
+          sind alle Löhne zusammen etwa so hoch wie ohne KI, und der Durchschnittslohn je Stelle liegt 9,7&nbsp;%
+          höher. Aber der Zuwachs geht ans Kapital, und innerhalb der Arbeit wandert Einkommen aus den Büros
+          zu allen anderen. Bleibt Kapital knapp, sinkt auch der Durchschnittslohn.</li>
+        <li><strong>Es gibt nur zwei Arten von Beschäftigten.</strong> Wer die Gruppe wechselt, verdient sofort so
+          viel wie die anderen dort. Im Leben verlieren Menschen beim Berufswechsel Jahre an Erfahrung.</li>
+        <li><strong>Es gibt keine Roboter.</strong> Vor allem deshalb hören die Autoren 2030 auf. Der Gewinn für
+          Handwerk und Pflegehilfe hängt daran, dass Maschinen diese Arbeit nicht auch noch lernen.</li>
+        <li><strong>Es gibt keine Steuern, kein Arbeitslosengeld und keine Renten.</strong> Darum steht der Haushalt
+          ohne Stelle fast bei minus 100&nbsp;%.</li>
+        <li><strong>Es gibt keine Krisen.</strong> Wenn Menschen aus Angst um ihre Stelle weniger ausgeben, kann es
+          schlimmer kommen als hier gezeigt.</li>
+        <li><strong>Werte zwischen den drei Szenarien stammen von uns.</strong> Wir ziehen eine gerade Linie vom
+          einen zum nächsten. Auch der zweite Regler und die Haushalte sind unsere Ergänzung.</li>
+      </ul>
+
+      <footer>
+        <p>Modell: A. Korinek, C. I. Jones, S. Sacher, T. Cotter, P. McCrory,
+          <a href="https://www.anthropic.com/institute/econ-scenarios">Economic Scenarios for Transformative AI</a>,
+          The Anthropic Institute, Working Paper 2026-02. Das Institut gehört zu einem Unternehmen, das KI
+          verkauft.</p>
+        <p>Code: auf Grundlage der unabhängigen Nachrechnung von Alan Lujan,
+          <a href="https://github.com/econ-ark/econ-scenarios">econ-ark/econ-scenarios</a>
+          (<a href="https://doi.org/10.5281/zenodo.22839070">DOI</a>, MIT-Lizenz). Unsere Kopie trifft die
+          Tabellen 3, 5 und 6 des Papers auf die gedruckte Stelle genau;
+          <a href="https://github.com/ccabos/live-with-AI/tree/main/lab">Quelltext, Ergänzungen und Tests</a>.</p>
+        <p>Vermögen: Federal Reserve,
+          <a href="https://www.federalreserve.gov/releases/z1/dataviz/dfa/">Distributional Financial Accounts</a>,
+          zweites Quartal 2026, Stand 18. September 2026. Spätere Veröffentlichungen korrigieren diese Anteile.</p>
+        <p><a href="abundance.html" hreflang="en">English version</a> ·
+          <a href="essay-draft.de.html">Der Essay</a> · <a href="essay-map.de.html">Der Essay auf einer Karte</a></p>
+      </footer>
+    </section>
+  </div>
+</div>
+
+<div class="tip" id="tip" aria-hidden="true"></div>
+
+<script type="application/json" id="strings">
+{
+  "percent": "{x}\u00a0%",
+  "months": "{x} Monate",
+  "presets": { "modest": "moderat", "substantial": "erheblich", "extreme": "extrem" },
+  "between": "{a} bis {b}",
+  "yours": "deine Einstellung",
+  "readout": "2030 ist die Wirtschaftsleistung {gdp} höher, als sie ohne KI wäre. Von allem Einkommen gehen {labor} an die Arbeit, vorher waren es 60\u00a0%. In den Büro- und Wissensberufen suchen {jobless} eine Stelle; ohne KI wären es {before}.",
+  "readout_less": "2030 ist die Wirtschaftsleistung {gdp} niedriger, als sie ohne KI wäre. Von allem Einkommen gehen {labor} an die Arbeit, vorher waren es 60\u00a0%. In den Büro- und Wissensberufen suchen {jobless} eine Stelle; ohne KI wären es {before}.",
+  "pool": "Bei dieser Einstellung macht das neue Kapitaleinkommen {pool} der Wirtschaftsleistung ohne KI aus. Nur {existing} davon stammen aus vorhandenem Kapital, das jetzt mehr abwirft. Die übrigen {fresh} sind der Ertrag von Maschinen und Rechenzentren, die es ohne KI nicht gäbe.",
+  "pool_none": "Bei dieser Einstellung bringt KI kein zusätzliches Kapitaleinkommen. Es gibt nichts zu teilen.",
+  "panels": {
+    "gdp": "Wirtschaftsleistung",
+    "wage_C": "Lohn in Büro- und Wissensberufen",
+    "wage_N": "Lohn in allen anderen Berufen",
+    "jobless": "Büro- und Wissensberufe: ohne Stelle"
+  },
+  "panel_label": "{what}, 2025 bis 2030. Im Jahr 2030: deine Einstellung {value}; moderat {modest}, erheblich {substantial}, extrem {extreme}.",
+  "households": {
+    "knowledge_low": ["Büro- oder Wissensberuf", "ärmere Hälfte nach Vermögen"],
+    "knowledge_mid": ["Büro- oder Wissensberuf", "mit Haus oder Erspartem (nächste 40\u00a0%)"],
+    "knowledge_out": ["Büro- oder Wissensberuf, Stelle verloren", "ärmere Hälfte nach Vermögen"],
+    "manual_low": ["Handwerk, Pflegehilfe, Küche, Transport", "ärmere Hälfte nach Vermögen"],
+    "manual_mid": ["Handwerk, Pflegehilfe, Küche, Transport", "mit Haus oder Erspartem (nächste 40\u00a0%)"],
+    "owner": ["Das reichste 1\u00a0%", "mit Büroberuf"]
+  },
+  "households_label": "Änderung des Einkommens 2030 gegenüber demselben Haushalt ohne KI.",
+  "as_before": "wie ohne KI",
+  "map_label": "Karte aus Tempo und Teilen für diesen Haushalt: {household}. Der Satz unter der Grafik nennt das Ergebnis deiner Einstellung.",
+  "breaks_even": "kein Verlust ab hier",
+  "axis_shared": "Teil des neuen Kapitaleinkommens, den alle gleich teilen",
+  "beyond": "schärfere Beschleunigung: Singleton, Flächenbrand →",
+  "places": { "mundane": "gewöhnlich", "feudal": "feudaler Überfluss", "pluralist": "pluralistisch" },
+  "verdict": {
+    "no_loss": "{household}: {change} bei deiner Einstellung. Bei diesem Tempo verliert der Haushalt nichts, auch wenn nichts geteilt wird.",
+    "needs": "{household}: {change} bei deiner Einstellung. Bei diesem Tempo müssen {share} des neuen Kapitaleinkommens geteilt werden, damit der Haushalt nichts verliert.",
+    "never": "{household}: {change} bei deiner Einstellung. Bei diesem Tempo gleicht nicht einmal vollständiges Teilen den Verlust aus."
+  },
+  "table": {
+    "measure": "Anfang 2030",
+    "wage_avg": "Durchschnittslohn, alle Berufe",
+    "jobless_all": "Alle Beschäftigten: ohne Stelle",
+    "labor_share": "Anteil der Arbeit am Einkommen",
+    "net_return": "Nettorendite des Kapitals pro Jahr",
+    "household": "Haushalt",
+    "none": "nichts geteilt",
+    "all": "alles geteilt",
+    "break_even": "nötiger geteilter Teil",
+    "no_loss": "keiner",
+    "never": "100\u00a0% reichen nicht"
+  }
+}
+</script>
+<script>
+/*
+ * The model, once more, in the reader's browser.
+ *
+ * A port of lab/model/econ_scenarios (Alan Lujan's reproduction of Korinek, Jones, Sacher,
+ * Cotter and McCrory 2026, "Economic Scenarios for Transformative AI"; MIT License,
+ * Copyright (c) 2026 Alan Lujan, see lab/model/LICENSE) and of lab/extensions. The Python code
+ * is the reference: lab/tests/test_web.py runs both and compares every series in every month.
+ * Only what the page needs is ported: the exact rows, no extra worker assets, no freeze.
+ */
+var AbundanceModel = (function () {
+  'use strict';
+
+  var CAL = (function () {
+    var employed = [101942.0, 61551.0], unemployed = [3158.0, 3372.0];
+    var hazard = [0.008358559570558328, 0.01837914561784245];
+    var shareC = employed[0] / (employed[0] + employed[1]);
+    var mean = shareC * hazard[0] + (1 - shareC) * hazard[1];
+    var pool = unemployed[0] + unemployed[1];
+    var s_L = 0.6, g_A = 0.01, lam = 1.0;
+    return {
+      sigma: 0.5, s_L: s_L, s_K: 1 - s_L, shareC: shareC,
+      sepRel: [hazard[0] / mean, hazard[1] / mean],
+      eps: 3.0, r_bar: 0.115, delta: 0.05,
+      t0: 2024.0, tAnchor: 2026.5, tRead: 2030.0, months: 12,
+      lam: lam, g_A: g_A, g: g_A / s_L, n: 0.0033, oneMinusPhiR: s_L * 3.1 + lam,
+      iota: 1.27, piBar: 0.65, qAnnual: 0.11, qT: 0.06 / 0.11,
+      U_bar: pool / (employed[0] + employed[1] + pool), mu_bar: 0.17, xi: 0.5,
+      mAnchor: 0.14, dAnchor: 0.10, mCeiling: shareC, dCeiling: 1.0
+    };
+  })();
+
+  /* ---------- scenario paths ---------- */
+
+  function slope(anchor, value, ceiling, years) {
+    if (value === anchor) return 0;
+    if (!(anchor > 0 && value > anchor && value < ceiling)) {
+      throw new RangeError('path needs 0 < anchor < 2030 value < ceiling');
+    }
+    return Math.log(((ceiling - anchor) / anchor) * (value / (ceiling - value))) / years;
+  }
+
+  function logistic(anchor, ceiling, kappa, tAnchor) {
+    if (!(kappa > 0 && anchor > 0 && anchor < ceiling)) return function () { return anchor; };
+    var midpoint = tAnchor + Math.log(ceiling / anchor - 1) / kappa;
+    return function (t) { return ceiling / (1 + Math.exp(-kappa * (t - midpoint))); };
+  }
+
+  function paths(sc, cal) {
+    var years = cal.tRead - cal.tAnchor;
+    var m = logistic(cal.mAnchor, cal.mCeiling, slope(cal.mAnchor, sc.m_2030, cal.mCeiling, years), cal.tAnchor);
+    var d = logistic(cal.dAnchor, cal.dCeiling, slope(cal.dAnchor, sc.d_2030, cal.dCeiling, years), cal.tAnchor);
+    return function (t) {
+      return { m: m(t), d: d(t), a: sc.a_anchor + sc.g_a * (t - cal.tAnchor), psi: sc.psi, rho: sc.rho };
+    };
+  }
+
+  /* ---------- production ---------- */
+
+  function bisect(f, lo, hi, n) {
+    var fLo = f(lo), mid, fMid, i;
+    if ((fLo > 0) === (f(hi) > 0)) throw new RangeError('no root in the bracket');
+    for (i = 0; i < n; i++) {
+      mid = 0.5 * (lo + hi);
+      if (mid === lo || mid === hi) break;
+      fMid = f(mid);
+      if ((fMid > 0) === (fLo > 0)) { lo = mid; fLo = fMid; } else { hi = mid; }
+    }
+    return 0.5 * (lo + hi);
+  }
+
+  function displaced(x, cal) {
+    return x.m * x.d * (1 - x.rho * x.psi - (1 - x.psi) * Math.exp(-(1 - cal.sigma) * x.a));
+  }
+  function capitalMass(x, cal) {
+    return cal.s_K + cal.s_L * x.psi * x.m * x.d * (Math.exp(-(1 - cal.sigma) * x.a) - x.rho);
+  }
+  function rentalRoot(demand, cal) {
+    if (cal.eps === Infinity) return 0;
+    return bisect(function (r) { return demand(r) - cal.eps * r; }, -4, 4, 100);
+  }
+
+  function closedForm(x, dlnA, dlnr, cal) {
+    var one = 1 - cal.sigma;
+    var sK = capitalMass(x, cal) * Math.exp(one * dlnr), sL = 1 - sK;
+    if (sL <= 0) return { lnK: -Infinity };
+    var lnSL = Math.log(sL / cal.s_L);
+    var lnW = (lnSL - Math.log(1 - displaced(x, cal))) / one + dlnA;
+    var lnYL = lnW - lnSL;
+    return { dlnr: dlnr, lnSL: lnSL, lnW: lnW, lnYL: lnYL, lnK: Math.log(sK / cal.s_K) + lnYL - dlnr };
+  }
+
+  function potential(x, dlnA, cal) {
+    return closedForm(x, dlnA, rentalRoot(function (r) { return closedForm(x, dlnA, r, cal).lnK; }, cal), cal);
+  }
+
+  function tfp(x, dlnA, cal) {
+    var one = 1 - cal.sigma;
+    var labor = 1 - x.m * x.d * (1 - Math.exp(-one * x.a));
+    return -Math.log(cal.s_K + cal.s_L * labor * Math.exp(-one * dlnA)) / one;
+  }
+
+  /* System (39) at given employment of both groups. */
+  function actualEconomy(x, dlnA, ell, ell0, cal) {
+    var sigma = cal.sigma, one = 1 - sigma;
+    var lamC = cal.shareC - displaced(x, cal), B = capitalMass(x, cal);
+    var sN = cal.s_L * (1 - cal.shareC);
+    var baseC = (Math.log(lamC / cal.shareC) - Math.log(ell[0] / ell0[0])) / sigma;
+    var baseN = -Math.log(ell[1] / ell0[1]) / sigma;
+    var weight = cal.s_L * lamC * Math.exp(one * baseC) + sN * Math.exp(one * baseN);
+    function solve(r) {
+      var sL = 1 - B * Math.exp(one * r);
+      if (sL <= 0) return { lnK: -Infinity };
+      var y = sigma / one * Math.log(sL / weight);
+      return { lnK: Math.log((1 - sL) / cal.s_K) + y + dlnA - r, y: y, sL: sL };
+    }
+    var dlnr = rentalRoot(function (r) { return solve(r).lnK; }, cal), z = solve(dlnr);
+    return {
+      lnW_C: z.y / sigma + baseC + dlnA, lnW_N: z.y / sigma + baseN + dlnA,
+      dlnr: dlnr, lnY: z.y + dlnA, lnK: z.lnK, lnSL: Math.log(z.sL / cal.s_L)
+    };
+  }
+
+  /* System (39) solved for cognitive employment at the cognitive wage paid. */
+  function demandAtWage(x, dlnA, lnW_C, ellN, ell0, cal) {
+    var sigma = cal.sigma, one = 1 - sigma;
+    var lamC = cal.shareC - displaced(x, cal), B = capitalMass(x, cal);
+    var sN = cal.s_L * (1 - cal.shareC), omegaC = lnW_C - dlnA;
+    var termC = cal.s_L * lamC * Math.exp(one * omegaC), lnRelN = Math.log(ellN / ell0[1]);
+    function solve(r) {
+      var sL = 1 - B * Math.exp(one * r), rest = sL - termC;
+      if (rest <= 0) return { lnK: -Infinity };
+      var y = sigma * (Math.log(rest / sN) / one) + lnRelN;
+      return { lnK: Math.log((1 - sL) / cal.s_K) + y + dlnA - r, y: y };
+    }
+    var z = solve(rentalRoot(function (r) { return solve(r).lnK; }, cal));
+    return ell0[0] * (lamC / cal.shareC) * Math.exp(z.y - sigma * omegaC);
+  }
+
+  /* ---------- labor market ---------- */
+
+  function hires(chi, search, openings, iota) {
+    var lo = Math.min(search, openings), hi = Math.max(search, openings);
+    if (lo <= 0) return 0;
+    return chi * lo / Math.pow(1 + Math.pow(lo / hi, iota), 1 / iota);
+  }
+  function fillingAtRest(chi, perSearch, iota) {
+    return chi * Math.pow(1 - Math.pow(perSearch / chi, iota), 1 / iota);
+  }
+  function finding(H, S, mu) {
+    var c = S[0] > 0 ? H[0] / S[0] : 0, n = S[1] > 0 ? H[1] / S[1] : 0;
+    return [c + mu * n, mu * c + n];
+  }
+  function rate(fraction) { return -Math.log1p(-fraction); }
+
+  function quitFractions(cal) {
+    var monthly = cal.qAnnual / cal.months;
+    return {
+      x: cal.sepRel.map(function (r) { return (1 - cal.qT) * monthly * r; }),
+      t: cal.sepRel.map(function (r) { return cal.qT * monthly * r; })
+    };
+  }
+
+  function steadyState(cal) {
+    var w = [cal.shareC, 1 - cal.shareC], q = quitFractions(cal);
+    var ell0 = [w[0] * (1 - cal.U_bar), w[1] * (1 - cal.U_bar)];
+    var H = [rate(q.x[0] + q.t[0]) * ell0[0], rate(q.x[1] + q.t[1]) * ell0[1]];
+    function search(U) { return [U[0] + cal.mu_bar * U[1], cal.mu_bar * U[0] + U[1]]; }
+    var share = bisect(function (s) {
+      var U = [s * cal.U_bar, (1 - s) * cal.U_bar];
+      return finding(H, search(U), cal.mu_bar)[0] * U[0] - H[0];
+    }, 0, 1, 200);
+    var U = [share * cal.U_bar, cal.U_bar - share * cal.U_bar], S = search(U);
+    var per = [H[0] / S[0], H[1] / S[1]];
+    function filling(chi) {
+      return w[0] * fillingAtRest(chi, per[0], cal.iota) + w[1] * fillingAtRest(chi, per[1], cal.iota);
+    }
+    var lo = Math.max(per[0], per[1]), hi = Math.max(1, 2 * lo);
+    while (filling(hi) < cal.piBar) hi *= 2;
+    var chi = Math.min(1, bisect(function (c) { return filling(c) - cal.piBar; }, lo, hi, 200));
+    return {
+      ell0: ell0, U: U, f: finding(H, S, cal.mu_bar), chi: chi,
+      piBar: [fillingAtRest(chi, per[0], cal.iota), fillingAtRest(chi, per[1], cal.iota)]
+    };
+  }
+
+  /* ---------- the monthly recursion ---------- */
+
+  var SERIES = ['t', 'm', 'd', 'a', 'dlnA', 'lnTFP', 'ell_C', 'ell_N', 'U_C', 'U_N', 'lnY', 'lnW_C',
+    'lnW_N', 'lnW_avg', 'dlnr', 'lnK', 'lnSL', 'net_return', 'q_C', 'q_N', 'D_C', 'v_C', 'v_N',
+    'H_C', 'H_N', 'f_C', 'f_N'];
+
+  function simulate(sc, cal) {
+    var ss = steadyState(cal), at = paths(sc, cal), quits = quitFractions(cal);
+    var h = 1 / cal.months, last = Math.round((cal.tRead - cal.t0) * cal.months);
+    var xiMonth = Math.pow(cal.xi, h), mu = sc.mu, theta = sc.theta_H;
+    var ell = ss.ell0.slice(), U = ss.U.slice(), fPrev = ss.f.slice(), wageGap = 0, dlnA = 0;
+    var out = {}, k;
+    SERIES.forEach(function (name) { out[name] = []; });
+
+    function targets(x) {
+      var n = ss.ell0[1] * Math.exp(-Math.log(1 - displaced(x, cal)));
+      return [ss.ell0[0] + ss.ell0[1] - n, n];
+    }
+
+    for (k = 0; k <= last; k++) {
+      var t = cal.t0 + k * h, x = at(t), next = targets(at(cal.t0 + (k + 1) * h));
+      var shortN = Math.max(0, Math.log(next[1]) - Math.log(ell[1]));
+      var pot = potential(x, dlnA, cal);
+      var attached = ell[0] + Math.max(0, U[0] - ss.U[0]);
+      var clear = actualEconomy(x, dlnA, [attached, ell[1]], ss.ell0, cal);
+      wageGap = xiMonth * wageGap + (1 - xiMonth) * (clear.lnW_C - pot.lnW);
+      var lnW_C = pot.lnW + wageGap;
+      var demand = demandAtWage(x, dlnA, lnW_C, ell[1], ss.ell0, cal);
+      if (!(demand >= 0)) throw new RangeError('cognitive demand is infeasible');
+      var excess = Math.max(0, ell[0] - demand), gap = Math.max(0, demand - ell[0]);
+      var q = [0, 1].map(function (o) { return rate(quits.x[o] + quits.t[o] * fPrev[o] / ss.f[o]); });
+      var D = Math.max(0, excess - q[0] * ell[0]);
+      var vC = (Math.max(0, q[0] * ell[0] - excess) + theta * gap) / ss.piBar[0];
+      var vN = (q[1] + theta * shortN) * ell[1] / ss.piBar[1];
+      var S = [U[0] + mu * U[1], mu * U[0] + U[1]];
+      var H = [hires(ss.chi, S[0], vC, cal.iota), hires(ss.chi, S[1], vN, cal.iota)];
+      var f = finding(H, S, mu);
+      var act = actualEconomy(x, dlnA, ell, ss.ell0, cal);
+      var row = {
+        t: t, m: x.m, d: x.d, a: x.a, dlnA: dlnA, lnTFP: tfp(x, dlnA, cal),
+        ell_C: ell[0], ell_N: ell[1], U_C: U[0], U_N: U[1],
+        lnY: act.lnY, lnW_C: lnW_C, lnW_N: act.lnW_N,
+        lnW_avg: Math.log((Math.exp(lnW_C) * ell[0] + Math.exp(act.lnW_N) * ell[1]) / (ell[0] + ell[1])),
+        dlnr: act.dlnr, lnK: act.lnK, lnSL: act.lnSL,
+        net_return: cal.r_bar * Math.exp(act.dlnr) - cal.delta,
+        q_C: q[0], q_N: q[1], D_C: D, v_C: vC, v_N: vN, H_C: H[0], H_N: H[1], f_C: f[0], f_N: f[1]
+      };
+      SERIES.forEach(function (name) { out[name].push(row[name]); });
+
+      var ellNext = [(1 - q[0]) * ell[0] - D + H[0], (1 - q[1]) * ell[1] + H[1]];
+      var UNext = [U[0] + q[0] * ell[0] + D - f[0] * U[0], U[1] + q[1] * ell[1] - f[1] * U[1]];
+      if (Math.min(ellNext[0], ellNext[1], UNext[0], UNext[1]) < 0) {
+        throw new RangeError('a stock turns negative');
+      }
+      dlnA += h * cal.g * (Math.exp(cal.lam * act.lnY - cal.oneMinusPhiR * dlnA) - 1);
+      ell = ellNext; U = UNext; fPrev = f;
+    }
+    return { cal: cal, scenario: sc, series: out, last: last };
+  }
+
+  /* ---------- extensions/pace.py ---------- */
+
+  var POINTS = [
+    { m_2030: 0.2, d_2030: 0.2, a_anchor: 0.30, g_a: 0.0, psi: 0.50, rho: 0.50, mu: 0.17, theta_H: 0.10 },
+    { m_2030: 0.3, d_2030: 0.4, a_anchor: 0.35, g_a: 0.028, psi: 0.75, rho: 0.25, mu: 0.08, theta_H: 0.25 },
+    { m_2030: 0.5, d_2030: 0.6, a_anchor: 0.45, g_a: 0.10, psi: 0.90, rho: 0.0, mu: 0.04, theta_H: 0.50 }
+  ];
+  var YEARS = CAL.tRead - CAL.tAnchor;
+
+  function has(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
+
+  function scenarioAt(pace, pinned) {
+    var p = pinned || {}, lower = Math.min(1, Math.floor(pace)), w = pace - lower;
+    var sc = {}, cal = {}, k;
+    for (k in POINTS[0]) sc[k] = (1 - w) * POINTS[lower][k] + w * POINTS[lower + 1][k];
+    for (k in CAL) cal[k] = CAL[k];
+    if (has(p, 'reach')) sc.m_2030 = p.reach;
+    if (has(p, 'use')) sc.d_2030 = p.use;
+    if (has(p, 'gain')) {
+      var a = Math.log(p.gain);
+      sc.a_anchor = Math.min(sc.a_anchor, a);
+      sc.g_a = (a - sc.a_anchor) / YEARS;
+    }
+    if (has(p, 'alone')) sc.psi = p.alone;
+    if (has(p, 'new_tasks')) sc.rho = p.new_tasks;
+    if (has(p, 'months')) sc.mu = Math.min(1, cal.mu_bar * 3 / p.months);
+    if (has(p, 'capital_supply')) cal.eps = p.capital_supply;
+    if (has(p, 'wage_rigidity')) cal.xi = p.wage_rigidity;
+    return { scenario: sc, cal: cal };
+  }
+
+  /* The eight dials as the page shows them, for the scenario a run actually used. */
+  function dialsOf(sc, cal) {
+    return {
+      reach: sc.m_2030, use: sc.d_2030, gain: Math.exp(sc.a_anchor + sc.g_a * YEARS),
+      alone: sc.psi, new_tasks: sc.rho, months: cal.mu_bar * 3 / sc.mu,
+      capital_supply: cal.eps, wage_rigidity: cal.xi
+    };
+  }
+
+  function run(pace, pinned) {
+    var s = scenarioAt(pace, pinned);
+    return simulate(s.scenario, s.cal);
+  }
+
+  /* ---------- extensions/ownership.py ---------- */
+
+  var WEALTH = { bottom50: 0.023 / 0.50, next40: 0.288 / 0.40, next9: 0.364 / 0.09, top1: 0.325 / 0.01 };
+  var HOUSEHOLDS = [
+    { key: 'knowledge_low', group: 'C', employed: true, wealth: WEALTH.bottom50 },
+    { key: 'knowledge_mid', group: 'C', employed: true, wealth: WEALTH.next40 },
+    { key: 'knowledge_out', group: 'C', employed: false, wealth: WEALTH.bottom50 },
+    { key: 'manual_low', group: 'N', employed: true, wealth: WEALTH.bottom50 },
+    { key: 'manual_mid', group: 'N', employed: true, wealth: WEALTH.next40 },
+    { key: 'owner', group: 'C', employed: true, wealth: WEALTH.top1 }
+  ];
+
+  function accounts(sim) {
+    var s = sim.series, k = sim.last, cal = sim.cal;
+    var capitalOutput = cal.s_K / cal.r_bar, net0 = cal.r_bar - cal.delta, net = s.net_return[k];
+    var wage0 = cal.s_L / (1 - cal.U_bar);
+    var acc = {
+      wage_0: wage0, wage_C: wage0 * Math.exp(s.lnW_C[k]), wage_N: wage0 * Math.exp(s.lnW_N[k]),
+      capital_0: net0 * capitalOutput,
+      pool_existing: (net - net0) * capitalOutput,
+      pool_new: net * (Math.exp(s.lnK[k]) - 1) * capitalOutput
+    };
+    acc.pool = acc.pool_existing + acc.pool_new;
+    return acc;
+  }
+
+  function incomeChange(acc, hh, shared) {
+    var wage = hh.employed ? (hh.group === 'C' ? acc.wage_C : acc.wage_N) : 0;
+    var owned = hh.wealth * (acc.capital_0 + (1 - shared) * acc.pool);
+    return (wage + owned + shared * acc.pool) / (acc.wage_0 + hh.wealth * acc.capital_0) - 1;
+  }
+
+  /* 0 if the household loses nothing even without sharing, null if no sharing is enough. */
+  function breakEvenShare(acc, hh) {
+    var none = incomeChange(acc, hh, 0), all = incomeChange(acc, hh, 1);
+    if (none >= 0) return 0;
+    if (all < 0) return null;
+    return none / (none - all);
+  }
+
+  return {
+    SERIES: SERIES, HOUSEHOLDS: HOUSEHOLDS, run: run, scenarioAt: scenarioAt, simulate: simulate,
+    dialsOf: dialsOf, accounts: accounts, incomeChange: incomeChange, breakEvenShare: breakEvenShare
+  };
+})();
+if (typeof module !== 'undefined') module.exports = AbundanceModel;
+</script>
+<script>
+(function () {
+  'use strict';
+  var M = AbundanceModel;
+  var T = JSON.parse(document.getElementById('strings').textContent);
+  var LOCALE = document.documentElement.lang;
+  var PRESETS = ['modest', 'substantial', 'extreme'];
+  var EPS = 1e-9;
+
+  var state = { pace: 1, shared: 0, pinned: {}, household: 'knowledge_low' };
+  var presets = [], grid = [], fineGrid = true, current = null;
+
+  function $(id) { return document.getElementById(id); }
+
+  /* ---------- numbers and text ---------- */
+
+  function number(x, digits, sign) {
+    var rounded = Number(x.toFixed(digits));
+    return new Intl.NumberFormat(LOCALE, {
+      minimumFractionDigits: digits, maximumFractionDigits: digits,
+      signDisplay: sign ? 'exceptZero' : 'auto'
+    }).format(rounded === 0 ? 0 : rounded).replace('-', '\u2212');
+  }
+  function percent(x, digits, sign) {
+    return T.percent.replace('{x}', number(100 * x, digits === undefined ? 0 : digits, sign));
+  }
+  function change(x) {
+    return percent(x, Math.abs(100 * x) < 9.95 ? 1 : 0, true);
+  }
+  function fill(template, values) {
+    return template.replace(/\{(\w+)\}/g, function (all, key) { return values[key]; });
+  }
+  function level(series, k) { return Math.exp(series[k]) - 1; }
+  function household(key) {
+    return M.HOUSEHOLDS.filter(function (h) { return h.key === key; })[0];
+  }
+
+  /* ---------- drawing ---------- */
+
+  function el(parent, tag, attributes, text) {
+    var node = document.createElementNS('http://www.w3.org/2000/svg', tag), k;
+    for (k in attributes) node.setAttribute(k, attributes[k]);
+    if (text !== undefined) node.textContent = text;
+    if (parent) parent.appendChild(node);
+    return node;
+  }
+  function canvas(holder, w, h, label) {
+    holder.textContent = '';
+    return el(holder, 'svg', { viewBox: '0 0 ' + w + ' ' + h, role: 'img', 'aria-label': label });
+  }
+  function line(points) {
+    return points.map(function (p, i) {
+      return (i ? 'L' : 'M') + p[0].toFixed(2) + ' ' + p[1].toFixed(2);
+    }).join('');
+  }
+  function linear(d0, d1, r0, r1) {
+    return function (v) { return r0 + (v - d0) / (d1 - d0) * (r1 - r0); };
+  }
+  function cells(row, values, tag) {
+    values.forEach(function (v) {
+      var c = document.createElement(tag || 'td');
+      c.textContent = v;
+      row.appendChild(c);
+    });
+  }
+  function table(holder, head, rows) {
+    holder.textContent = '';
+    var t = document.createElement('table');
+    cells(t.createTHead().insertRow(), head, 'th');
+    var body = t.createTBody();
+    rows.forEach(function (r) { cells(body.insertRow(), r); });
+    holder.appendChild(t);
+  }
+
+  /* ---------- tooltip ---------- */
+
+  var tip = $('tip');
+  function showTip(event, text) {
+    tip.textContent = text;
+    tip.classList.add('on');
+    var x = event.clientX + 14, y = event.clientY + 14;
+    if (x + tip.offsetWidth > window.innerWidth - 8) x = event.clientX - tip.offsetWidth - 14;
+    if (y + tip.offsetHeight > window.innerHeight - 8) y = event.clientY - tip.offsetHeight - 14;
+    tip.style.left = Math.max(4, x) + 'px';
+    tip.style.top = y + 'px';
+  }
+  function hideTip() { tip.classList.remove('on'); }
+
+  /* ---------- figure 1: paths ---------- */
+
+  function rateC(s, k) { return s.U_C[k] / (s.U_C[k] + s.ell_C[k]); }
+
+  var PANELS = [
+    { id: 'gdp', value: function (s, k) { return level(s.lnY, k); }, signed: true },
+    { id: 'wage_C', value: function (s, k) { return level(s.lnW_C, k); }, signed: true },
+    { id: 'wage_N', value: function (s, k) { return level(s.lnW_N, k); }, signed: true },
+    { id: 'jobless', value: rateC, signed: false }
+  ];
+
+  function atPreset() {
+    if (Object.keys(state.pinned).length) return -1;
+    var i = Math.round(state.pace);
+    return Math.abs(state.pace - i) < EPS ? i : -1;
+  }
+
+  function drawPaths() {
+    var first = 12, last = current.sim.last, own = atPreset();   // month 12 is January 2025
+    var runs = presets.map(function (p, i) { return { sim: p, name: T.presets[PRESETS[i]], preset: i }; });
+    var months = [], k;
+    for (k = first; k <= last; k++) months.push(k);
+
+    function extent(panels) {
+      var lo = 0, hi = 0;
+      panels.forEach(function (p) {
+        runs.concat([{ sim: current.sim }]).forEach(function (r) {
+          months.forEach(function (m) {
+            var v = p.value(r.sim.series, m);
+            lo = Math.min(lo, v); hi = Math.max(hi, v);
+          });
+        });
+      });
+      return [lo, hi];
+    }
+    var shared = extent(PANELS.slice(0, 3));
+    var domain = [Math.min(-0.15, Math.floor(shared[0] * 20) / 20), Math.max(0.35, Math.ceil(shared[1] * 20) / 20)];
+    var domainU = [0, Math.max(0.2, Math.ceil(extent([PANELS[3]])[1] * 20) / 20)];
+
+    PANELS.forEach(function (panel) {
+      var holder = $('panel-' + panel.id), w = Math.max(140, holder.clientWidth), h = 178;
+      var left = 32, right = w - (w < 190 ? 50 : 66), top = 10, bottom = h - 20;
+      var dom = panel.signed ? domain : domainU;
+      var x = linear(first, last, left, right), y = linear(dom[0], dom[1], bottom, top);
+      var end = panel.value(current.sim.series, last);
+      var svg = canvas(holder, w, h, fill(T.panel_label, {
+        what: T.panels[panel.id], value: percent(end, 1, panel.signed),
+        modest: percent(panel.value(presets[0].series, last), 1, panel.signed),
+        substantial: percent(panel.value(presets[1].series, last), 1, panel.signed),
+        extreme: percent(panel.value(presets[2].series, last), 1, panel.signed)
+      }));
+
+      var step = (dom[1] - dom[0]) > 0.7 ? 0.5 : (panel.signed ? 0.1 : 0.05), v;
+      for (v = Math.ceil(dom[0] / step - EPS) * step; v <= dom[1] + EPS; v += step) {
+        el(svg, 'text', { x: left - 6, y: y(v) + 3.5, 'text-anchor': 'end' }, number(100 * v, 0, panel.signed));
+      }
+      el(svg, 'line', { x1: left, x2: right, y1: y(0), y2: y(0), stroke: 'var(--rule)', 'stroke-width': 1 });
+      el(svg, 'text', { x: left, y: h - 4 }, '2025');
+      el(svg, 'text', { x: right, y: h - 4, 'text-anchor': 'middle' }, '2030');
+
+      function path(sim) {
+        return line(months.map(function (m) { return [x(m), y(panel.value(sim.series, m))]; }));
+      }
+      var labels = [];
+      runs.forEach(function (r) {
+        if (r.preset === own) return;
+        el(svg, 'path', { d: path(r.sim), fill: 'none', stroke: 'var(--ghost)', 'stroke-width': 1.25 });
+        labels.push({ y: y(panel.value(r.sim.series, last)), text: r.name });
+      });
+      el(svg, 'path', { d: path(current.sim), fill: 'none', stroke: 'var(--ember)', 'stroke-width': 2 });
+      labels.push({ y: y(end), text: percent(end, 1, panel.signed), strong: true });
+
+      // Keep the labels apart: the reader's own value stays at its line, the others give way.
+      labels.sort(function (a, b) { return a.y - b.y; });
+      var mine = labels.findIndex(function (l) { return l.strong; }), i;
+      for (i = mine - 1; i >= 0; i--) labels[i].y = Math.min(labels[i].y, labels[i + 1].y - 13);
+      for (i = mine + 1; i < labels.length; i++) labels[i].y = Math.max(labels[i].y, labels[i - 1].y + 13);
+      labels.forEach(function (l) {
+        if (!l.strong && w < 190) return;   // no room for names on a phone; the table has them
+        el(svg, 'text', { x: right + 6, y: l.y + 3.5, 'class': l.strong ? 'strong' : 'tag' }, l.text);
+      });
+
+      var hair = el(svg, 'line', { y1: top, y2: bottom, stroke: 'var(--muted)', 'stroke-width': 1, visibility: 'hidden' });
+      var hit = el(svg, 'rect', { x: left, y: top, width: right - left, height: bottom - top, fill: 'transparent' });
+      hit.addEventListener('pointermove', function (e) {
+        var box = svg.getBoundingClientRect();
+        var m = Math.round(first + ((e.clientX - box.left) * w / box.width - left) / (right - left) * (last - first));
+        m = Math.max(first, Math.min(last, m));
+        hair.setAttribute('x1', x(m)); hair.setAttribute('x2', x(m));
+        hair.setAttribute('visibility', 'visible');
+        var date = new Date(Date.UTC(2024, m, 1)).toLocaleDateString(LOCALE, { month: 'short', year: 'numeric', timeZone: 'UTC' });
+        var rows = [percent(panel.value(current.sim.series, m), 1, panel.signed) + '  ' + T.yours];
+        runs.forEach(function (r) {
+          if (r.preset !== own) rows.push(percent(panel.value(r.sim.series, m), 1, panel.signed) + '  ' + r.name);
+        });
+        showTip(e, date + '\n' + rows.join('\n'));
+      });
+      hit.addEventListener('pointerleave', function () { hair.setAttribute('visibility', 'hidden'); hideTip(); });
+    });
+
+    var all = presets.concat([current.sim]);
+    function row(name, value) { return [name].concat(all.map(value)); }
+    table($('table-paths'), [T.table.measure].concat(PRESETS.map(function (p) { return T.presets[p]; }), [T.yours]), [
+      row(T.panels.gdp, function (s) { return percent(level(s.series.lnY, last), 1, true); }),
+      row(T.table.wage_avg, function (s) { return percent(level(s.series.lnW_avg, last), 1, true); }),
+      row(T.panels.wage_C, function (s) { return percent(level(s.series.lnW_C, last), 1, true); }),
+      row(T.panels.wage_N, function (s) { return percent(level(s.series.lnW_N, last), 1, true); }),
+      row(T.panels.jobless, function (s) { return percent(rateC(s.series, last), 1); }),
+      row(T.table.jobless_all, function (s) { return percent(s.series.U_C[last] + s.series.U_N[last], 1); }),
+      row(T.table.labor_share, function (s) { return percent(s.cal.s_L * Math.exp(s.series.lnSL[last]), 1); }),
+      row(T.table.net_return, function (s) { return percent(s.series.net_return[last], 1); })
+    ]);
+  }
+
+  /* ---------- figure 2: households ---------- */
+
+  function drawHouseholds() {
+    var holder = $('households'), w = Math.max(280, holder.clientWidth), wide = w >= 640;
+    var rows = M.HOUSEHOLDS.map(function (h) {
+      return {
+        name: T.households[h.key][0], sub: T.households[h.key][1],
+        none: M.incomeChange(current.acc, h, 0), all: M.incomeChange(current.acc, h, 1),
+        now: M.incomeChange(current.acc, h, state.shared), breakEven: M.breakEvenShare(current.acc, h)
+      };
+    });
+    var top = rows.reduce(function (m, r) { return Math.max(m, r.none, r.all); }, 1);
+    var domain = [-1, Math.ceil(top * 2 - EPS) / 2];
+    var left = wide ? 292 : 10, right = w - 66, head = 26, rowHeight = wide ? 50 : 70;
+    var h = head + rows.length * rowHeight, x = linear(domain[0], domain[1], left, right);
+    var svg = canvas(holder, w, h, T.households_label + ' ' + rows.map(function (r) {
+      return r.name + ', ' + r.sub + ': ' + change(r.now);
+    }).join('; ') + '.');
+
+    for (var v = domain[0]; v <= domain[1] + EPS; v += 0.5) {
+      var zero = Math.abs(v) < EPS;
+      el(svg, 'line', { x1: x(v), x2: x(v), y1: head - 6, y2: h - 8, stroke: zero ? 'var(--muted)' : 'var(--hairline)', 'stroke-width': 1 });
+      if (!wide && Math.abs(v % 1) > EPS) continue;   // a phone has room for every second label
+      el(svg, 'text', { x: x(v), y: 12, 'text-anchor': v === -1 && !wide ? 'start' : 'middle' }, zero ? T.as_before : percent(v, 0, true));
+    }
+    rows.forEach(function (r, i) {
+      var y0 = head + i * rowHeight, y = y0 + (wide ? 21 : 50);
+      el(svg, 'text', { x: wide ? 0 : left, y: y0 + 18, 'class': 'name' + (wide ? '' : ' halo') }, r.name);
+      el(svg, 'text', { x: wide ? 0 : left, y: y0 + 34, 'class': 'sub' + (wide ? '' : ' halo') }, r.sub);
+      el(svg, 'line', { x1: x(r.none), x2: x(r.all), y1: y, y2: y, stroke: 'var(--ghost)', 'stroke-width': 2 });
+      el(svg, 'circle', { cx: x(r.none), cy: y, r: 3.5, fill: 'var(--surface)', stroke: 'var(--ghost)', 'stroke-width': 2 });
+      el(svg, 'line', { x1: x(r.all), x2: x(r.all), y1: y - 6, y2: y + 6, stroke: 'var(--ghost)', 'stroke-width': 2 });
+      var tone = r.now < -0.0005 ? 'var(--ember)' : (r.now > 0.0005 ? 'var(--steel)' : 'var(--ink)');
+      el(svg, 'circle', { cx: x(r.now), cy: y, r: 6, fill: tone, stroke: 'var(--surface)', 'stroke-width': 2 });
+      el(svg, 'text', { x: w, y: y + 4, 'text-anchor': 'end', 'class': 'strong', style: 'font-size:13px' }, change(r.now));
+      var hit = el(svg, 'rect', { x: left, y: y - 16, width: right - left, height: 32, fill: 'transparent' });
+      hit.addEventListener('pointermove', function (e) {
+        showTip(e, r.name + '\n' + change(r.none) + '  ' + T.table.none + '\n' + change(r.now) + '  ' + T.yours +
+          '\n' + change(r.all) + '  ' + T.table.all);
+      });
+      hit.addEventListener('pointerleave', hideTip);
+    });
+
+    table($('table-households'), [T.table.household, T.table.none, T.yours, T.table.all, T.table.break_even], rows.map(function (r) {
+      return [r.name + ', ' + r.sub, change(r.none), change(r.now), change(r.all),
+        r.breakEven === null ? T.table.never : (r.breakEven === 0 ? T.table.no_loss : percent(r.breakEven))];
+    }));
+  }
+
+  /* ---------- figure 3: pace against sharing ---------- */
+
+  var map = null;
+
+  function drawMap() {
+    var holder = $('map'), w = Math.max(280, holder.clientWidth), h = w < 560 ? 340 : 400;
+    var left = 46, right = w - 14, top = 28, bottom = h - 40, small = w < 560;
+    var x = linear(0, 2, left, right), y = linear(0, 1, bottom, top);
+    var hh = household(state.household), name = T.households[state.household].join(', ');
+    var svg = canvas(holder, w, h, fill(T.map_label, { household: name }));
+    map = { svg: svg, w: w, x0: left, x1: right, y0: bottom, y1: top };
+
+    var defs = el(svg, 'defs', {}), clip = el(defs, 'clipPath', { id: 'plane' });
+    el(clip, 'rect', { x: left, y: top, width: right - left, height: bottom - top });
+
+    // Income is linear in the shared part: change = none + (all - none) * shared at every pace.
+    var known = grid.filter(function (g) { return g.acc; }).map(function (g) {
+      var none = M.incomeChange(g.acc, hh, 0);
+      return { pace: g.pace, none: none, slope: M.incomeChange(g.acc, hh, 1) - none };
+    });
+    var fine = [], i, j;
+    for (i = 0; i + 1 < known.length; i++) {
+      for (j = 0; j < 8; j++) {
+        var f = j / 8, a = known[i], b = known[i + 1];
+        fine.push({ pace: a.pace + f * (b.pace - a.pace), none: a.none + f * (b.none - a.none), slope: a.slope + f * (b.slope - a.slope) });
+      }
+    }
+    if (known.length) fine.push(known[known.length - 1]);
+
+    var plane = el(svg, 'g', { 'clip-path': 'url(#plane)' });
+    el(plane, 'rect', { x: left, y: top, width: right - left, height: bottom - top, fill: 'var(--steel-wash)' });
+    function clamp(v) { return Math.max(0, Math.min(1, v)); }
+    var lower = [], upper = [];
+    fine.forEach(function (p) {
+      var root = Math.abs(p.slope) < EPS ? (p.none < 0 ? 1 : 0) : clamp(-p.none / p.slope);
+      var losing = p.slope >= 0 ? [0, root] : [root, 1];
+      lower.push([x(p.pace), y(losing[0])]);
+      upper.push([x(p.pace), y(losing[1])]);
+    });
+    if (fine.length) {
+      var region = line(lower.concat(upper.reverse())) + 'Z';
+      el(plane, 'path', { d: region, fill: 'var(--surface)' });
+      el(plane, 'path', { d: region, fill: 'var(--ember-wash)' });
+    }
+
+    var lo = Infinity, hi = -Infinity;
+    fine.forEach(function (p) {
+      lo = Math.min(lo, p.none, p.none + p.slope);
+      hi = Math.max(hi, p.none, p.none + p.slope);
+    });
+    var step = [0.01, 0.02, 0.05, 0.1, 0.2, 0.25, 0.5, 1].filter(function (s) { return (hi - lo) / s <= 8; })[0] || 1;
+    var labels = [];
+    for (var n = Math.ceil(lo / step - EPS); n * step <= hi + EPS; n++) {
+      var L = n * step, inside = [], points = [];
+      fine.forEach(function (p) {
+        if (Math.abs(p.slope) < EPS) return;
+        var s = (L - p.none) / p.slope;
+        points.push([x(p.pace), y(Math.max(-3, Math.min(4, s)))]);
+        if (s >= 0.04 && s <= 0.96) inside.push([x(p.pace), y(s)]);
+      });
+      if (!points.length) continue;
+      el(plane, 'path', {
+        d: line(points), fill: 'none', 'stroke-linejoin': 'round',
+        stroke: n === 0 ? 'var(--ink)' : 'var(--ghost)', 'stroke-width': n === 0 ? 2 : 1
+      });
+      if (inside.length) labels.push({ at: inside, text: n === 0 ? T.breaks_even : percent(L, step < 0.01 ? 1 : 0, true), strong: n === 0 });
+    }
+
+    var places = [
+      { at: [0.06, 0.05], anchor: 'start', text: T.places.mundane },
+      { at: [1.96, 0.05], anchor: 'end', text: T.places.feudal },
+      { at: [1.96, 0.93], anchor: 'end', text: T.places.pluralist }
+    ];
+    var taken = places.map(function (p) {
+      var width = p.text.length * 7.6, px = x(p.at[0]), py = y(p.at[1]);
+      return p.anchor === 'start' ? [px, py - 16, px + width, py + 6] : [px - width, py - 16, px, py + 6];
+    });
+    function free(box) {
+      return box[0] > left + 2 && box[2] < right - 2 && taken.every(function (t) {
+        return box[2] < t[0] || box[0] > t[2] || box[3] < t[1] || box[1] > t[3];
+      });
+    }
+    labels.sort(function (p, q) { return (q.strong ? 1 : 0) - (p.strong ? 1 : 0); });
+    labels.forEach(function (l) {
+      var middle = Math.floor(l.at.length / 2), half = l.text.length * 3.5 + 3;
+      for (var d = 0; d <= middle; d++) {
+        for (var side = -1; side <= 1; side += 2) {
+          var p = l.at[middle + side * d];
+          if (!p) continue;
+          var box = [p[0] - half, p[1] - 9, p[0] + half, p[1] + 9];
+          if (!free(box)) continue;
+          taken.push(box);
+          el(svg, 'text', { x: p[0], y: p[1] + 4, 'text-anchor': 'middle', 'class': 'halo' + (l.strong ? ' strong' : '') }, l.text);
+          return;
+        }
+      }
+    });
+    places.forEach(function (p) {
+      el(svg, 'text', { x: x(p.at[0]), y: y(p.at[1]), 'text-anchor': p.anchor, 'class': 'place' + (small ? ' halo' : '') }, p.text);
+    });
+
+    el(svg, 'text', { x: 0, y: 12, 'class': 'sub' }, T.axis_shared);
+    [0, 0.5, 1].forEach(function (v) {
+      el(svg, 'text', { x: left - 7, y: y(v) + 4, 'text-anchor': 'end' }, percent(v));
+    });
+    PRESETS.forEach(function (p, k) {
+      el(svg, 'line', { x1: x(k), x2: x(k), y1: bottom, y2: bottom + 5, stroke: 'var(--muted)' });
+      el(svg, 'text', { x: x(k), y: bottom + 18, 'text-anchor': ['start', 'middle', 'end'][k] }, T.presets[p]);
+    });
+    if (!small) el(svg, 'text', { x: right, y: h - 5, 'text-anchor': 'end', 'class': 'sub' }, T.beyond);
+
+    el(svg, 'line', { x1: x(state.pace), x2: x(state.pace), y1: y(state.shared), y2: bottom, stroke: 'var(--ink)', 'stroke-width': 1, 'stroke-dasharray': '2 3' });
+    el(svg, 'line', { x1: left, x2: x(state.pace), y1: y(state.shared), y2: y(state.shared), stroke: 'var(--ink)', 'stroke-width': 1, 'stroke-dasharray': '2 3' });
+    el(svg, 'circle', { cx: x(state.pace), cy: y(state.shared), r: 8, fill: 'var(--ink)', stroke: 'var(--surface)', 'stroke-width': 2.5 });
+
+    var be = M.breakEvenShare(current.acc, hh);
+    $('verdict').textContent = fill(be === null ? T.verdict.never : (be === 0 ? T.verdict.no_loss : T.verdict.needs), {
+      household: name, share: be === null ? '' : percent(be), change: change(M.incomeChange(current.acc, hh, state.shared))
+    });
+  }
+
+  function fromMap(event) {
+    var box = map.svg.getBoundingClientRect(), scale = map.w / box.width;
+    var px = (event.clientX - box.left) * scale, py = (event.clientY - box.top) * scale;
+    var pace = 2 * (px - map.x0) / (map.x1 - map.x0), shared = (map.y0 - py) / (map.y0 - map.y1);
+    set({
+      pace: Math.max(0, Math.min(2, Math.round(pace * 20) / 20)),
+      shared: Math.max(0, Math.min(1, Math.round(shared * 20) / 20))
+    });
+  }
+  (function () {
+    var holder = $('map'), dragging = false;
+    holder.addEventListener('pointerdown', function (e) {
+      dragging = true;
+      holder.setPointerCapture(e.pointerId);
+      fromMap(e);
+    });
+    holder.addEventListener('pointermove', function (e) { if (dragging) fromMap(e); });
+    ['pointerup', 'pointercancel'].forEach(function (n) {
+      holder.addEventListener(n, function () { dragging = false; });
+    });
+  })();
+
+  /* ---------- controls ---------- */
+
+  var DIALS = {
+    reach: { min: 0.15, max: 0.6, step: 0.01, show: function (v) { return percent(v); } },
+    use: { min: 0.12, max: 0.95, step: 0.01, show: function (v) { return percent(v); } },
+    gain: { min: 1, max: 4, step: 0.05, show: function (v) { return number(v, 2) + '\u00d7'; } },
+    alone: { min: 0, max: 1, step: 0.05, show: function (v) { return percent(v); } },
+    new_tasks: { min: 0, max: 1, step: 0.05, show: function (v) { return percent(v); } },
+    months: { min: 1, max: 36, step: 1, show: function (v) { return fill(T.months, { x: number(v, 0) }); } },
+    capital_supply: { min: 1, max: 10, step: 0.5, show: function (v) { return number(v, 1); } },
+    wage_rigidity: { min: 0, max: 0.9, step: 0.05, show: function (v) { return percent(v); } }
+  };
+
+  Object.keys(DIALS).forEach(function (key) {
+    var d = DIALS[key], input = $('dial-' + key);
+    input.min = d.min; input.max = d.max; input.step = d.step;
+    input.addEventListener('input', function () {
+      var pinned = {}, k;
+      for (k in state.pinned) pinned[k] = state.pinned[k];
+      pinned[key] = Number(input.value);
+      set({ pinned: pinned });
+    });
+    input.addEventListener('change', function () { fineGrid = true; set({ pinned: state.pinned }); });
+  });
+  $('reset').addEventListener('click', function () { fineGrid = true; set({ pinned: {} }); });
+  $('pace').addEventListener('input', function (e) { set({ pace: Number(e.target.value) }); });
+  $('shared').addEventListener('input', function (e) { set({ shared: Number(e.target.value) / 100 }); });
+  $('household').addEventListener('change', function (e) { set({ household: e.target.value }); });
+  Array.prototype.forEach.call(document.querySelectorAll('.ticks button'), function (b) {
+    b.addEventListener('click', function () {
+      var patch = {};
+      patch[b.dataset.control] = Number(b.value);
+      set(patch);
+    });
+  });
+  M.HOUSEHOLDS.forEach(function (h) {
+    var o = document.createElement('option');
+    o.value = h.key;
+    o.textContent = T.households[h.key].join(', ');
+    $('household').appendChild(o);
+  });
+
+  function paceName() {
+    var i = Math.round(state.pace);
+    if (Math.abs(state.pace - i) < EPS) return T.presets[PRESETS[i]];
+    var low = Math.floor(state.pace);
+    return fill(T.between, { a: T.presets[PRESETS[low]], b: T.presets[PRESETS[low + 1]] });
+  }
+
+  function syncControls() {
+    $('pace').value = state.pace;
+    $('pace').setAttribute('aria-valuetext', paceName());
+    $('pace-out').textContent = paceName();
+    $('shared').value = Math.round(100 * state.shared);
+    $('shared').setAttribute('aria-valuetext', percent(state.shared));
+    $('shared-out').textContent = percent(state.shared);
+    $('household').value = state.household;
+    Array.prototype.forEach.call(document.querySelectorAll('.ticks button'), function (b) {
+      b.setAttribute('aria-pressed', String(Math.abs(state[b.dataset.control] - Number(b.value)) < EPS));
+    });
+    var s = M.scenarioAt(state.pace, state.pinned), dials = M.dialsOf(s.scenario, s.cal);
+    Object.keys(DIALS).forEach(function (key) {
+      var pinned = Object.prototype.hasOwnProperty.call(state.pinned, key);
+      if (!pinned) $('dial-' + key).value = dials[key];
+      $('dial-' + key).setAttribute('aria-valuetext', DIALS[key].show(dials[key]));
+      $('dial-' + key + '-out').textContent = DIALS[key].show(dials[key]);
+      $('dial-' + key).closest('.dial').classList.toggle('pinned', pinned);
+    });
+    $('reset').disabled = !Object.keys(state.pinned).length;
+  }
+
+  /* ---------- one pass ---------- */
+
+  function attempt(pace, pinned) {
+    try {
+      var sim = M.run(pace, pinned);
+      return { pace: pace, sim: sim, acc: M.accounts(sim) };
+    } catch (e) {
+      return { pace: pace, sim: null, acc: null };   // no equilibrium at these assumptions
+    }
+  }
+  /* Coarse while a dial moves, fine once it rests, so that dragging stays smooth on a phone. */
+  function computeGrid() {
+    var steps = fineGrid ? 40 : 20;
+    fineGrid = false;
+    grid = [];
+    for (var i = 0; i <= steps; i++) grid.push(attempt(2 * i / steps, state.pinned));
+  }
+
+  function writeSentences() {
+    var s = current.sim.series, k = current.sim.last, acc = current.acc;
+    $('readout').textContent = fill(level(s.lnY, k) >= 0 ? T.readout : T.readout_less, {
+      gdp: percent(Math.abs(level(s.lnY, k)), 1),
+      labor: percent(current.sim.cal.s_L * Math.exp(s.lnSL[k])),
+      jobless: percent(rateC(s, k)),
+      before: percent(rateC(s, 0))
+    });
+    $('pool').textContent = acc.pool <= 0.0005 ? T.pool_none : fill(T.pool, {
+      pool: percent(acc.pool, 1), existing: percent(acc.pool_existing / acc.pool), fresh: percent(acc.pool_new / acc.pool)
+    });
+  }
+
+  function render() {
+    syncControls();
+    var next = attempt(state.pace, state.pinned);
+    $('problem').hidden = !!next.sim;
+    if (!next.sim) return;   // keep the last valid picture under the message
+    current = next;
+    writeSentences();
+    drawPaths();
+    drawHouseholds();
+    drawMap();
+  }
+
+  var queued = false, stale = false;
+  function set(patch) {
+    for (var k in patch) state[k] = patch[k];
+    if ('pinned' in patch) stale = true;
+    if (queued) return;
+    queued = true;
+    window.requestAnimationFrame(function () {
+      queued = false;
+      if (stale) { computeGrid(); stale = false; }
+      render();
+    });
+  }
+
+  presets = [0, 1, 2].map(function (p) { return M.run(p); });
+  computeGrid();
+  render();
+  var width = window.innerWidth;
+  window.addEventListener('resize', function () {
+    if (window.innerWidth === width) return;   // phones resize when the address bar moves
+    width = window.innerWidth;
+    set({});
+  });
+})();
+</script>
+</body>
+</html>

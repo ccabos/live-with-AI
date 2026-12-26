@@ -8,6 +8,7 @@ kramdown:
   syntax_highlighter: rouge
 exclude:
   - README.md
+  - lab
   - Gemfile
   - Gemfile.lock
 defaults:

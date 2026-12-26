@@ -426,7 +426,7 @@ flowchart TD
     T --> S3["Epistemic strand"]
     T --> S4["Self and meaning strand"]
     T --> S5["Format-driven spin-offs"]
-    S1 --> A["A · The Paradox of Abundance — §3a"]
+    S1 --> A["A · The Paradox of Abundance — WRITTEN"]
     S1 --> B["B · Beyond GDP — §3c"]
     S2 --> C["C · Who Owns the Means of Cognition — §6"]
     S3 --> D["D · Truth After Synthesis — §2"]
@@ -439,8 +439,12 @@ flowchart TD
     J -.->|"counterweight"| K
 ```
 
-### A · The Paradox of Abundance *(from §3a)*
+### A · The Paradox of Abundance *(written — `paradox-of-abundance.md` / `.de.md`, model: `abundance.html`)*
 The economics of cheap cognition: more value created, less of it captured as wage income.
+Calculating it for the United States up to 2030 corrected the claim below in one respect: total pay
+stays about where it would be without AI in the published scenarios, while nearly all the extra
+income goes to capital.
+It shrinks for office and knowledge work, and for work as a whole only if capital stays scarce.
 
 ```mermaid
 flowchart TD

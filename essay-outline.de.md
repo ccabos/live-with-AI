@@ -485,7 +485,7 @@ flowchart TD
     T --> S3["Epistemischer Strang"]
     T --> S4["Strang Selbst und Sinn"]
     T --> S5["Formatgetriebene Ableger"]
-    S1 --> A["A · Das Paradox des Überflusses – §3a"]
+    S1 --> A["A · Das Paradox des Überflusses – GESCHRIEBEN"]
     S1 --> B["B · Jenseits des BIP – §3c"]
     S2 --> C["C · Wem die Mittel der Kognition gehören – §6"]
     S3 --> D["D · Wahrheit nach der Synthese – §2"]
@@ -498,8 +498,12 @@ flowchart TD
     J -.->|"Gegengewicht"| K
 ```
 
-### A · Das Paradox des Überflusses *(aus §3a)*
+### A · Das Paradox des Überflusses *(geschrieben – `paradox-of-abundance.md` / `.de.md`, Modell: `abundance.de.html`)*
 Die Ökonomie billiger Kognition: mehr Wert geschaffen, weniger davon als Lohn eingefangen.
+Die Rechnung für die USA bis 2030 hat die Behauptung unten in einem Punkt korrigiert: Die Löhne
+insgesamt bleiben in den veröffentlichten Szenarien etwa so hoch wie ohne KI, während fast das ganze
+zusätzliche Einkommen ans Kapital geht. Sie schrumpfen für Büro- und Wissensberufe, und für die Arbeit insgesamt nur,
+wenn Kapital knapp bleibt.
 
 ```mermaid
 flowchart TD

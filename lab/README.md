@@ -63,6 +63,8 @@ are right.
   investment less attractive, there would be less to share, and the model cannot say how much.
 - **Most of the pool is the return on capital that has to be built first** (72 percent in the extreme
   scenario). What people give up to pay for it is not deducted.
+- **Every dollar of wealth earns the same.** A house does not pay a dividend on data centers, so the
+  gain of households whose wealth is mostly their home is probably too high.
 - **No taxes, benefits or pensions.** A household without a job has no wage at all.
 - **Wealth shares** are the Federal Reserve's for 2026 Q2 as released on 18 September 2026. They were read
   from search results, because the Fed's own pages could not be reached; the four shares add up to

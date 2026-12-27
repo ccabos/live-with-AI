@@ -6,8 +6,9 @@
   var PRESETS = ['modest', 'substantial', 'extreme'];
   var EPS = 1e-9;
 
-  var state = { pace: 1, shared: 0, pinned: {}, household: 'knowledge_low' };
-  var presets = [], grid = [], fineGrid = true, current = null;
+  var root = document.documentElement;
+  var state = { country: root.dataset.country, pace: 1, shared: 0, abroad: 0, pinned: {}, household: 'knowledge_low' };
+  var published = {}, presets = [], grid = [], fineGrid = true, current = null;
 
   function $(id) { return document.getElementById(id); }
 
@@ -30,9 +31,13 @@
     return template.replace(/\{(\w+)\}/g, function (all, key) { return values[key]; });
   }
   function level(series, k) { return Math.exp(series[k]) - 1; }
+  function households() { return M.COUNTRIES[state.country].households; }
   function household(key) {
-    return M.HOUSEHOLDS.filter(function (h) { return h.key === key; })[0];
+    return households().filter(function (h) { return h.key === key; })[0];
   }
+  function nameOf(key) { return T.households[state.country][key]; }
+  /* The paper knows no other countries. Only the German page asks what goes abroad. */
+  function abroad() { return state.country === 'de' ? state.abroad : 0; }
 
   /* ---------- drawing ---------- */
 
@@ -203,11 +208,12 @@
 
   function drawHouseholds() {
     var holder = $('households'), w = Math.max(280, holder.clientWidth), wide = w >= 640;
-    var rows = M.HOUSEHOLDS.map(function (h) {
+    var rows = households().map(function (h) {
       return {
-        name: T.households[h.key][0], sub: T.households[h.key][1],
-        none: M.incomeChange(current.acc, h, 0), all: M.incomeChange(current.acc, h, 1),
-        now: M.incomeChange(current.acc, h, state.shared), breakEven: M.breakEvenShare(current.acc, h)
+        name: nameOf(h.key)[0], sub: nameOf(h.key)[1],
+        none: M.incomeChange(current.acc, h, 0, abroad()), all: M.incomeChange(current.acc, h, 1, abroad()),
+        now: M.incomeChange(current.acc, h, state.shared, abroad()),
+        breakEven: M.breakEvenShare(current.acc, h, abroad())
       };
     });
     var top = rows.reduce(function (m, r) { return Math.max(m, r.none, r.all); }, 1);
@@ -256,7 +262,7 @@
     var holder = $('map'), w = Math.max(280, holder.clientWidth), h = w < 560 ? 340 : 400;
     var left = 46, right = w - 14, top = 28, bottom = h - 40, small = w < 560;
     var x = linear(0, 2, left, right), y = linear(0, 1, bottom, top);
-    var hh = household(state.household), name = T.households[state.household].join(', ');
+    var hh = household(state.household), name = nameOf(state.household).join(', ');
     var svg = canvas(holder, w, h, fill(T.map_label, { household: name }));
     map = { svg: svg, w: w, x0: left, x1: right, y0: bottom, y1: top };
 
@@ -265,8 +271,8 @@
 
     // Income is linear in the shared part: change = none + (all - none) * shared at every pace.
     var known = grid.filter(function (g) { return g.acc; }).map(function (g) {
-      var none = M.incomeChange(g.acc, hh, 0);
-      return { pace: g.pace, none: none, slope: M.incomeChange(g.acc, hh, 1) - none };
+      var none = M.incomeChange(g.acc, hh, 0, abroad());
+      return { pace: g.pace, none: none, slope: M.incomeChange(g.acc, hh, 1, abroad()) - none };
     });
     var fine = [], i, j;
     for (i = 0; i + 1 < known.length; i++) {
@@ -349,7 +355,7 @@
       el(svg, 'text', { x: x(p.at[0]), y: y(p.at[1]), 'text-anchor': p.anchor, 'class': 'place' + (small ? ' halo' : '') }, p.text);
     });
 
-    el(svg, 'text', { x: 0, y: 12, 'class': 'sub' }, T.axis_shared);
+    el(svg, 'text', { x: 0, y: 12, 'class': 'sub' }, abroad() > 0 ? T.axis_shared_home : T.axis_shared);
     [0, 0.5, 1].forEach(function (v) {
       el(svg, 'text', { x: left - 7, y: y(v) + 4, 'text-anchor': 'end' }, percent(v));
     });
@@ -363,9 +369,11 @@
     el(svg, 'line', { x1: left, x2: x(state.pace), y1: y(state.shared), y2: y(state.shared), stroke: 'var(--ink)', 'stroke-width': 1, 'stroke-dasharray': '2 3' });
     el(svg, 'circle', { cx: x(state.pace), cy: y(state.shared), r: 8, fill: 'var(--ink)', stroke: 'var(--surface)', 'stroke-width': 2.5 });
 
-    var be = M.breakEvenShare(current.acc, hh);
-    $('verdict').textContent = fill(be === null ? T.verdict.never : (be === 0 ? T.verdict.no_loss : T.verdict.needs), {
-      household: name, share: be === null ? '' : percent(be), change: change(M.incomeChange(current.acc, hh, state.shared))
+    var be = M.breakEvenShare(current.acc, hh, abroad());
+    var needs = abroad() > 0 ? T.verdict.needs_home : T.verdict.needs;
+    $('verdict').textContent = fill(be === null ? T.verdict.never : (be === 0 ? T.verdict.no_loss : needs), {
+      household: name, share: be === null ? '' : percent(be),
+      change: change(M.incomeChange(current.acc, hh, state.shared, abroad()))
     });
   }
 
@@ -418,6 +426,7 @@
   $('reset').addEventListener('click', function () { fineGrid = true; set({ pinned: {} }); });
   $('pace').addEventListener('input', function (e) { set({ pace: Number(e.target.value) }); });
   $('shared').addEventListener('input', function (e) { set({ shared: Number(e.target.value) / 100 }); });
+  $('abroad').addEventListener('input', function (e) { set({ abroad: Number(e.target.value) / 100 }); });
   $('household').addEventListener('change', function (e) { set({ household: e.target.value }); });
   Array.prototype.forEach.call(document.querySelectorAll('.ticks button'), function (b) {
     b.addEventListener('click', function () {
@@ -426,11 +435,50 @@
       set(patch);
     });
   });
-  M.HOUSEHOLDS.forEach(function (h) {
-    var o = document.createElement('option');
-    o.value = h.key;
-    o.textContent = T.households[h.key].join(', ');
-    $('household').appendChild(o);
+
+  /* ---------- the country ---------- */
+
+  function drawInputs() {
+    var us = M.COUNTRIES.us, de = M.COUNTRIES.de;
+    function row(key, value) { return [T.inputs[key][0], value(us), value(de), T.inputs[key][1]]; }
+    table($('table-inputs'), T.inputs.head, [
+      row('cognitive', function (c) { return percent(c.cal.shareC); }),
+      row('labor_share', function (c) { return percent(c.cal.s_L); }),
+      row('capital', function (c) { return number(c.cal.s_K / c.cal.r_bar, 1); }),
+      row('jobless', function (c) { return percent(c.cal.U_bar, 1); }),
+      row('separations', function (c) { return percent(c.cal.qAnnual); }),
+      row('filling', function (c) { return percent(c.cal.piBar); }),
+      row('switching', function (c) { return number(c.cal.mu_bar, 2); }),
+      row('bottom50', function (c) { return percent(c.bottom50, 1); }),
+      row('top10', function (c) { return percent(c.top10); })
+    ]);
+  }
+  /* Everything that hangs on the country and on nothing else. The prose is switched by the style sheet. */
+  function enter(country) {
+    state.country = country;
+    root.dataset.country = country;
+    presets = published[country] || (published[country] = [0, 1, 2].map(function (p) { return M.run(p, {}, country); }));
+    if (!household(state.household)) state.household = 'knowledge_low';
+    $('household').textContent = '';
+    households().forEach(function (h) {
+      var o = document.createElement('option');
+      o.value = h.key;
+      o.textContent = nameOf(h.key).join(', ');
+      $('household').appendChild(o);
+    });
+    choices.forEach(function (b) { b.setAttribute('aria-pressed', String(b.value === country)); });
+    var other = $('other-language');
+    other.href = other.getAttribute('href').split('?')[0] + '?country=' + country;
+  }
+  var choices = Array.prototype.slice.call(document.querySelectorAll('.choice button'));
+  choices.forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (b.value === state.country) return;
+      enter(b.value);
+      fineGrid = true;
+      set({ pinned: state.pinned });
+      try { window.history.replaceState(null, '', '?country=' + b.value); } catch (e) { /* a local file */ }
+    });
   });
 
   function paceName() {
@@ -447,11 +495,14 @@
     $('shared').value = Math.round(100 * state.shared);
     $('shared').setAttribute('aria-valuetext', percent(state.shared));
     $('shared-out').textContent = percent(state.shared);
+    $('abroad').value = Math.round(100 * state.abroad);
+    $('abroad').setAttribute('aria-valuetext', percent(state.abroad));
+    $('abroad-out').textContent = percent(state.abroad);
     $('household').value = state.household;
     Array.prototype.forEach.call(document.querySelectorAll('.ticks button'), function (b) {
       b.setAttribute('aria-pressed', String(Math.abs(state[b.dataset.control] - Number(b.value)) < EPS));
     });
-    var s = M.scenarioAt(state.pace, state.pinned), dials = M.dialsOf(s.scenario, s.cal);
+    var s = M.scenarioAt(state.pace, state.pinned, state.country), dials = M.dialsOf(s.scenario, s.cal);
     Object.keys(DIALS).forEach(function (key) {
       var pinned = Object.prototype.hasOwnProperty.call(state.pinned, key);
       if (!pinned) $('dial-' + key).value = dials[key];
@@ -466,7 +517,7 @@
 
   function attempt(pace, pinned) {
     try {
-      var sim = M.run(pace, pinned);
+      var sim = M.run(pace, pinned, state.country);
       return { pace: pace, sim: sim, acc: M.accounts(sim) };
     } catch (e) {
       return { pace: pace, sim: null, acc: null };   // no equilibrium at these assumptions
@@ -485,12 +536,15 @@
     $('readout').textContent = fill(level(s.lnY, k) >= 0 ? T.readout : T.readout_less, {
       gdp: percent(Math.abs(level(s.lnY, k)), 1),
       labor: percent(current.sim.cal.s_L * Math.exp(s.lnSL[k])),
+      labor_before: percent(current.sim.cal.s_L),
       jobless: percent(rateC(s, k)),
       before: percent(rateC(s, 0))
     });
     $('pool').textContent = acc.pool <= 0.0005 ? T.pool_none : fill(T.pool, {
       pool: percent(acc.pool, 1), existing: percent(acc.pool_existing / acc.pool), fresh: percent(acc.pool_new / acc.pool)
-    });
+    }) + (abroad() > 0 ? ' ' + fill(T.pool_abroad, {
+      abroad: percent(abroad()), home: percent((1 - abroad()) * acc.pool, 1)
+    }) : '');
   }
 
   function render() {
@@ -518,7 +572,9 @@
     });
   }
 
-  presets = [0, 1, 2].map(function (p) { return M.run(p); });
+  var asked = /[?&]country=(us|de)\b/.exec(window.location.search);
+  enter(asked ? asked[1] : state.country);
+  drawInputs();
   computeGrid();
   render();
   var width = window.innerWidth;

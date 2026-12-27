@@ -9,11 +9,11 @@ from pathlib import Path
 import pytest
 from build import LANGUAGES, OUTPUT, render
 from econ_scenarios import simulate
-from extensions import HOUSEHOLDS, accounts, break_even_share, income_change, scenario_at
+from extensions import COUNTRIES, accounts, break_even_share, income_change, scenario_at
 
 WEB = Path(__file__).resolve().parents[1] / "web"
 SHARED = (0.0, 0.35, 1.0)
-CASES = [
+SETTINGS = [
     *[{"pace": p / 10, "pinned": {}} for p in range(0, 21, 2)],
     {"pace": 0.3, "pinned": {"reach": 0.6, "use": 0.9}},
     {"pace": 1.0, "pinned": {"gain": 1.1, "alone": 1.0, "new_tasks": 0.0}},
@@ -23,6 +23,18 @@ CASES = [
     {"pace": 2.0, "pinned": {"capital_supply": 1.0}},
     {"pace": 2.0, "pinned": {"capital_supply": 10.0, "months": 1.0}},
 ]
+CASES = [
+    {**s, "country": key, "abroad": abroad}
+    for key, abroad in (("us", 0.0), ("de", 0.0), ("de", 0.4))
+    for s in (SETTINGS if abroad == 0.0 else SETTINGS[5::5])
+]
+# Python field: name in web/model.js
+CALIBRATION = {
+    "sigma": "sigma", "s_L": "s_L", "share_C": "shareC", "sep_rel": "sepRel", "r_bar": "r_bar",
+    "delta": "delta", "g_A": "g_A", "g": "g", "n": "n", "iota": "iota", "pi_bar_mean": "piBar",
+    "q_bar_annual": "qAnnual", "q_T_share": "qT", "U_bar": "U_bar", "mu_bar": "mu_bar",
+    "m_anchor": "mAnchor", "d_anchor": "dAnchor", "m_bar": "mCeiling",
+}  # fmt: skip
 
 
 @pytest.fixture(scope="module")
@@ -43,7 +55,11 @@ def browser():
 def test_the_page_computes_what_python_computes(browser, i) -> None:
     case, got = CASES[i], browser[i]
     assert "error" not in got, got
-    sim = simulate(*scenario_at(case["pace"], case["pinned"]))
+    country = COUNTRIES[case["country"]]
+    scenario, cal = scenario_at(case["pace"], case["pinned"], country)
+    for field, name in CALIBRATION.items():
+        assert got["cal"][name] == pytest.approx(getattr(cal, field), rel=1e-14), field
+    sim = simulate(scenario, cal)
     for name, values in got["series"].items():
         want = sim[name]
         assert len(values) == len(want), name
@@ -53,12 +69,14 @@ def test_the_page_computes_what_python_computes(browser, i) -> None:
     acc = accounts(sim)
     for name in ("wage_0", "wage_C", "wage_N", "capital_0", "pool_existing", "pool_new", "pool"):
         assert got["accounts"][name] == pytest.approx(getattr(acc, name), abs=1e-11), name
-    for household, row in zip(HOUSEHOLDS, got["households"], strict=True):
+    for household, row in zip(country.households, got["households"], strict=True):
         assert row["key"] == household.key
         assert row["wealth"] == pytest.approx(household.wealth, rel=1e-14)
         for shared, change in zip(SHARED, row["change"], strict=True):
-            assert change == pytest.approx(income_change(acc, household, shared), abs=1e-11)
-        want = break_even_share(acc, household)
+            assert change == pytest.approx(
+                income_change(acc, household, shared, case["abroad"]), abs=1e-11
+            )
+        want = break_even_share(acc, household, case["abroad"])
         if want is None:
             assert row["breakEven"] is None
         else:

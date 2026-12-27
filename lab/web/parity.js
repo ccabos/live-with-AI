@@ -3,16 +3,17 @@ var model = require('./model.js');
 var cases = JSON.parse(require('fs').readFileSync(0, 'utf8'));
 var results = cases.map(function (c) {
   var sim;
-  try { sim = model.run(c.pace, c.pinned); } catch (e) { return { error: e.message }; }
+  try { sim = model.run(c.pace, c.pinned, c.country); } catch (e) { return { error: e.message }; }
   var acc = model.accounts(sim);
   return {
     series: sim.series,
     accounts: acc,
+    cal: sim.cal,
     dials: model.dialsOf(sim.scenario, sim.cal),
-    households: model.HOUSEHOLDS.map(function (h) {
+    households: model.COUNTRIES[c.country].households.map(function (h) {
       return {
-        key: h.key, wealth: h.wealth, breakEven: model.breakEvenShare(acc, h),
-        change: c.shared.map(function (s) { return model.incomeChange(acc, h, s); })
+        key: h.key, wealth: h.wealth, breakEven: model.breakEvenShare(acc, h, c.abroad),
+        change: c.shared.map(function (s) { return model.incomeChange(acc, h, s, c.abroad); })
       };
     })
   };

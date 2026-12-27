@@ -112,6 +112,7 @@
     text-transform: uppercase;
     color: var(--muted);
     margin: 0 0 18px;
+    max-width: none;
   }
   .eyebrow a { color: inherit; }
   em { font-style: italic; }
@@ -146,6 +147,20 @@
   .plate div { padding: 9px 16px; border-right: 1px solid var(--hairline); color: var(--muted); letter-spacing: 0.06em; }
   .plate div:last-child { border-right: 0; }
   .plate span { color: var(--ink); }
+  .choice button {
+    font: inherit;
+    letter-spacing: inherit;
+    color: var(--ink-2);
+    background: none;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    padding: 9px 2px 7px;
+    margin: -9px 0 -9px 10px;
+    cursor: pointer;
+  }
+  .choice button:hover { color: var(--ember); }
+  .choice button[aria-pressed="true"] { color: var(--ink); font-weight: 700; border-bottom-color: var(--ember); }
+  [data-country="us"] .only-de, [data-country="de"] .only-us { display: none; }
 
   /* ---------- the two controls ---------- */
   .controls {
@@ -276,6 +291,10 @@
   .dial label { font-weight: 600; }
   .dial p { font-size: 13px; line-height: 1.45; color: var(--muted); margin: 0; }
   .dial.pinned output { color: var(--ember); }
+  .dial.lone { max-width: 66ch; margin: 22px 0 0; }
+  #table-inputs td:last-child, #table-inputs th:last-child { text-align: left; color: var(--muted); padding-left: 24px; }
+  #inputs { scroll-margin-top: 200px; }
+  #table-inputs table { min-width: 560px; }
   .reset {
     font: 13px var(--sans);
     color: var(--ink);
@@ -344,4 +363,8 @@
     .dials { grid-template-columns: minmax(0, 1fr); }
     figure { padding: 18px 14px 14px; }
     .panels { gap: 18px 10px; }
+    #table-inputs table { min-width: 0; font-size: 12px; }
+    #table-inputs th, #table-inputs td { min-width: 0; padding-left: 8px; }
+    #table-inputs th:first-child, #table-inputs td:first-child { padding-left: 0; }
+    #table-inputs th:last-child, #table-inputs td:last-child { padding-left: 12px; }
   }

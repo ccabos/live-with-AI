@@ -439,12 +439,14 @@ flowchart TD
     J -.->|"counterweight"| K
 ```
 
-### A · The Paradox of Abundance *(written — `paradox-of-abundance.md` / `.de.md`, model: `abundance.html`)*
+### A · The Paradox of Abundance *(written — `paradox-of-abundance.md` / `.de.md`, for Germany `paradox-of-abundance-germany.md` / `.de.md`, model: `abundance.html`)*
 The economics of cheap cognition: more value created, less of it captured as wage income.
 Calculating it for the United States up to 2030 corrected the claim below in one respect: total pay
 stays about where it would be without AI in the published scenarios, while nearly all the extra
 income goes to capital.
 It shrinks for office and knowledge work, and for work as a whole only if capital stays scarce.
+With German numbers the result is nearly the same; what differs is that the welfare state is paid
+out of wages, and that the machines may belong to owners abroad.
 
 ```mermaid
 flowchart TD

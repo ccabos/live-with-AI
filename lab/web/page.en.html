@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-country="us">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>The Paradox of Abundance</title>
-<meta name="description" content="An interactive model: what AI could do to output, wages and jobs in the United States by 2030, and who would get the gain."/>
+<meta name="description" content="An interactive model: what AI could do to output, wages and jobs in the United States and Germany by 2030, and who would get the gain."/>
 
 <style>
 /* include style.css */
@@ -15,12 +15,12 @@
 <div class="wrap">
 
   <header class="masthead">
-    <p class="eyebrow"><a href="index.html">live-with-AI</a> &nbsp;·&nbsp; spin-off A &nbsp;·&nbsp; interactive model to <a href="paradox-of-abundance.html">the text</a></p>
+    <p class="eyebrow"><a href="index.html">live-with-AI</a> &nbsp;·&nbsp; spin-off A &nbsp;·&nbsp; interactive model to <a class="only-us" href="paradox-of-abundance.html">the text</a><a class="only-de" href="paradox-of-abundance-germany.html">the text</a></p>
     <h1>The Paradox of Abundance</h1>
     <p class="thesis">The economy grows <span class="cool">richer</span>. Not <span class="hot">everyone</span> in it does.</p>
     <div class="plate">
       <div>MODEL <span>Korinek et al. 2026</span></div>
-      <div>COUNTRY <span>United States</span></div>
+      <div class="choice" role="group" aria-label="Country">COUNTRY <button type="button" value="us">United States</button><button type="button" value="de">Germany</button></div>
       <div>HORIZON <span>2030</span></div>
       <div>STATUS <span>scenarios, not a forecast</span></div>
     </div>
@@ -58,10 +58,14 @@
         climbs, and who holds it. The first slider moves the first of these. It runs through the
         three scenarios that Anton Korinek, Charles Jones and their co-authors published in
         September 2026.</p>
+      <p class="only-de">The paper calculates for the United States only. The German version is ours: the same model with
+        numbers from Eurostat, the Federal Statistical Office, the Federal Employment Agency and the
+        ECB. Output, pay and jobs come out much the same. Which values are German and which are not
+        is listed in <a href="#inputs">part 4</a>.</p>
 
       <figure>
         <p class="fig-title">One technology, two groups of workers</p>
-        <p class="fig-sub">United States, 2025 to 2030. The first three panels share one scale: percent above or below the path without AI. Orange is your setting; grey lines are the published scenarios.</p>
+        <p class="fig-sub"><span class="only-us">United States</span><span class="only-de">Germany</span>, 2025 to 2030. The first three panels share one scale: percent above or below the path without AI. Orange is your setting; grey lines are <span class="only-us">the published scenarios</span><span class="only-de">the three scenarios, calculated with German values</span>.</p>
         <div class="panels">
           <div class="panel"><h4>Economic output</h4><p>% against no AI</p><div id="panel-gdp"></div></div>
           <div class="panel"><h4>Pay in office and knowledge work</h4><p>% against no AI</p><div id="panel-wage_C"></div></div>
@@ -70,7 +74,7 @@
         </div>
         <details><summary>Table: the start of 2030</summary><div class="scroll" id="table-paths"></div></details>
         <figcaption>“Office and knowledge work” is the paper’s group of <em>cognitive occupations</em>:
-          management, professional, sales and office jobs, 62 percent of all employment. Teachers and
+          management, professional, sales and office jobs, <span class="only-us">62</span><span class="only-de">67</span> percent of all employment. Teachers and
           registered nurses count among them. “All other work” is the trades, care aides, kitchens,
           transport and production. In the model AI takes over tasks only in the first group.</figcaption>
       </figure>
@@ -83,16 +87,28 @@
         slider. It takes the capital income that exists only because of AI and asks how much of it
         goes to everyone in equal parts. The rest goes to the owners of capital, in proportion to
         what they own today.</p>
+      <p class="only-de">Germany raises one more question: do the machines belong to anyone here? The paper knows no
+        foreign countries, so this third slider starts at zero.</p>
+      <div class="dial lone only-de"><div class="head"><label for="abroad">New capital income that goes abroad</label><output id="abroad-out" for="abroad"></output></div>
+        <input type="range" id="abroad" min="0" max="100" step="5" value="0"/><p>This is the balance: what owners abroad receive, less what people here earn
+          from AI elsewhere. Only what stays in the country can be shared.</p></div>
 
       <figure>
         <p class="fig-title">Income in 2030 against the same household without AI</p>
-        <p class="fig-sub">Pay plus capital income, before taxes and benefits. The dot is your setting. The grey line runs from nothing shared (circle) to everything shared (bar).</p>
+        <p class="fig-sub">Pay plus capital income, before taxes<span class="only-us"> and benefits</span><span class="only-de">; of all benefits, only unemployment benefit counts</span>. The dot is your setting. The grey line runs from nothing shared (circle) to everything shared (bar).</p>
         <div id="households"></div>
-        <details><summary>Table: all six households</summary><div class="scroll" id="table-households"></div></details>
-        <figcaption>Six examples, not a cross-section of the country. Wealth follows the Federal Reserve’s
+        <details><summary>Table: all households</summary><div class="scroll" id="table-households"></div></details>
+        <figcaption class="only-us">Six examples, not a cross-section of the country. Wealth follows the Federal Reserve’s
           distribution for the second quarter of 2026: a household in the bottom half owns on average
           5 percent of the mean, one in the next 40 percent owns 72 percent of it, one in the richest
           percent 32 times the mean. In the model, everyone in a group earns the same.</figcaption>
+        <figcaption class="only-de">Seven examples, not a cross-section of the country. Wealth follows the European Central
+          Bank’s distribution for the second quarter of 2026: a household in the bottom half owns on average
+          4 percent of the mean, one in the next 40 percent owns 95 percent of it, one in the richest 5 percent
+          9 times the mean. The bank gives no figure for the richest percent alone. Claims on the statutory
+          pension do not count as wealth. The two households without a job belong to the bottom half.
+          Unemployment benefit is entered as 60 percent of the pay without AI; the figure does not count who
+          pays for it. In the model, everyone in a group earns the same.</figcaption>
       </figure>
 
       <h3>The catch</h3>
@@ -106,7 +122,7 @@
     <div class="rail"><p class="rail-label"><b>03</b> The map</p></div>
     <section>
       <h2>Where a household starts to lose</h2>
-      <p>Both sliders together span the essay’s map of futures. Drag the point, or pick another
+      <p>Pace and sharing together span the essay’s map of futures. Drag the point, or pick another
         household.</p>
 
       <figure>
@@ -148,6 +164,15 @@
           <input type="range" id="dial-wage_rigidity"/><p>How slowly pay falls when demand falls. High: more people lose their job, fewer take a pay cut.</p></div>
       </div>
       <button type="button" class="reset" id="reset">Follow the pace again</button>
+
+      <h3 id="inputs">Where the model starts in each country</h3>
+      <p>These are the values of ordinary years, before AI enters. The American ones are the paper’s. We
+        calculated the German ones as similarly as the statistics allow.</p>
+      <div class="scroll" id="table-inputs"></div>
+      <p class="fig-sub" style="margin-top:14px">The three scenarios themselves are the same in both countries: how far AI reaches, how much it is
+        used, what it automates. Today’s use of AI, the rigidity of pay and the supply of capital are American or
+        general values too, because we found no matching German ones. If you think Germany is slower, set
+        the pace lower.</p>
     </section>
 
     <div class="rail"><p class="rail-label"><b>05</b> The limits</p></div>
@@ -155,17 +180,26 @@
       <h2>What this model cannot tell you</h2>
       <ul class="limits">
         <li><strong>It disagrees with the essay on one point.</strong> The essay expects income from work to
-          thin out. In the three published scenarios it does not: even in the extreme one, all pay together
-          is about what it would have been without AI, and average pay per job is 9.7% higher. But the
+          thin out. In the paper’s three scenarios it does not: even in the extreme one, all pay together
+          is about what it would have been without AI, and average pay per job is <span class="only-us">9.7</span><span class="only-de">9.3</span>% higher. But the
           growth goes to capital, and within work, income moves from offices to everyone else. If capital
           stays scarce, average pay falls too.</li>
+        <li class="only-de"><strong>The German results cannot be looked up anywhere.</strong> For the United States our calculation matches
+          the paper’s tables. Nobody has published results of this model for Germany. Nor does it know employment
+          protection, short-time work or collective agreements.</li>
+        <li class="only-de"><strong>It does not know that the baby boomers are retiring.</strong> Between 2024 and 2030, by Eurostat’s projection,
+          Germany loses about 2.2 million people aged 20 to 64. That may cushion the loss of jobs. It may also
+          deepen the shortage wherever machines are of no help.</li>
         <li><strong>There are only two kinds of worker.</strong> Whoever changes group earns the other group’s pay
           at once. In life, people lose years of experience when they change occupation.</li>
         <li><strong>There are no robots.</strong> Largely for that reason the authors stop in 2030. The gain for the trades
           and for care depends on machines not learning that work too.</li>
-        <li><strong>There are no taxes, no unemployment benefits and no pensions.</strong> That is why the household
+        <li class="only-us"><strong>There are no taxes, no unemployment benefits and no pensions.</strong> That is why the household
           without a job stands almost at minus 100%.</li>
-        <li><strong>Every dollar of wealth earns the same.</strong> A house does not pay a dividend on data
+        <li class="only-de"><strong>There are no taxes, no pensions and no basic income support.</strong> Unemployment benefit as a rule lasts at
+          most twelve months, up to 24 for older people. After that the household without a job stands almost at
+          minus 100% here; in life, basic income support would catch it.</li>
+        <li><strong>Every <span class="only-us">dollar</span><span class="only-de">euro</span> of wealth earns the same.</strong> A house does not pay a dividend on data
           centers. For households whose savings are mostly their own home, the gain shown here is probably
           too high.</li>
         <li><strong>There are no crises.</strong> If people who fear for their job spend less, things can get worse
@@ -183,11 +217,17 @@
           (<a href="https://doi.org/10.5281/zenodo.22839070">DOI</a>, MIT License). Our copy matches the
           paper’s Tables 3, 5 and 6 to the printed digit;
           <a href="https://github.com/ccabos/live-with-AI/tree/main/lab">source, additions and tests</a>.</p>
-        <p>Wealth: Federal Reserve,
+        <p class="only-us">Wealth: Federal Reserve,
           <a href="https://www.federalreserve.gov/releases/z1/dataviz/dfa/">Distributional Financial Accounts</a>,
           second quarter of 2026, as released on 18 September 2026. Later releases revise these shares.</p>
-        <p><a href="abundance.de.html" hreflang="de">Deutsche Fassung</a> ·
-          <a href="paradox-of-abundance.html">The text to this model</a> · <a href="essay-draft.html">The long essay</a> · <a href="essay-map.html">The essay in one map</a></p>
+        <p class="only-de">German numbers, retrieved on 27 December 2026:
+          <a href="https://ec.europa.eu/eurostat/databrowser/view/lfsa_egai2d/default/table">Eurostat</a> (occupations, unemployment, transitions, fixed assets, vacancies, population),
+          <a href="https://www.destatis.de/EN/Themes/Economy/National-Accounts-Domestic-Product/_node.html">Federal Statistical Office</a> (national accounts 2025),
+          <a href="https://statistik.arbeitsagentur.de/">Statistics of the Federal Employment Agency</a> (jobs begun and occupational mobility 2025),
+          <a href="https://data.ecb.europa.eu/">European Central Bank</a> (Distributional Wealth Accounts). Every single table is named in the
+          <a href="https://github.com/ccabos/live-with-AI/blob/main/lab/extensions/countries.py">source</a>.</p>
+        <p><a href="abundance.de.html" hreflang="de" id="other-language">Deutsche Fassung</a> ·
+          <a href="paradox-of-abundance.html">The text on the United States</a> · <a href="paradox-of-abundance-germany.html">The text on Germany</a> · <a href="essay-draft.html">The long essay</a> · <a href="essay-map.html">The essay in one map</a></p>
       </footer>
     </section>
   </div>
@@ -202,9 +242,10 @@
   "presets": { "modest": "modest", "substantial": "substantial", "extreme": "extreme" },
   "between": "{a} to {b}",
   "yours": "your setting",
-  "readout": "In 2030 the economy is {gdp} larger than it would have been without AI. Labor receives {labor} of all income, against 60% before. Of the office and knowledge workers, {jobless} are looking for a job; without AI it would be {before}.",
-  "readout_less": "In 2030 the economy is {gdp} smaller than it would have been without AI. Labor receives {labor} of all income, against 60% before. Of the office and knowledge workers, {jobless} are looking for a job; without AI it would be {before}.",
+  "readout": "In 2030 the economy is {gdp} larger than it would have been without AI. Labor receives {labor} of all income, against {labor_before} before. Of the office and knowledge workers, {jobless} are looking for a job; without AI it would be {before}.",
+  "readout_less": "In 2030 the economy is {gdp} smaller than it would have been without AI. Labor receives {labor} of all income, against {labor_before} before. Of the office and knowledge workers, {jobless} are looking for a job; without AI it would be {before}.",
   "pool": "At this setting the new capital income amounts to {pool} of the output without AI. Only {existing} of it comes from existing capital that now earns more. The other {fresh} is the return on machines and data centers that would not exist without AI.",
+  "pool_abroad": "Of all the new capital income, {abroad} goes abroad. What stays in the country is {home} of output.",
   "pool_none": "At this setting AI brings no additional capital income. There is nothing to share.",
   "panels": {
     "gdp": "Economic output",
@@ -214,23 +255,48 @@
   },
   "panel_label": "{what}, 2025 to 2030. In 2030: your setting {value}; modest {modest}, substantial {substantial}, extreme {extreme}.",
   "households": {
-    "knowledge_low": ["Office or knowledge work", "bottom half by wealth"],
-    "knowledge_mid": ["Office or knowledge work", "with a home or savings (next 40%)"],
-    "knowledge_out": ["Office or knowledge work, job lost", "bottom half by wealth"],
-    "manual_low": ["Trades, care aide, kitchen, transport", "bottom half by wealth"],
-    "manual_mid": ["Trades, care aide, kitchen, transport", "with a home or savings (next 40%)"],
-    "owner": ["The richest 1%", "with an office job"]
+    "us": {
+      "knowledge_low": ["Office or knowledge work", "bottom half by wealth"],
+      "knowledge_mid": ["Office or knowledge work", "with a home or savings (next 40%)"],
+      "knowledge_out": ["Office or knowledge work, job lost", "bottom half by wealth"],
+      "manual_low": ["Trades, care aide, kitchen, transport", "bottom half by wealth"],
+      "manual_mid": ["Trades, care aide, kitchen, transport", "with a home or savings (next 40%)"],
+      "owner": ["The richest 1%", "with an office job"]
+    },
+    "de": {
+      "knowledge_low": ["Office or knowledge work", "bottom half by wealth"],
+      "knowledge_mid": ["Office or knowledge work", "with a home or savings (next 40%)"],
+      "knowledge_benefit": ["Office or knowledge work, job lost", "first year, with unemployment benefit"],
+      "knowledge_out": ["Office or knowledge work, job lost", "after that, basic support not counted"],
+      "manual_low": ["Trades, care aide, kitchen, transport", "bottom half by wealth"],
+      "manual_mid": ["Trades, care aide, kitchen, transport", "with a home or savings (next 40%)"],
+      "owner": ["The richest 5%", "with an office job"]
+    }
+  },
+  "inputs": {
+    "head": ["Ordinary years, without AI", "United States", "Germany", "Source of the German number"],
+    "cognitive": ["Workers in office and knowledge jobs", "Eurostat, 2025"],
+    "labor_share": ["Labor’s share of income", "Federal Statistical Office, 2025"],
+    "capital": ["Capital, in years of output", "Eurostat, 2024"],
+    "jobless": ["People looking for a job", "Eurostat, 2025"],
+    "separations": ["Workers who lose or leave their job in a year and then look for one", "Eurostat, 2025"],
+    "filling": ["Vacancies filled within a month", "Federal Employment Agency, Eurostat, 2025"],
+    "switching": ["Moving to the other group (1 = as easy as staying)", "Federal Employment Agency, 2025"],
+    "bottom50": ["Wealth of the poorer half", "ECB, 2026"],
+    "top10": ["Wealth of the richest tenth", "ECB, 2026"]
   },
   "households_label": "Change in income in 2030 against the same household without AI.",
   "as_before": "as without AI",
   "map_label": "Map of pace against sharing for this household: {household}. The sentence below the figure gives the result at your setting.",
   "breaks_even": "breaks even",
   "axis_shared": "part of the new capital income that everyone shares equally",
+  "axis_shared_home": "shared part of what stays in the country",
   "beyond": "sharper acceleration: singleton, wildfire →",
   "places": { "mundane": "mundane", "feudal": "feudal abundance", "pluralist": "pluralist" },
   "verdict": {
     "no_loss": "{household}: {change} at your setting. At this pace the household loses nothing, even if nothing is shared.",
     "needs": "{household}: {change} at your setting. At this pace {share} of the new capital income has to be shared before the household breaks even.",
+    "needs_home": "{household}: {change} at your setting. At this pace {share} of the new capital income that stays in the country has to be shared before the household breaks even.",
     "never": "{household}: {change} at your setting. At this pace not even sharing all of it makes up for the loss."
   },
   "table": {

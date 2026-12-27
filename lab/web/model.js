@@ -10,24 +10,36 @@
 var AbundanceModel = (function () {
   'use strict';
 
-  var CAL = (function () {
+  /* Values that differ between the countries; everything else is common. See extensions/countries.py. */
+  function calibration(c) {
+    return {
+      sigma: 0.5, s_L: c.s_L, s_K: 1 - c.s_L, shareC: c.shareC, sepRel: c.sepRel,
+      eps: 3.0, r_bar: c.r_bar, delta: c.delta,
+      t0: 2024.0, tAnchor: 2026.5, tRead: 2030.0, months: 12,
+      lam: 1.0, g_A: c.g_A, g: c.g_A / c.s_L, n: c.n, oneMinusPhiR: c.s_L * 3.1 + 1.0,
+      iota: 1.27, piBar: c.piBar, qAnnual: c.qAnnual, qT: 0.06 / 0.11,
+      U_bar: c.U_bar, mu_bar: c.mu_bar, xi: 0.5,
+      mAnchor: 0.14, dAnchor: 0.10, mCeiling: c.shareC, dCeiling: 1.0
+    };
+  }
+
+  var US = (function () {
     var employed = [101942.0, 61551.0], unemployed = [3158.0, 3372.0];
     var hazard = [0.008358559570558328, 0.01837914561784245];
     var shareC = employed[0] / (employed[0] + employed[1]);
     var mean = shareC * hazard[0] + (1 - shareC) * hazard[1];
     var pool = unemployed[0] + unemployed[1];
-    var s_L = 0.6, g_A = 0.01, lam = 1.0;
-    return {
-      sigma: 0.5, s_L: s_L, s_K: 1 - s_L, shareC: shareC,
-      sepRel: [hazard[0] / mean, hazard[1] / mean],
-      eps: 3.0, r_bar: 0.115, delta: 0.05,
-      t0: 2024.0, tAnchor: 2026.5, tRead: 2030.0, months: 12,
-      lam: lam, g_A: g_A, g: g_A / s_L, n: 0.0033, oneMinusPhiR: s_L * 3.1 + lam,
-      iota: 1.27, piBar: 0.65, qAnnual: 0.11, qT: 0.06 / 0.11,
-      U_bar: pool / (employed[0] + employed[1] + pool), mu_bar: 0.17, xi: 0.5,
-      mAnchor: 0.14, dAnchor: 0.10, mCeiling: shareC, dCeiling: 1.0
-    };
+    return calibration({
+      s_L: 0.6, shareC: shareC, sepRel: [hazard[0] / mean, hazard[1] / mean],
+      r_bar: 0.115, delta: 0.05, g_A: 0.01, n: 0.0033, piBar: 0.65, qAnnual: 0.11,
+      U_bar: pool / (employed[0] + employed[1] + pool), mu_bar: 0.17
+    });
   })();
+
+  var DE = calibration({
+    s_L: 0.593, shareC: 0.667, sepRel: [0.829, 1.343], r_bar: 0.1124, delta: 0.056,
+    g_A: 0.0049, n: -0.0074, piBar: 0.52, qAnnual: 0.059, U_bar: 0.03845, mu_bar: 0.164
+  });
 
   /* ---------- scenario paths ---------- */
 
@@ -250,15 +262,17 @@ var AbundanceModel = (function () {
     { m_2030: 0.3, d_2030: 0.4, a_anchor: 0.35, g_a: 0.028, psi: 0.75, rho: 0.25, mu: 0.08, theta_H: 0.25 },
     { m_2030: 0.5, d_2030: 0.6, a_anchor: 0.45, g_a: 0.10, psi: 0.90, rho: 0.0, mu: 0.04, theta_H: 0.50 }
   ];
-  var YEARS = CAL.tRead - CAL.tAnchor;
+  var YEARS = US.tRead - US.tAnchor;
 
   function has(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
 
-  function scenarioAt(pace, pinned) {
+  function scenarioAt(pace, pinned, country) {
+    var normal = COUNTRIES[country || 'us'].cal;
     var p = pinned || {}, lower = Math.min(1, Math.floor(pace)), w = pace - lower;
     var sc = {}, cal = {}, k;
     for (k in POINTS[0]) sc[k] = (1 - w) * POINTS[lower][k] + w * POINTS[lower + 1][k];
-    for (k in CAL) cal[k] = CAL[k];
+    for (k in normal) cal[k] = normal[k];
+    sc.mu *= cal.mu_bar / US.mu_bar;   // the same number of months in every country
     if (has(p, 'reach')) sc.m_2030 = p.reach;
     if (has(p, 'use')) sc.d_2030 = p.use;
     if (has(p, 'gain')) {
@@ -283,22 +297,48 @@ var AbundanceModel = (function () {
     };
   }
 
-  function run(pace, pinned) {
-    var s = scenarioAt(pace, pinned);
+  function run(pace, pinned, country) {
+    var s = scenarioAt(pace, pinned, country);
     return simulate(s.scenario, s.cal);
   }
 
   /* ---------- extensions/ownership.py ---------- */
 
-  var WEALTH = { bottom50: 0.023 / 0.50, next40: 0.288 / 0.40, next9: 0.364 / 0.09, top1: 0.325 / 0.01 };
-  var HOUSEHOLDS = [
-    { key: 'knowledge_low', group: 'C', employed: true, wealth: WEALTH.bottom50 },
-    { key: 'knowledge_mid', group: 'C', employed: true, wealth: WEALTH.next40 },
-    { key: 'knowledge_out', group: 'C', employed: false, wealth: WEALTH.bottom50 },
-    { key: 'manual_low', group: 'N', employed: true, wealth: WEALTH.bottom50 },
-    { key: 'manual_mid', group: 'N', employed: true, wealth: WEALTH.next40 },
-    { key: 'owner', group: 'C', employed: true, wealth: WEALTH.top1 }
-  ];
+  /* Shares of household net worth over shares of households, poorest group first. */
+  function owns(shares, people) {
+    return shares.map(function (v, i) { return v / people[i]; });
+  }
+  var OWNS_US = owns([0.023, 0.288, 0.364, 0.325], [0.50, 0.40, 0.09, 0.01]);
+  var OWNS_DE = owns([0.0219, 1 - 0.0219 - 0.5971, 0.5971 - 0.4620, 0.4620], [0.50, 0.40, 0.05, 0.05]);
+
+  function person(key, group, employed, wealth, benefit) {
+    return { key: key, group: group, employed: employed, wealth: wealth, benefit: benefit || 0 };
+  }
+  var COUNTRIES = {
+    us: {
+      cal: US, bottom50: 0.023, top10: 0.364 + 0.325,
+      households: [
+        person('knowledge_low', 'C', true, OWNS_US[0]),
+        person('knowledge_mid', 'C', true, OWNS_US[1]),
+        person('knowledge_out', 'C', false, OWNS_US[0]),
+        person('manual_low', 'N', true, OWNS_US[0]),
+        person('manual_mid', 'N', true, OWNS_US[1]),
+        person('owner', 'C', true, OWNS_US[3])
+      ]
+    },
+    de: {
+      cal: DE, bottom50: 0.0219, top10: 0.5971,
+      households: [
+        person('knowledge_low', 'C', true, OWNS_DE[0]),
+        person('knowledge_mid', 'C', true, OWNS_DE[1]),
+        person('knowledge_benefit', 'C', false, OWNS_DE[0], 0.60),
+        person('knowledge_out', 'C', false, OWNS_DE[0]),
+        person('manual_low', 'N', true, OWNS_DE[0]),
+        person('manual_mid', 'N', true, OWNS_DE[1]),
+        person('owner', 'C', true, OWNS_DE[3])
+      ]
+    }
+  };
 
   function accounts(sim) {
     var s = sim.series, k = sim.last, cal = sim.cal;
@@ -314,22 +354,24 @@ var AbundanceModel = (function () {
     return acc;
   }
 
-  function incomeChange(acc, hh, shared) {
-    var wage = hh.employed ? (hh.group === 'C' ? acc.wage_C : acc.wage_N) : 0;
-    var owned = hh.wealth * (acc.capital_0 + (1 - shared) * acc.pool);
-    return (wage + owned + shared * acc.pool) / (acc.wage_0 + hh.wealth * acc.capital_0) - 1;
+  /* abroad: the part of the pool that leaves the country; shared: the part of the rest that all share. */
+  function incomeChange(acc, hh, shared, abroad) {
+    var home = (1 - (abroad || 0)) * acc.pool;
+    var work = hh.employed ? (hh.group === 'C' ? acc.wage_C : acc.wage_N) : hh.benefit * acc.wage_0;
+    var owned = hh.wealth * (acc.capital_0 + (1 - shared) * home);
+    return (work + owned + shared * home) / (acc.wage_0 + hh.wealth * acc.capital_0) - 1;
   }
 
   /* 0 if the household loses nothing even without sharing, null if no sharing is enough. */
-  function breakEvenShare(acc, hh) {
-    var none = incomeChange(acc, hh, 0), all = incomeChange(acc, hh, 1);
+  function breakEvenShare(acc, hh, abroad) {
+    var none = incomeChange(acc, hh, 0, abroad), all = incomeChange(acc, hh, 1, abroad);
     if (none >= 0) return 0;
     if (all < 0) return null;
     return none / (none - all);
   }
 
   return {
-    SERIES: SERIES, HOUSEHOLDS: HOUSEHOLDS, run: run, scenarioAt: scenarioAt, simulate: simulate,
+    SERIES: SERIES, COUNTRIES: COUNTRIES, run: run, scenarioAt: scenarioAt, simulate: simulate,
     dialsOf: dialsOf, accounts: accounts, incomeChange: incomeChange, breakEvenShare: breakEvenShare
   };
 })();

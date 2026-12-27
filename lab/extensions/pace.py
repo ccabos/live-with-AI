@@ -15,6 +15,8 @@ from dataclasses import fields, replace
 
 from econ_scenarios import EXTREME, MODEST, SUBSTANTIAL, Calibration, Scenario
 
+from .countries import US, US_MU_BAR, Country
+
 POINTS = (MODEST, SUBSTANTIAL, EXTREME)
 INTERPOLATED = ("m_2030", "d_2030", "a_anchor", "g_a", "psi", "rho", "mu", "theta_H")
 YEARS_TO_2030 = 3.5  # from the mid-2026 anchor to the start of 2030
@@ -39,8 +41,13 @@ DIALS = {
 def scenario_at(
     pace: float,
     pinned: dict[str, float] | None = None,
+    country: Country = US,
 ) -> tuple[Scenario, Calibration]:
-    """The scenario and calibration at ``pace`` in [0, 2], with the dials in ``pinned`` held fixed."""
+    """The scenario and calibration at ``pace`` in [0, 2], with the dials in ``pinned`` held fixed.
+
+    The scenarios are the same in every country. The one that is stated relative to normal times,
+    the months a change of occupation takes, stays the same in months.
+    """
     if not 0.0 <= pace <= 2.0:
         msg = f"pace must lie in [0, 2], got {pace}"
         raise ValueError(msg)
@@ -56,7 +63,8 @@ def scenario_at(
     values = {
         k: (1.0 - w) * getattr(lo, k) + w * getattr(hi, k) for k in INTERPOLATED
     }
-    cal = Calibration()
+    cal = country.calibration
+    values["mu"] *= cal.mu_bar / US_MU_BAR
 
     if "reach" in pinned:
         values["m_2030"] = pinned["reach"]

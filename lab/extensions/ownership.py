@@ -6,11 +6,15 @@ module closes that gap with accounting only; nothing here feeds back into the mo
 Everything is measured per member of the labor force, in units of no-AI GDP per member of the
 labor force, so that amounts from different households can be added up.
 
-    income = wage + wealth * (normal capital income + (1 - shared) * pool) + shared * pool
+    income = wage + wealth * (normal capital income + (1 - shared) * home) + shared * home
+    home   = (1 - abroad) * pool
 
 ``pool`` is the capital income, net of depreciation, that exists in 2030 only because of AI.
-``shared`` is the part of it that everybody receives in equal amounts. The rest goes to the
-owners of capital in proportion to what they own (``wealth``, a multiple of the average).
+``abroad`` is the part of it that goes to owners in other countries, on balance; nobody at home
+can receive or share it. The paper's economy has no other countries, so it is zero unless the
+reader sets it. ``shared`` is the part of the rest that everybody receives in equal amounts. What
+remains goes to the owners of capital in proportion to what they own (``wealth``, a multiple of
+the average).
 
 Three things to know before quoting a number from here:
 
@@ -19,7 +23,8 @@ Three things to know before quoting a number from here:
   exogenous schedule, so it cannot say by how much.
 * Most of the pool is the return on capital that would not exist without AI (``pool_new``).
   Somebody has to save for it first. That sacrifice is not deducted from anybody's income.
-* There are no taxes, benefits or pensions. A household out of work has no wage at all.
+* There are no taxes and no pensions. A household out of work has no wage at all, unless it is given
+  a ``benefit``. Nobody is charged for that benefit.
 """
 
 from __future__ import annotations
@@ -50,6 +55,7 @@ class Household:
     group: str  # "C" cognitive occupations, "N" all others
     employed: bool
     wealth: float
+    benefit: float = 0.0  # out of work: the part of the pay without AI that a benefit replaces
 
 
 HOUSEHOLDS = (
@@ -106,27 +112,32 @@ def accounts(sim: Simulation, t: float | None = None) -> Accounts:
     )
 
 
-def income(acc: Accounts, household: Household, shared: float) -> float:
-    """Income of a household when the part ``shared`` of the pool goes to everybody equally."""
-    wage = acc.wage(household.group) if household.employed else 0.0
-    owned = household.wealth * (acc.capital_0 + (1.0 - shared) * acc.pool)
-    return wage + owned + shared * acc.pool
+def income(acc: Accounts, household: Household, shared: float, abroad: float = 0.0) -> float:
+    """Income of a household when ``abroad`` of the pool leaves the country and the part ``shared``
+    of the rest goes to everybody equally.
+    """
+    home = (1.0 - abroad) * acc.pool
+    work = acc.wage(household.group) if household.employed else household.benefit * acc.wage_0
+    owned = household.wealth * (acc.capital_0 + (1.0 - shared) * home)
+    return work + owned + shared * home
 
 
-def income_change(acc: Accounts, household: Household, shared: float) -> float:
+def income_change(
+    acc: Accounts, household: Household, shared: float, abroad: float = 0.0
+) -> float:
     """Relative change against the same household, in work, on the path without AI."""
     before = acc.wage_0 + household.wealth * acc.capital_0
-    return income(acc, household, shared) / before - 1.0
+    return income(acc, household, shared, abroad) / before - 1.0
 
 
-def break_even_share(acc: Accounts, household: Household) -> float | None:
-    """The part of the pool that has to be shared for the household to lose nothing.
+def break_even_share(acc: Accounts, household: Household, abroad: float = 0.0) -> float | None:
+    """The part of the pool at home that has to be shared for the household to lose nothing.
 
     0.0 if it loses nothing even without sharing, ``None`` if no sharing is enough. Income is
     linear in ``shared``, so the root is exact.
     """
-    at_none = income_change(acc, household, 0.0)
-    at_all = income_change(acc, household, 1.0)
+    at_none = income_change(acc, household, 0.0, abroad)
+    at_all = income_change(acc, household, 1.0, abroad)
     if at_none >= 0.0:
         return 0.0
     if at_all < 0.0:

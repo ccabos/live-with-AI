@@ -19,7 +19,7 @@ Für alle, die einen Rechtsrat oder eine zweite ärztliche Meinung brauchen, ist
 
 ## Halb richtig
 
-Der [lange Essay](essay-draft.de.html), zu dem dieser Text gehört, behauptet, dass das Einkommen derer, die das Denken liefern, unter ihnen ausdünnt. Ich wollte wissen, ob das einer Rechnung standhält. Deshalb gibt es auf dieser Website jetzt [ein Modell zum Ausprobieren](abundance.de.html). Es baut auf einem Paper auf, das Anton Korinek, Charles Jones und drei weitere Autoren im September 2026 veröffentlicht haben, mit drei Szenarien für die USA bis 2030: moderat, erheblich und extrem. Die beiden am Schreibtisch leben im extremen. Wer das Einkommen bekommt, sagt das Paper nicht. Diesen Teil ergänzt die Seite.
+Der [lange Essay](essay-draft.de.html), zu dem dieser Text gehört, behauptet, dass das Einkommen derer, die das Denken liefern, unter ihnen ausdünnt. Ich wollte wissen, ob das einer Rechnung standhält. Deshalb gibt es auf dieser Website jetzt [ein Modell zum Ausprobieren](abundance.de.html?country=us). Es baut auf einem Paper auf, das Anton Korinek, Charles Jones und drei weitere Autoren im September 2026 veröffentlicht haben, mit drei Szenarien für die USA bis 2030: moderat, erheblich und extrem. Die beiden am Schreibtisch leben im extremen. Wer das Einkommen bekommt, sagt das Paper nicht. Diesen Teil ergänzt die Seite.
 
 Die Behauptung ist halb richtig.
 
@@ -65,4 +65,4 @@ Wie schnell die Maschinen besser werden, darauf haben die beiden am Schreibtisch
 
 ---
 
-*Die Zahlen für 2030 vergleichen jedes Szenario mit einem Verlauf ohne KI. Sie stammen aus dem [interaktiven Modell](abundance.de.html), in dem sich jede Annahme verstellen lässt; [die Rechnung und ihre Tests](https://github.com/ccabos/live-with-AI/tree/main/lab) sind öffentlich. Zugrunde liegt das Paper [Economic Scenarios for Transformative AI](https://www.anthropic.com/institute/econ-scenarios). Vermögen: Federal Reserve, [Distributional Financial Accounts](https://www.federalreserve.gov/releases/z1/dataviz/dfa/). Fonds: [Norges Bank Investment Management](https://www.nbim.no/en/the-fund/), [Alaska Permanent Fund Dividend](https://pfd.alaska.gov/).*
+*Die Zahlen für 2030 vergleichen jedes Szenario mit einem Verlauf ohne KI. Sie stammen aus dem [interaktiven Modell](abundance.de.html?country=us), in dem sich jede Annahme verstellen lässt; [die Rechnung und ihre Tests](https://github.com/ccabos/live-with-AI/tree/main/lab) sind öffentlich. Zugrunde liegt das Paper [Economic Scenarios for Transformative AI](https://www.anthropic.com/institute/econ-scenarios). Vermögen: Federal Reserve, [Distributional Financial Accounts](https://www.federalreserve.gov/releases/z1/dataviz/dfa/). Fonds: [Norges Bank Investment Management](https://www.nbim.no/en/the-fund/), [Alaska Permanent Fund Dividend](https://pfd.alaska.gov/). Dieselbe Rechnung für Deutschland: [Das Paradox des Überflusses in Deutschland](paradox-of-abundance-germany.de.html).*

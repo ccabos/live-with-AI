@@ -498,12 +498,13 @@ flowchart TD
     J -.->|"Gegengewicht"| K
 ```
 
-### A · Das Paradox des Überflusses *(geschrieben – `paradox-of-abundance.md` / `.de.md`, Modell: `abundance.de.html`)*
+### A · Das Paradox des Überflusses *(geschrieben – `paradox-of-abundance.md` / `.de.md`, für Deutschland `paradox-of-abundance-germany.md` / `.de.md`, Modell: `abundance.de.html`)*
 Die Ökonomie billiger Kognition: mehr Wert geschaffen, weniger davon als Lohn eingefangen.
 Die Rechnung für die USA bis 2030 hat die Behauptung unten in einem Punkt korrigiert: Die Löhne
 insgesamt bleiben in den veröffentlichten Szenarien etwa so hoch wie ohne KI, während fast das ganze
 zusätzliche Einkommen ans Kapital geht. Sie schrumpfen für Büro- und Wissensberufe, und für die Arbeit insgesamt nur,
-wenn Kapital knapp bleibt.
+wenn Kapital knapp bleibt. Mit deutschen Zahlen kommt fast dasselbe heraus; anders ist, dass der Sozialstaat
+aus Löhnen bezahlt wird und die Maschinen Eigentümern im Ausland gehören könnten.
 
 ```mermaid
 flowchart TD

@@ -21,7 +21,8 @@ The site renders everything as web pages: **https://ccabos.github.io/live-with-A
 | More Code, Not Fewer Coders | [`software-developers.md`](software-developers.md) | Spin-off J: why cheap AI code multiplies developers rather than replacing them (Jevons's paradox) — and what the expansion costs the people it rewards |
 | The Attention Bottleneck | [`attention-bottleneck.html`](attention-bottleneck.html) | Infographic for spin-off K: capability got cheap, attention didn't |
 | The Paradox of Abundance | [`paradox-of-abundance.md`](paradox-of-abundance.md) | Spin-off A: why an economy can grow by a third and pass by the people who used to do its thinking |
-| The Paradox of Abundance: the model | [`abundance.html`](abundance.html) | Interactive model for spin-off A: output, pay and jobs by 2030, and who gets the gain |
+| The Paradox of Abundance in Germany | [`paradox-of-abundance-germany.md`](paradox-of-abundance-germany.md) | The same calculation with German numbers: much the same economy, but a welfare state paid out of wages |
+| The Paradox of Abundance: the model | [`abundance.html`](abundance.html) | Interactive model for spin-off A, for the United States and Germany: output, pay and jobs by 2030, and who gets the gain |
 | The essay, in one map | [`essay-map.html`](essay-map.html) | Infographic of the whole essay's argument |
 
 Everything exists in both languages: essays as `*.de.md`, infographics as `*.de.html`

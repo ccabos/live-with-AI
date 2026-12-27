@@ -35,7 +35,7 @@ goes to whoever owns what is still scarce: the computing power, the energy, the 
 
 The [long essay](essay-draft.html) behind this piece says that the income of the people who supply
 the thinking will thin out beneath them. I wanted to know whether that survives arithmetic, so this
-site now has [a model you can try yourself](abundance.html). It builds on a paper that Anton
+site now has [a model you can try yourself](abundance.html?country=us). It builds on a paper that Anton
 Korinek, Charles Jones and three co-authors published in September 2026, with three scenarios for
 the United States up to 2030: modest, substantial and extreme. The two people at the desk live in
 the extreme one. The paper does not say who receives the income. The page adds that part.
@@ -141,11 +141,13 @@ and nobody has asked the second person yet whether they would like to be part of
 ---
 
 *The figures for 2030 compare each scenario with a path without AI and come from the
-[interactive model](abundance.html), where every assumption can be changed;
+[interactive model](abundance.html?country=us), where every assumption can be changed;
 [the calculation and its tests](https://github.com/ccabos/live-with-AI/tree/main/lab) are public.
 Underlying paper:
 [Economic Scenarios for Transformative AI](https://www.anthropic.com/institute/econ-scenarios).
 Wealth: Federal Reserve,
 [Distributional Financial Accounts](https://www.federalreserve.gov/releases/z1/dataviz/dfa/).
 Funds: [Norges Bank Investment Management](https://www.nbim.no/en/the-fund/),
-[Alaska Permanent Fund Dividend](https://pfd.alaska.gov/).*
+[Alaska Permanent Fund Dividend](https://pfd.alaska.gov/).
+The same calculation for Germany: [The Paradox of Abundance in
+Germany](paradox-of-abundance-germany.html).*

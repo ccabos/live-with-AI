@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="de">
+<html lang="de" data-country="de">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Das Paradox des Überflusses</title>
-<meta name="description" content="Ein interaktives Modell: was KI bis 2030 mit Wirtschaftsleistung, Löhnen und Arbeitsplätzen in den USA machen könnte und wer den Gewinn bekäme."/>
+<meta name="description" content="Ein interaktives Modell: was KI bis 2030 mit Wirtschaftsleistung, Löhnen und Arbeitsplätzen in Deutschland und den USA machen könnte und wer den Gewinn bekäme."/>
 
 <style>
 /* include style.css */
@@ -15,12 +15,12 @@
 <div class="wrap">
 
   <header class="masthead">
-    <p class="eyebrow"><a href="index.html">live-with-AI</a> &nbsp;·&nbsp; Ableger A &nbsp;·&nbsp; interaktives Modell <a href="paradox-of-abundance.de.html">zum Text</a></p>
+    <p class="eyebrow"><a href="index.html">live-with-AI</a> &nbsp;·&nbsp; Ableger A &nbsp;·&nbsp; interaktives Modell <a class="only-us" href="paradox-of-abundance.de.html">zum Text</a><a class="only-de" href="paradox-of-abundance-germany.de.html">zum Text</a></p>
     <h1>Das Paradox des Über&shy;flusses</h1>
     <p class="thesis">Die Wirtschaft wird <span class="cool">reicher</span>. Nicht <span class="hot">alle</span> in ihr.</p>
     <div class="plate">
       <div>MODELL <span>Korinek u. a. 2026</span></div>
-      <div>LAND <span>USA</span></div>
+      <div class="choice" role="group" aria-label="Land">LAND <button type="button" value="de">Deutschland</button><button type="button" value="us">USA</button></div>
       <div>HORIZONT <span>2030</span></div>
       <div>STATUS <span>Szenarien, keine Prognose</span></div>
     </div>
@@ -58,10 +58,14 @@
         Fähigkeiten der Maschinen steigen und wer über sie verfügt. Der erste Regler bewegt das erste
         davon. Er führt durch die drei Szenarien, die Anton Korinek, Charles Jones und ihre
         Mitautoren im September 2026 veröffentlicht haben.</p>
+      <p class="only-de">Das Paper rechnet nur für die USA. Die deutsche Fassung ist unsere: dasselbe Modell mit
+        Zahlen von Eurostat, Statistischem Bundesamt, Bundesagentur für Arbeit und EZB. An
+        Wirtschaftsleistung, Löhnen und Stellen ändert sich dadurch wenig. Welche Werte deutsch sind
+        und welche nicht, steht in <a href="#inputs">Teil 4</a>.</p>
 
       <figure>
         <p class="fig-title">Eine Technik, zwei Gruppen von Beschäftigten</p>
-        <p class="fig-sub">USA, 2025 bis 2030. Die ersten drei Felder haben denselben Maßstab: Prozent über oder unter dem Verlauf ohne KI. Orange ist deine Einstellung, grau sind die veröffentlichten Szenarien.</p>
+        <p class="fig-sub"><span class="only-us">USA</span><span class="only-de">Deutschland</span>, 2025 bis 2030. Die ersten drei Felder haben denselben Maßstab: Prozent über oder unter dem Verlauf ohne KI. Orange ist deine Einstellung, grau sind <span class="only-us">die veröffentlichten Szenarien</span><span class="only-de">die drei Szenarien, mit deutschen Werten gerechnet</span>.</p>
         <div class="panels">
           <div class="panel"><h4>Wirtschaftsleistung</h4><p>% gegenüber ohne KI</p><div id="panel-gdp"></div></div>
           <div class="panel"><h4>Lohn in Büro- und Wissensberufen</h4><p>% gegenüber ohne KI</p><div id="panel-wage_C"></div></div>
@@ -70,7 +74,7 @@
         </div>
         <details><summary>Tabelle: Anfang 2030</summary><div class="scroll" id="table-paths"></div></details>
         <figcaption>„Büro- und Wissensberufe“ sind im Paper die <em>cognitive occupations</em>: Leitung,
-          Fachberufe, Verkauf und Büro, zusammen 62 Prozent aller Beschäftigten. Auch Lehrkräfte und
+          Fachberufe, Verkauf und Büro, zusammen <span class="only-us">62</span><span class="only-de">67</span> Prozent aller Beschäftigten. Auch Lehrkräfte und
           examinierte Pflegekräfte zählen dazu. „Alle anderen Berufe“ sind Handwerk, Pflegehilfe, Küche,
           Transport und Produktion. KI übernimmt im Modell nur Aufgaben der ersten Gruppe.</figcaption>
       </figure>
@@ -83,16 +87,28 @@
         zweiten Regler ergänzt. Er nimmt das Kapitaleinkommen, das es nur wegen der KI gibt, und fragt,
         wie viel davon alle zu gleichen Teilen erhalten. Der Rest geht an die Eigentümer des Kapitals,
         im Verhältnis zu dem, was sie heute besitzen.</p>
+      <p class="only-de">Für Deutschland stellt sich eine Frage mehr: Gehören die Maschinen jemandem hier? Das Paper
+        kennt kein Ausland, deshalb steht dieser dritte Regler am Anfang auf null.</p>
+      <div class="dial lone only-de"><div class="head"><label for="abroad">Neues Kapitaleinkommen, das ins Ausland geht</label><output id="abroad-out" for="abroad"></output></div>
+        <input type="range" id="abroad" min="0" max="100" step="5" value="0"/><p>Gemeint ist der Saldo: was Eigentümer im Ausland bekommen, abzüglich
+          dessen, was Menschen hier an KI anderswo verdienen. Teilen lässt sich nur, was im Land bleibt.</p></div>
 
       <figure>
         <p class="fig-title">Einkommen 2030, verglichen mit demselben Haushalt ohne KI</p>
-        <p class="fig-sub">Lohn plus Kapitaleinkommen, vor Steuern und Sozialleistungen. Der Punkt ist deine Einstellung. Die graue Linie reicht von „nichts geteilt“ (Kreis) bis „alles geteilt“ (Strich).</p>
+        <p class="fig-sub">Lohn plus Kapitaleinkommen, vor Steuern<span class="only-us"> und Sozialleistungen</span><span class="only-de">; von den Sozialleistungen zählt nur das Arbeitslosengeld</span>. Der Punkt ist deine Einstellung. Die graue Linie reicht von „nichts geteilt“ (Kreis) bis „alles geteilt“ (Strich).</p>
         <div id="households"></div>
-        <details><summary>Tabelle: alle sechs Haushalte</summary><div class="scroll" id="table-households"></div></details>
-        <figcaption>Sechs Beispiele, kein Querschnitt des Landes. Das Vermögen folgt der Verteilung, die die
+        <details><summary>Tabelle: alle Haushalte</summary><div class="scroll" id="table-households"></div></details>
+        <figcaption class="only-us">Sechs Beispiele, kein Querschnitt des Landes. Das Vermögen folgt der Verteilung, die die
           US-Notenbank für das zweite Quartal 2026 ausweist: Ein Haushalt aus der ärmeren Hälfte besitzt im
           Schnitt 5 Prozent des Durchschnitts, einer aus den nächsten 40 Prozent 72 Prozent davon, einer aus
           dem reichsten Prozent das 32-Fache. Innerhalb einer Gruppe verdienen im Modell alle gleich.</figcaption>
+        <figcaption class="only-de">Sieben Beispiele, kein Querschnitt des Landes. Das Vermögen folgt der Verteilung, die die
+          Europäische Zentralbank für das zweite Quartal 2026 ausweist: Ein Haushalt aus der ärmeren Hälfte besitzt
+          im Schnitt 4 Prozent des Durchschnitts, einer aus den nächsten 40 Prozent 95 Prozent davon, einer aus den
+          reichsten 5 Prozent das 9-Fache. Das reichste Prozent weist sie nicht einzeln aus. Ansprüche an die
+          gesetzliche Rente zählen nicht als Vermögen. Die beiden Haushalte ohne Stelle gehören zur ärmeren Hälfte.
+          Das Arbeitslosengeld ist mit 60 Prozent des Lohns ohne KI angesetzt; wer es bezahlt, zählt die Grafik nicht
+          mit. Innerhalb einer Gruppe verdienen im Modell alle gleich.</figcaption>
       </figure>
 
       <h3>Der Haken</h3>
@@ -106,7 +122,7 @@
     <div class="rail"><p class="rail-label"><b>03</b> Die Karte</p></div>
     <section>
       <h2>Wo ein Haushalt anfängt zu verlieren</h2>
-      <p>Beide Regler zusammen spannen die Karte der Zukünfte aus dem Essay auf. Zieh den Punkt oder
+      <p>Tempo und Teilen zusammen spannen die Karte der Zukünfte aus dem Essay auf. Zieh den Punkt oder
         wähle einen anderen Haushalt.</p>
 
       <figure>
@@ -149,6 +165,15 @@
           <input type="range" id="dial-wage_rigidity"/><p>Wie langsam Löhne sinken, wenn die Nachfrage sinkt. Hoch: Mehr Menschen verlieren die Stelle, weniger verdienen schlechter.</p></div>
       </div>
       <button type="button" class="reset" id="reset">Wieder dem Tempo folgen</button>
+
+      <h3 id="inputs">Womit das Modell für beide Länder startet</h3>
+      <p>Das sind die Werte aus gewöhnlichen Jahren, bevor KI ins Spiel kommt. Die amerikanischen stehen im
+        Paper, die deutschen haben wir so ähnlich berechnet, wie die Statistik es zulässt.</p>
+      <div class="scroll" id="table-inputs"></div>
+      <p class="fig-sub" style="margin-top:14px">In beiden Ländern gleich sind die drei Szenarien selbst, also wie weit KI reicht, wie viel sie
+        genutzt wird und was sie automatisiert. Auch die heutige Nutzung von KI, die Trägheit der Löhne und das
+        Kapitalangebot sind amerikanische oder allgemeine Werte, weil wir keine passenden deutschen gefunden haben.
+        Wer glaubt, dass Deutschland langsamer ist, stellt das Tempo niedriger.</p>
     </section>
 
     <div class="rail"><p class="rail-label"><b>05</b> Die Grenzen</p></div>
@@ -156,17 +181,26 @@
       <h2>Was dieses Modell nicht sagen kann</h2>
       <ul class="limits">
         <li><strong>In einem Punkt widerspricht es dem Essay.</strong> Der Essay erwartet, dass das Einkommen aus
-          Arbeit dünner wird. In den drei veröffentlichten Szenarien geschieht das nicht: Selbst im extremen
-          sind alle Löhne zusammen etwa so hoch wie ohne KI, und der Durchschnittslohn je Stelle liegt 9,7&nbsp;%
+          Arbeit dünner wird. In den drei Szenarien des Papers geschieht das nicht: Selbst im extremen
+          sind alle Löhne zusammen etwa so hoch wie ohne KI, und der Durchschnittslohn je Stelle liegt <span class="only-us">9,7</span><span class="only-de">9,3</span>&nbsp;%
           höher. Aber der Zuwachs geht ans Kapital, und innerhalb der Arbeit wandert Einkommen aus den Büros
           zu allen anderen. Bleibt Kapital knapp, sinkt auch der Durchschnittslohn.</li>
+        <li class="only-de"><strong>Die deutschen Ergebnisse kann niemand nachschlagen.</strong> Für die USA trifft unsere Rechnung die
+          Tabellen des Papers. Für Deutschland hat noch niemand Ergebnisse mit diesem Modell veröffentlicht. Es
+          kennt auch keinen Kündigungsschutz, keine Kurzarbeit und keine Tarifverträge.</li>
+        <li class="only-de"><strong>Es weiß nichts vom Ruhestand der geburtenstarken Jahrgänge.</strong> Zwischen 2024 und 2030 verliert Deutschland
+          nach der Vorausberechnung von Eurostat rund 2,2 Millionen Menschen zwischen 20 und 64. Das kann den
+          Verlust von Stellen abfedern. Es kann auch den Mangel dort verschärfen, wo Maschinen nicht helfen.</li>
         <li><strong>Es gibt nur zwei Arten von Beschäftigten.</strong> Wer die Gruppe wechselt, verdient sofort so
           viel wie die anderen dort. Im Leben verlieren Menschen beim Berufswechsel Jahre an Erfahrung.</li>
         <li><strong>Es gibt keine Roboter.</strong> Vor allem deshalb hören die Autoren 2030 auf. Der Gewinn für
           Handwerk und Pflegehilfe hängt daran, dass Maschinen diese Arbeit nicht auch noch lernen.</li>
-        <li><strong>Es gibt keine Steuern, kein Arbeitslosengeld und keine Renten.</strong> Darum steht der Haushalt
+        <li class="only-us"><strong>Es gibt keine Steuern, kein Arbeitslosengeld und keine Renten.</strong> Darum steht der Haushalt
           ohne Stelle fast bei minus 100&nbsp;%.</li>
-        <li><strong>Jeder Dollar Vermögen bringt gleich viel ein.</strong> Ein Wohnhaus wirft aber keine
+        <li class="only-de"><strong>Es gibt keine Steuern, keine Renten und keine Grundsicherung.</strong> Arbeitslosengeld gibt es in der Regel
+          höchstens zwölf Monate, für Ältere bis zu 24. Danach steht der Haushalt ohne Stelle hier fast bei
+          minus 100&nbsp;%; im Leben finge ihn die Grundsicherung auf.</li>
+        <li><strong>Jeder <span class="only-us">Dollar</span><span class="only-de">Euro</span> Vermögen bringt gleich viel ein.</strong> Ein Wohnhaus wirft aber keine
           Dividende auf Rechenzentren ab. Für Haushalte, deren Erspartes vor allem im eigenen Haus steckt,
           ist der gezeigte Gewinn vermutlich zu hoch.</li>
         <li><strong>Es gibt keine Krisen.</strong> Wenn Menschen aus Angst um ihre Stelle weniger ausgeben, kann es
@@ -185,11 +219,17 @@
           (<a href="https://doi.org/10.5281/zenodo.22839070">DOI</a>, MIT-Lizenz). Unsere Kopie trifft die
           Tabellen 3, 5 und 6 des Papers auf die gedruckte Stelle genau;
           <a href="https://github.com/ccabos/live-with-AI/tree/main/lab">Quelltext, Ergänzungen und Tests</a>.</p>
-        <p>Vermögen: Federal Reserve,
+        <p class="only-us">Vermögen: Federal Reserve,
           <a href="https://www.federalreserve.gov/releases/z1/dataviz/dfa/">Distributional Financial Accounts</a>,
           zweites Quartal 2026, Stand 18. September 2026. Spätere Veröffentlichungen korrigieren diese Anteile.</p>
-        <p><a href="abundance.html" hreflang="en">English version</a> ·
-          <a href="paradox-of-abundance.de.html">Der Text zu diesem Modell</a> · <a href="essay-draft.de.html">Der lange Essay</a> · <a href="essay-map.de.html">Der Essay auf einer Karte</a></p>
+        <p class="only-de">Deutsche Zahlen, abgerufen am 27. Dezember 2026:
+          <a href="https://ec.europa.eu/eurostat/databrowser/view/lfsa_egai2d/default/table">Eurostat</a> (Berufe, Arbeitslosigkeit, Übergänge, Anlagevermögen, offene Stellen, Bevölkerung),
+          <a href="https://www.destatis.de/DE/Themen/Wirtschaft/Volkswirtschaftliche-Gesamtrechnungen-Inlandsprodukt/_inhalt.html">Statistisches Bundesamt</a> (Volkswirtschaftliche Gesamtrechnungen 2025),
+          <a href="https://statistik.arbeitsagentur.de/">Statistik der Bundesagentur für Arbeit</a> (begonnene Beschäftigungen und berufliche Mobilität 2025),
+          <a href="https://data.ecb.europa.eu/">Europäische Zentralbank</a> (Distributional Wealth Accounts). Jede einzelne Tabelle steht im
+          <a href="https://github.com/ccabos/live-with-AI/blob/main/lab/extensions/countries.py">Quelltext</a>.</p>
+        <p><a href="abundance.html" hreflang="en" id="other-language">English version</a> ·
+          <a href="paradox-of-abundance.de.html">Der Text zu den USA</a> · <a href="paradox-of-abundance-germany.de.html">Der Text zu Deutschland</a> · <a href="essay-draft.de.html">Der lange Essay</a> · <a href="essay-map.de.html">Der Essay auf einer Karte</a></p>
       </footer>
     </section>
   </div>
@@ -204,9 +244,10 @@
   "presets": { "modest": "moderat", "substantial": "erheblich", "extreme": "extrem" },
   "between": "{a} bis {b}",
   "yours": "deine Einstellung",
-  "readout": "2030 ist die Wirtschaftsleistung {gdp} höher, als sie ohne KI wäre. Von allem Einkommen gehen {labor} an die Arbeit, vorher waren es 60\u00a0%. In den Büro- und Wissensberufen suchen {jobless} eine Stelle; ohne KI wären es {before}.",
-  "readout_less": "2030 ist die Wirtschaftsleistung {gdp} niedriger, als sie ohne KI wäre. Von allem Einkommen gehen {labor} an die Arbeit, vorher waren es 60\u00a0%. In den Büro- und Wissensberufen suchen {jobless} eine Stelle; ohne KI wären es {before}.",
+  "readout": "2030 ist die Wirtschaftsleistung {gdp} höher, als sie ohne KI wäre. Von allem Einkommen gehen {labor} an die Arbeit, vorher waren es {labor_before}. In den Büro- und Wissensberufen suchen {jobless} eine Stelle; ohne KI wären es {before}.",
+  "readout_less": "2030 ist die Wirtschaftsleistung {gdp} niedriger, als sie ohne KI wäre. Von allem Einkommen gehen {labor} an die Arbeit, vorher waren es {labor_before}. In den Büro- und Wissensberufen suchen {jobless} eine Stelle; ohne KI wären es {before}.",
   "pool": "Bei dieser Einstellung macht das neue Kapitaleinkommen {pool} der Wirtschaftsleistung ohne KI aus. Nur {existing} davon stammen aus vorhandenem Kapital, das jetzt mehr abwirft. Die übrigen {fresh} sind der Ertrag von Maschinen und Rechenzentren, die es ohne KI nicht gäbe.",
+  "pool_abroad": "Vom gesamten neuen Kapitaleinkommen gehen {abroad} ins Ausland. Was im Land bleibt, sind {home} der Wirtschaftsleistung.",
   "pool_none": "Bei dieser Einstellung bringt KI kein zusätzliches Kapitaleinkommen. Es gibt nichts zu teilen.",
   "panels": {
     "gdp": "Wirtschaftsleistung",
@@ -216,23 +257,48 @@
   },
   "panel_label": "{what}, 2025 bis 2030. Im Jahr 2030: deine Einstellung {value}; moderat {modest}, erheblich {substantial}, extrem {extreme}.",
   "households": {
-    "knowledge_low": ["Büro- oder Wissensberuf", "ärmere Hälfte nach Vermögen"],
-    "knowledge_mid": ["Büro- oder Wissensberuf", "mit Haus oder Erspartem (nächste 40\u00a0%)"],
-    "knowledge_out": ["Büro- oder Wissensberuf, Stelle verloren", "ärmere Hälfte nach Vermögen"],
-    "manual_low": ["Handwerk, Pflegehilfe, Küche, Transport", "ärmere Hälfte nach Vermögen"],
-    "manual_mid": ["Handwerk, Pflegehilfe, Küche, Transport", "mit Haus oder Erspartem (nächste 40\u00a0%)"],
-    "owner": ["Das reichste 1\u00a0%", "mit Büroberuf"]
+    "us": {
+      "knowledge_low": ["Büro- oder Wissensberuf", "ärmere Hälfte nach Vermögen"],
+      "knowledge_mid": ["Büro- oder Wissensberuf", "mit Haus oder Erspartem (nächste 40\u00a0%)"],
+      "knowledge_out": ["Büro- oder Wissensberuf, Stelle verloren", "ärmere Hälfte nach Vermögen"],
+      "manual_low": ["Handwerk, Pflegehilfe, Küche, Transport", "ärmere Hälfte nach Vermögen"],
+      "manual_mid": ["Handwerk, Pflegehilfe, Küche, Transport", "mit Haus oder Erspartem (nächste 40\u00a0%)"],
+      "owner": ["Das reichste 1\u00a0%", "mit Büroberuf"]
+    },
+    "de": {
+      "knowledge_low": ["Büro- oder Wissensberuf", "ärmere Hälfte nach Vermögen"],
+      "knowledge_mid": ["Büro- oder Wissensberuf", "mit Haus oder Erspartem (nächste 40\u00a0%)"],
+      "knowledge_benefit": ["Büro- oder Wissensberuf, Stelle verloren", "erstes Jahr, mit Arbeitslosengeld"],
+      "knowledge_out": ["Büro- oder Wissensberuf, Stelle verloren", "danach, ohne Grundsicherung gerechnet"],
+      "manual_low": ["Handwerk, Pflegehilfe, Küche, Transport", "ärmere Hälfte nach Vermögen"],
+      "manual_mid": ["Handwerk, Pflegehilfe, Küche, Transport", "mit Haus oder Erspartem (nächste 40\u00a0%)"],
+      "owner": ["Die reichsten 5\u00a0%", "mit Büroberuf"]
+    }
+  },
+  "inputs": {
+    "head": ["Gewöhnliche Jahre, ohne KI", "USA", "Deutschland", "Quelle der deutschen Zahl"],
+    "cognitive": ["Beschäftigte in Büro- und Wissensberufen", "Eurostat, 2025"],
+    "labor_share": ["Anteil der Arbeit am Einkommen", "Statistisches Bundesamt, 2025"],
+    "capital": ["Kapital, in Jahren Wirtschaftsleistung", "Eurostat, 2024"],
+    "jobless": ["Menschen auf Stellensuche", "Eurostat, 2025"],
+    "separations": ["Beschäftigte, die im Jahr ihre Stelle verlieren oder aufgeben und dann suchen", "Eurostat, 2025"],
+    "filling": ["Offene Stellen, die binnen eines Monats besetzt sind", "Bundesagentur, Eurostat, 2025"],
+    "switching": ["Wechsel in die andere Gruppe (1 = so leicht wie in der eigenen)", "Bundesagentur, 2025"],
+    "bottom50": ["Vermögen der ärmeren Hälfte", "EZB, 2026"],
+    "top10": ["Vermögen des reichsten Zehntels", "EZB, 2026"]
   },
   "households_label": "Änderung des Einkommens 2030 gegenüber demselben Haushalt ohne KI.",
   "as_before": "wie ohne KI",
   "map_label": "Karte aus Tempo und Teilen für diesen Haushalt: {household}. Der Satz unter der Grafik nennt das Ergebnis deiner Einstellung.",
   "breaks_even": "kein Verlust ab hier",
   "axis_shared": "Teil des neuen Kapitaleinkommens, den alle gleich teilen",
+  "axis_shared_home": "geteilter Teil dessen, was im Land bleibt",
   "beyond": "schärfere Beschleunigung: Singleton, Flächenbrand →",
   "places": { "mundane": "gewöhnlich", "feudal": "feudaler Überfluss", "pluralist": "pluralistisch" },
   "verdict": {
     "no_loss": "{household}: {change} bei deiner Einstellung. Bei diesem Tempo verliert der Haushalt nichts, auch wenn nichts geteilt wird.",
     "needs": "{household}: {change} bei deiner Einstellung. Bei diesem Tempo müssen {share} des neuen Kapitaleinkommens geteilt werden, damit der Haushalt nichts verliert.",
+    "needs_home": "{household}: {change} bei deiner Einstellung. Bei diesem Tempo müssen {share} dessen geteilt werden, was vom neuen Kapitaleinkommen im Land bleibt, damit der Haushalt nichts verliert.",
     "never": "{household}: {change} bei deiner Einstellung. Bei diesem Tempo gleicht nicht einmal vollständiges Teilen den Verlust aus."
   },
   "table": {

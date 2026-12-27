@@ -1,11 +1,11 @@
 <!doctype html>
 <!-- Built by lab/build.py from lab/web/page.de.html. Edit that file, not this one. -->
-<html lang="de">
+<html lang="de" data-country="de">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Das Paradox des Überflusses</title>
-<meta name="description" content="Ein interaktives Modell: was KI bis 2030 mit Wirtschaftsleistung, Löhnen und Arbeitsplätzen in den USA machen könnte und wer den Gewinn bekäme."/>
+<meta name="description" content="Ein interaktives Modell: was KI bis 2030 mit Wirtschaftsleistung, Löhnen und Arbeitsplätzen in Deutschland und den USA machen könnte und wer den Gewinn bekäme."/>
 
 <style>
   :root {
@@ -122,6 +122,7 @@
     text-transform: uppercase;
     color: var(--muted);
     margin: 0 0 18px;
+    max-width: none;
   }
   .eyebrow a { color: inherit; }
   em { font-style: italic; }
@@ -156,6 +157,20 @@
   .plate div { padding: 9px 16px; border-right: 1px solid var(--hairline); color: var(--muted); letter-spacing: 0.06em; }
   .plate div:last-child { border-right: 0; }
   .plate span { color: var(--ink); }
+  .choice button {
+    font: inherit;
+    letter-spacing: inherit;
+    color: var(--ink-2);
+    background: none;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    padding: 9px 2px 7px;
+    margin: -9px 0 -9px 10px;
+    cursor: pointer;
+  }
+  .choice button:hover { color: var(--ember); }
+  .choice button[aria-pressed="true"] { color: var(--ink); font-weight: 700; border-bottom-color: var(--ember); }
+  [data-country="us"] .only-de, [data-country="de"] .only-us { display: none; }
 
   /* ---------- the two controls ---------- */
   .controls {
@@ -286,6 +301,10 @@
   .dial label { font-weight: 600; }
   .dial p { font-size: 13px; line-height: 1.45; color: var(--muted); margin: 0; }
   .dial.pinned output { color: var(--ember); }
+  .dial.lone { max-width: 66ch; margin: 22px 0 0; }
+  #table-inputs td:last-child, #table-inputs th:last-child { text-align: left; color: var(--muted); padding-left: 24px; }
+  #inputs { scroll-margin-top: 200px; }
+  #table-inputs table { min-width: 560px; }
   .reset {
     font: 13px var(--sans);
     color: var(--ink);
@@ -354,6 +373,10 @@
     .dials { grid-template-columns: minmax(0, 1fr); }
     figure { padding: 18px 14px 14px; }
     .panels { gap: 18px 10px; }
+    #table-inputs table { min-width: 0; font-size: 12px; }
+    #table-inputs th, #table-inputs td { min-width: 0; padding-left: 8px; }
+    #table-inputs th:first-child, #table-inputs td:first-child { padding-left: 0; }
+    #table-inputs th:last-child, #table-inputs td:last-child { padding-left: 12px; }
   }
 </style>
 </head>
@@ -362,12 +385,12 @@
 <div class="wrap">
 
   <header class="masthead">
-    <p class="eyebrow"><a href="index.html">live-with-AI</a> &nbsp;·&nbsp; Ableger A &nbsp;·&nbsp; interaktives Modell <a href="paradox-of-abundance.de.html">zum Text</a></p>
+    <p class="eyebrow"><a href="index.html">live-with-AI</a> &nbsp;·&nbsp; Ableger A &nbsp;·&nbsp; interaktives Modell <a class="only-us" href="paradox-of-abundance.de.html">zum Text</a><a class="only-de" href="paradox-of-abundance-germany.de.html">zum Text</a></p>
     <h1>Das Paradox des Über&shy;flusses</h1>
     <p class="thesis">Die Wirtschaft wird <span class="cool">reicher</span>. Nicht <span class="hot">alle</span> in ihr.</p>
     <div class="plate">
       <div>MODELL <span>Korinek u. a. 2026</span></div>
-      <div>LAND <span>USA</span></div>
+      <div class="choice" role="group" aria-label="Land">LAND <button type="button" value="de">Deutschland</button><button type="button" value="us">USA</button></div>
       <div>HORIZONT <span>2030</span></div>
       <div>STATUS <span>Szenarien, keine Prognose</span></div>
     </div>
@@ -405,10 +428,14 @@
         Fähigkeiten der Maschinen steigen und wer über sie verfügt. Der erste Regler bewegt das erste
         davon. Er führt durch die drei Szenarien, die Anton Korinek, Charles Jones und ihre
         Mitautoren im September 2026 veröffentlicht haben.</p>
+      <p class="only-de">Das Paper rechnet nur für die USA. Die deutsche Fassung ist unsere: dasselbe Modell mit
+        Zahlen von Eurostat, Statistischem Bundesamt, Bundesagentur für Arbeit und EZB. An
+        Wirtschaftsleistung, Löhnen und Stellen ändert sich dadurch wenig. Welche Werte deutsch sind
+        und welche nicht, steht in <a href="#inputs">Teil 4</a>.</p>
 
       <figure>
         <p class="fig-title">Eine Technik, zwei Gruppen von Beschäftigten</p>
-        <p class="fig-sub">USA, 2025 bis 2030. Die ersten drei Felder haben denselben Maßstab: Prozent über oder unter dem Verlauf ohne KI. Orange ist deine Einstellung, grau sind die veröffentlichten Szenarien.</p>
+        <p class="fig-sub"><span class="only-us">USA</span><span class="only-de">Deutschland</span>, 2025 bis 2030. Die ersten drei Felder haben denselben Maßstab: Prozent über oder unter dem Verlauf ohne KI. Orange ist deine Einstellung, grau sind <span class="only-us">die veröffentlichten Szenarien</span><span class="only-de">die drei Szenarien, mit deutschen Werten gerechnet</span>.</p>
         <div class="panels">
           <div class="panel"><h4>Wirtschaftsleistung</h4><p>% gegenüber ohne KI</p><div id="panel-gdp"></div></div>
           <div class="panel"><h4>Lohn in Büro- und Wissensberufen</h4><p>% gegenüber ohne KI</p><div id="panel-wage_C"></div></div>
@@ -417,7 +444,7 @@
         </div>
         <details><summary>Tabelle: Anfang 2030</summary><div class="scroll" id="table-paths"></div></details>
         <figcaption>„Büro- und Wissensberufe“ sind im Paper die <em>cognitive occupations</em>: Leitung,
-          Fachberufe, Verkauf und Büro, zusammen 62 Prozent aller Beschäftigten. Auch Lehrkräfte und
+          Fachberufe, Verkauf und Büro, zusammen <span class="only-us">62</span><span class="only-de">67</span> Prozent aller Beschäftigten. Auch Lehrkräfte und
           examinierte Pflegekräfte zählen dazu. „Alle anderen Berufe“ sind Handwerk, Pflegehilfe, Küche,
           Transport und Produktion. KI übernimmt im Modell nur Aufgaben der ersten Gruppe.</figcaption>
       </figure>
@@ -430,16 +457,28 @@
         zweiten Regler ergänzt. Er nimmt das Kapitaleinkommen, das es nur wegen der KI gibt, und fragt,
         wie viel davon alle zu gleichen Teilen erhalten. Der Rest geht an die Eigentümer des Kapitals,
         im Verhältnis zu dem, was sie heute besitzen.</p>
+      <p class="only-de">Für Deutschland stellt sich eine Frage mehr: Gehören die Maschinen jemandem hier? Das Paper
+        kennt kein Ausland, deshalb steht dieser dritte Regler am Anfang auf null.</p>
+      <div class="dial lone only-de"><div class="head"><label for="abroad">Neues Kapitaleinkommen, das ins Ausland geht</label><output id="abroad-out" for="abroad"></output></div>
+        <input type="range" id="abroad" min="0" max="100" step="5" value="0"/><p>Gemeint ist der Saldo: was Eigentümer im Ausland bekommen, abzüglich
+          dessen, was Menschen hier an KI anderswo verdienen. Teilen lässt sich nur, was im Land bleibt.</p></div>
 
       <figure>
         <p class="fig-title">Einkommen 2030, verglichen mit demselben Haushalt ohne KI</p>
-        <p class="fig-sub">Lohn plus Kapitaleinkommen, vor Steuern und Sozialleistungen. Der Punkt ist deine Einstellung. Die graue Linie reicht von „nichts geteilt“ (Kreis) bis „alles geteilt“ (Strich).</p>
+        <p class="fig-sub">Lohn plus Kapitaleinkommen, vor Steuern<span class="only-us"> und Sozialleistungen</span><span class="only-de">; von den Sozialleistungen zählt nur das Arbeitslosengeld</span>. Der Punkt ist deine Einstellung. Die graue Linie reicht von „nichts geteilt“ (Kreis) bis „alles geteilt“ (Strich).</p>
         <div id="households"></div>
-        <details><summary>Tabelle: alle sechs Haushalte</summary><div class="scroll" id="table-households"></div></details>
-        <figcaption>Sechs Beispiele, kein Querschnitt des Landes. Das Vermögen folgt der Verteilung, die die
+        <details><summary>Tabelle: alle Haushalte</summary><div class="scroll" id="table-households"></div></details>
+        <figcaption class="only-us">Sechs Beispiele, kein Querschnitt des Landes. Das Vermögen folgt der Verteilung, die die
           US-Notenbank für das zweite Quartal 2026 ausweist: Ein Haushalt aus der ärmeren Hälfte besitzt im
           Schnitt 5 Prozent des Durchschnitts, einer aus den nächsten 40 Prozent 72 Prozent davon, einer aus
           dem reichsten Prozent das 32-Fache. Innerhalb einer Gruppe verdienen im Modell alle gleich.</figcaption>
+        <figcaption class="only-de">Sieben Beispiele, kein Querschnitt des Landes. Das Vermögen folgt der Verteilung, die die
+          Europäische Zentralbank für das zweite Quartal 2026 ausweist: Ein Haushalt aus der ärmeren Hälfte besitzt
+          im Schnitt 4 Prozent des Durchschnitts, einer aus den nächsten 40 Prozent 95 Prozent davon, einer aus den
+          reichsten 5 Prozent das 9-Fache. Das reichste Prozent weist sie nicht einzeln aus. Ansprüche an die
+          gesetzliche Rente zählen nicht als Vermögen. Die beiden Haushalte ohne Stelle gehören zur ärmeren Hälfte.
+          Das Arbeitslosengeld ist mit 60 Prozent des Lohns ohne KI angesetzt; wer es bezahlt, zählt die Grafik nicht
+          mit. Innerhalb einer Gruppe verdienen im Modell alle gleich.</figcaption>
       </figure>
 
       <h3>Der Haken</h3>
@@ -453,7 +492,7 @@
     <div class="rail"><p class="rail-label"><b>03</b> Die Karte</p></div>
     <section>
       <h2>Wo ein Haushalt anfängt zu verlieren</h2>
-      <p>Beide Regler zusammen spannen die Karte der Zukünfte aus dem Essay auf. Zieh den Punkt oder
+      <p>Tempo und Teilen zusammen spannen die Karte der Zukünfte aus dem Essay auf. Zieh den Punkt oder
         wähle einen anderen Haushalt.</p>
 
       <figure>
@@ -496,6 +535,15 @@
           <input type="range" id="dial-wage_rigidity"/><p>Wie langsam Löhne sinken, wenn die Nachfrage sinkt. Hoch: Mehr Menschen verlieren die Stelle, weniger verdienen schlechter.</p></div>
       </div>
       <button type="button" class="reset" id="reset">Wieder dem Tempo folgen</button>
+
+      <h3 id="inputs">Womit das Modell für beide Länder startet</h3>
+      <p>Das sind die Werte aus gewöhnlichen Jahren, bevor KI ins Spiel kommt. Die amerikanischen stehen im
+        Paper, die deutschen haben wir so ähnlich berechnet, wie die Statistik es zulässt.</p>
+      <div class="scroll" id="table-inputs"></div>
+      <p class="fig-sub" style="margin-top:14px">In beiden Ländern gleich sind die drei Szenarien selbst, also wie weit KI reicht, wie viel sie
+        genutzt wird und was sie automatisiert. Auch die heutige Nutzung von KI, die Trägheit der Löhne und das
+        Kapitalangebot sind amerikanische oder allgemeine Werte, weil wir keine passenden deutschen gefunden haben.
+        Wer glaubt, dass Deutschland langsamer ist, stellt das Tempo niedriger.</p>
     </section>
 
     <div class="rail"><p class="rail-label"><b>05</b> Die Grenzen</p></div>
@@ -503,17 +551,26 @@
       <h2>Was dieses Modell nicht sagen kann</h2>
       <ul class="limits">
         <li><strong>In einem Punkt widerspricht es dem Essay.</strong> Der Essay erwartet, dass das Einkommen aus
-          Arbeit dünner wird. In den drei veröffentlichten Szenarien geschieht das nicht: Selbst im extremen
-          sind alle Löhne zusammen etwa so hoch wie ohne KI, und der Durchschnittslohn je Stelle liegt 9,7&nbsp;%
+          Arbeit dünner wird. In den drei Szenarien des Papers geschieht das nicht: Selbst im extremen
+          sind alle Löhne zusammen etwa so hoch wie ohne KI, und der Durchschnittslohn je Stelle liegt <span class="only-us">9,7</span><span class="only-de">9,3</span>&nbsp;%
           höher. Aber der Zuwachs geht ans Kapital, und innerhalb der Arbeit wandert Einkommen aus den Büros
           zu allen anderen. Bleibt Kapital knapp, sinkt auch der Durchschnittslohn.</li>
+        <li class="only-de"><strong>Die deutschen Ergebnisse kann niemand nachschlagen.</strong> Für die USA trifft unsere Rechnung die
+          Tabellen des Papers. Für Deutschland hat noch niemand Ergebnisse mit diesem Modell veröffentlicht. Es
+          kennt auch keinen Kündigungsschutz, keine Kurzarbeit und keine Tarifverträge.</li>
+        <li class="only-de"><strong>Es weiß nichts vom Ruhestand der geburtenstarken Jahrgänge.</strong> Zwischen 2024 und 2030 verliert Deutschland
+          nach der Vorausberechnung von Eurostat rund 2,2 Millionen Menschen zwischen 20 und 64. Das kann den
+          Verlust von Stellen abfedern. Es kann auch den Mangel dort verschärfen, wo Maschinen nicht helfen.</li>
         <li><strong>Es gibt nur zwei Arten von Beschäftigten.</strong> Wer die Gruppe wechselt, verdient sofort so
           viel wie die anderen dort. Im Leben verlieren Menschen beim Berufswechsel Jahre an Erfahrung.</li>
         <li><strong>Es gibt keine Roboter.</strong> Vor allem deshalb hören die Autoren 2030 auf. Der Gewinn für
           Handwerk und Pflegehilfe hängt daran, dass Maschinen diese Arbeit nicht auch noch lernen.</li>
-        <li><strong>Es gibt keine Steuern, kein Arbeitslosengeld und keine Renten.</strong> Darum steht der Haushalt
+        <li class="only-us"><strong>Es gibt keine Steuern, kein Arbeitslosengeld und keine Renten.</strong> Darum steht der Haushalt
           ohne Stelle fast bei minus 100&nbsp;%.</li>
-        <li><strong>Jeder Dollar Vermögen bringt gleich viel ein.</strong> Ein Wohnhaus wirft aber keine
+        <li class="only-de"><strong>Es gibt keine Steuern, keine Renten und keine Grundsicherung.</strong> Arbeitslosengeld gibt es in der Regel
+          höchstens zwölf Monate, für Ältere bis zu 24. Danach steht der Haushalt ohne Stelle hier fast bei
+          minus 100&nbsp;%; im Leben finge ihn die Grundsicherung auf.</li>
+        <li><strong>Jeder <span class="only-us">Dollar</span><span class="only-de">Euro</span> Vermögen bringt gleich viel ein.</strong> Ein Wohnhaus wirft aber keine
           Dividende auf Rechenzentren ab. Für Haushalte, deren Erspartes vor allem im eigenen Haus steckt,
           ist der gezeigte Gewinn vermutlich zu hoch.</li>
         <li><strong>Es gibt keine Krisen.</strong> Wenn Menschen aus Angst um ihre Stelle weniger ausgeben, kann es
@@ -532,11 +589,17 @@
           (<a href="https://doi.org/10.5281/zenodo.22839070">DOI</a>, MIT-Lizenz). Unsere Kopie trifft die
           Tabellen 3, 5 und 6 des Papers auf die gedruckte Stelle genau;
           <a href="https://github.com/ccabos/live-with-AI/tree/main/lab">Quelltext, Ergänzungen und Tests</a>.</p>
-        <p>Vermögen: Federal Reserve,
+        <p class="only-us">Vermögen: Federal Reserve,
           <a href="https://www.federalreserve.gov/releases/z1/dataviz/dfa/">Distributional Financial Accounts</a>,
           zweites Quartal 2026, Stand 18. September 2026. Spätere Veröffentlichungen korrigieren diese Anteile.</p>
-        <p><a href="abundance.html" hreflang="en">English version</a> ·
-          <a href="paradox-of-abundance.de.html">Der Text zu diesem Modell</a> · <a href="essay-draft.de.html">Der lange Essay</a> · <a href="essay-map.de.html">Der Essay auf einer Karte</a></p>
+        <p class="only-de">Deutsche Zahlen, abgerufen am 27. Dezember 2026:
+          <a href="https://ec.europa.eu/eurostat/databrowser/view/lfsa_egai2d/default/table">Eurostat</a> (Berufe, Arbeitslosigkeit, Übergänge, Anlagevermögen, offene Stellen, Bevölkerung),
+          <a href="https://www.destatis.de/DE/Themen/Wirtschaft/Volkswirtschaftliche-Gesamtrechnungen-Inlandsprodukt/_inhalt.html">Statistisches Bundesamt</a> (Volkswirtschaftliche Gesamtrechnungen 2025),
+          <a href="https://statistik.arbeitsagentur.de/">Statistik der Bundesagentur für Arbeit</a> (begonnene Beschäftigungen und berufliche Mobilität 2025),
+          <a href="https://data.ecb.europa.eu/">Europäische Zentralbank</a> (Distributional Wealth Accounts). Jede einzelne Tabelle steht im
+          <a href="https://github.com/ccabos/live-with-AI/blob/main/lab/extensions/countries.py">Quelltext</a>.</p>
+        <p><a href="abundance.html" hreflang="en" id="other-language">English version</a> ·
+          <a href="paradox-of-abundance.de.html">Der Text zu den USA</a> · <a href="paradox-of-abundance-germany.de.html">Der Text zu Deutschland</a> · <a href="essay-draft.de.html">Der lange Essay</a> · <a href="essay-map.de.html">Der Essay auf einer Karte</a></p>
       </footer>
     </section>
   </div>
@@ -551,9 +614,10 @@
   "presets": { "modest": "moderat", "substantial": "erheblich", "extreme": "extrem" },
   "between": "{a} bis {b}",
   "yours": "deine Einstellung",
-  "readout": "2030 ist die Wirtschaftsleistung {gdp} höher, als sie ohne KI wäre. Von allem Einkommen gehen {labor} an die Arbeit, vorher waren es 60\u00a0%. In den Büro- und Wissensberufen suchen {jobless} eine Stelle; ohne KI wären es {before}.",
-  "readout_less": "2030 ist die Wirtschaftsleistung {gdp} niedriger, als sie ohne KI wäre. Von allem Einkommen gehen {labor} an die Arbeit, vorher waren es 60\u00a0%. In den Büro- und Wissensberufen suchen {jobless} eine Stelle; ohne KI wären es {before}.",
+  "readout": "2030 ist die Wirtschaftsleistung {gdp} höher, als sie ohne KI wäre. Von allem Einkommen gehen {labor} an die Arbeit, vorher waren es {labor_before}. In den Büro- und Wissensberufen suchen {jobless} eine Stelle; ohne KI wären es {before}.",
+  "readout_less": "2030 ist die Wirtschaftsleistung {gdp} niedriger, als sie ohne KI wäre. Von allem Einkommen gehen {labor} an die Arbeit, vorher waren es {labor_before}. In den Büro- und Wissensberufen suchen {jobless} eine Stelle; ohne KI wären es {before}.",
   "pool": "Bei dieser Einstellung macht das neue Kapitaleinkommen {pool} der Wirtschaftsleistung ohne KI aus. Nur {existing} davon stammen aus vorhandenem Kapital, das jetzt mehr abwirft. Die übrigen {fresh} sind der Ertrag von Maschinen und Rechenzentren, die es ohne KI nicht gäbe.",
+  "pool_abroad": "Vom gesamten neuen Kapitaleinkommen gehen {abroad} ins Ausland. Was im Land bleibt, sind {home} der Wirtschaftsleistung.",
   "pool_none": "Bei dieser Einstellung bringt KI kein zusätzliches Kapitaleinkommen. Es gibt nichts zu teilen.",
   "panels": {
     "gdp": "Wirtschaftsleistung",
@@ -563,23 +627,48 @@
   },
   "panel_label": "{what}, 2025 bis 2030. Im Jahr 2030: deine Einstellung {value}; moderat {modest}, erheblich {substantial}, extrem {extreme}.",
   "households": {
-    "knowledge_low": ["Büro- oder Wissensberuf", "ärmere Hälfte nach Vermögen"],
-    "knowledge_mid": ["Büro- oder Wissensberuf", "mit Haus oder Erspartem (nächste 40\u00a0%)"],
-    "knowledge_out": ["Büro- oder Wissensberuf, Stelle verloren", "ärmere Hälfte nach Vermögen"],
-    "manual_low": ["Handwerk, Pflegehilfe, Küche, Transport", "ärmere Hälfte nach Vermögen"],
-    "manual_mid": ["Handwerk, Pflegehilfe, Küche, Transport", "mit Haus oder Erspartem (nächste 40\u00a0%)"],
-    "owner": ["Das reichste 1\u00a0%", "mit Büroberuf"]
+    "us": {
+      "knowledge_low": ["Büro- oder Wissensberuf", "ärmere Hälfte nach Vermögen"],
+      "knowledge_mid": ["Büro- oder Wissensberuf", "mit Haus oder Erspartem (nächste 40\u00a0%)"],
+      "knowledge_out": ["Büro- oder Wissensberuf, Stelle verloren", "ärmere Hälfte nach Vermögen"],
+      "manual_low": ["Handwerk, Pflegehilfe, Küche, Transport", "ärmere Hälfte nach Vermögen"],
+      "manual_mid": ["Handwerk, Pflegehilfe, Küche, Transport", "mit Haus oder Erspartem (nächste 40\u00a0%)"],
+      "owner": ["Das reichste 1\u00a0%", "mit Büroberuf"]
+    },
+    "de": {
+      "knowledge_low": ["Büro- oder Wissensberuf", "ärmere Hälfte nach Vermögen"],
+      "knowledge_mid": ["Büro- oder Wissensberuf", "mit Haus oder Erspartem (nächste 40\u00a0%)"],
+      "knowledge_benefit": ["Büro- oder Wissensberuf, Stelle verloren", "erstes Jahr, mit Arbeitslosengeld"],
+      "knowledge_out": ["Büro- oder Wissensberuf, Stelle verloren", "danach, ohne Grundsicherung gerechnet"],
+      "manual_low": ["Handwerk, Pflegehilfe, Küche, Transport", "ärmere Hälfte nach Vermögen"],
+      "manual_mid": ["Handwerk, Pflegehilfe, Küche, Transport", "mit Haus oder Erspartem (nächste 40\u00a0%)"],
+      "owner": ["Die reichsten 5\u00a0%", "mit Büroberuf"]
+    }
+  },
+  "inputs": {
+    "head": ["Gewöhnliche Jahre, ohne KI", "USA", "Deutschland", "Quelle der deutschen Zahl"],
+    "cognitive": ["Beschäftigte in Büro- und Wissensberufen", "Eurostat, 2025"],
+    "labor_share": ["Anteil der Arbeit am Einkommen", "Statistisches Bundesamt, 2025"],
+    "capital": ["Kapital, in Jahren Wirtschaftsleistung", "Eurostat, 2024"],
+    "jobless": ["Menschen auf Stellensuche", "Eurostat, 2025"],
+    "separations": ["Beschäftigte, die im Jahr ihre Stelle verlieren oder aufgeben und dann suchen", "Eurostat, 2025"],
+    "filling": ["Offene Stellen, die binnen eines Monats besetzt sind", "Bundesagentur, Eurostat, 2025"],
+    "switching": ["Wechsel in die andere Gruppe (1 = so leicht wie in der eigenen)", "Bundesagentur, 2025"],
+    "bottom50": ["Vermögen der ärmeren Hälfte", "EZB, 2026"],
+    "top10": ["Vermögen des reichsten Zehntels", "EZB, 2026"]
   },
   "households_label": "Änderung des Einkommens 2030 gegenüber demselben Haushalt ohne KI.",
   "as_before": "wie ohne KI",
   "map_label": "Karte aus Tempo und Teilen für diesen Haushalt: {household}. Der Satz unter der Grafik nennt das Ergebnis deiner Einstellung.",
   "breaks_even": "kein Verlust ab hier",
   "axis_shared": "Teil des neuen Kapitaleinkommens, den alle gleich teilen",
+  "axis_shared_home": "geteilter Teil dessen, was im Land bleibt",
   "beyond": "schärfere Beschleunigung: Singleton, Flächenbrand →",
   "places": { "mundane": "gewöhnlich", "feudal": "feudaler Überfluss", "pluralist": "pluralistisch" },
   "verdict": {
     "no_loss": "{household}: {change} bei deiner Einstellung. Bei diesem Tempo verliert der Haushalt nichts, auch wenn nichts geteilt wird.",
     "needs": "{household}: {change} bei deiner Einstellung. Bei diesem Tempo müssen {share} des neuen Kapitaleinkommens geteilt werden, damit der Haushalt nichts verliert.",
+    "needs_home": "{household}: {change} bei deiner Einstellung. Bei diesem Tempo müssen {share} dessen geteilt werden, was vom neuen Kapitaleinkommen im Land bleibt, damit der Haushalt nichts verliert.",
     "never": "{household}: {change} bei deiner Einstellung. Bei diesem Tempo gleicht nicht einmal vollständiges Teilen den Verlust aus."
   },
   "table": {
@@ -610,24 +699,36 @@
 var AbundanceModel = (function () {
   'use strict';
 
-  var CAL = (function () {
+  /* Values that differ between the countries; everything else is common. See extensions/countries.py. */
+  function calibration(c) {
+    return {
+      sigma: 0.5, s_L: c.s_L, s_K: 1 - c.s_L, shareC: c.shareC, sepRel: c.sepRel,
+      eps: 3.0, r_bar: c.r_bar, delta: c.delta,
+      t0: 2024.0, tAnchor: 2026.5, tRead: 2030.0, months: 12,
+      lam: 1.0, g_A: c.g_A, g: c.g_A / c.s_L, n: c.n, oneMinusPhiR: c.s_L * 3.1 + 1.0,
+      iota: 1.27, piBar: c.piBar, qAnnual: c.qAnnual, qT: 0.06 / 0.11,
+      U_bar: c.U_bar, mu_bar: c.mu_bar, xi: 0.5,
+      mAnchor: 0.14, dAnchor: 0.10, mCeiling: c.shareC, dCeiling: 1.0
+    };
+  }
+
+  var US = (function () {
     var employed = [101942.0, 61551.0], unemployed = [3158.0, 3372.0];
     var hazard = [0.008358559570558328, 0.01837914561784245];
     var shareC = employed[0] / (employed[0] + employed[1]);
     var mean = shareC * hazard[0] + (1 - shareC) * hazard[1];
     var pool = unemployed[0] + unemployed[1];
-    var s_L = 0.6, g_A = 0.01, lam = 1.0;
-    return {
-      sigma: 0.5, s_L: s_L, s_K: 1 - s_L, shareC: shareC,
-      sepRel: [hazard[0] / mean, hazard[1] / mean],
-      eps: 3.0, r_bar: 0.115, delta: 0.05,
-      t0: 2024.0, tAnchor: 2026.5, tRead: 2030.0, months: 12,
-      lam: lam, g_A: g_A, g: g_A / s_L, n: 0.0033, oneMinusPhiR: s_L * 3.1 + lam,
-      iota: 1.27, piBar: 0.65, qAnnual: 0.11, qT: 0.06 / 0.11,
-      U_bar: pool / (employed[0] + employed[1] + pool), mu_bar: 0.17, xi: 0.5,
-      mAnchor: 0.14, dAnchor: 0.10, mCeiling: shareC, dCeiling: 1.0
-    };
+    return calibration({
+      s_L: 0.6, shareC: shareC, sepRel: [hazard[0] / mean, hazard[1] / mean],
+      r_bar: 0.115, delta: 0.05, g_A: 0.01, n: 0.0033, piBar: 0.65, qAnnual: 0.11,
+      U_bar: pool / (employed[0] + employed[1] + pool), mu_bar: 0.17
+    });
   })();
+
+  var DE = calibration({
+    s_L: 0.593, shareC: 0.667, sepRel: [0.829, 1.343], r_bar: 0.1124, delta: 0.056,
+    g_A: 0.0049, n: -0.0074, piBar: 0.52, qAnnual: 0.059, U_bar: 0.03845, mu_bar: 0.164
+  });
 
   /* ---------- scenario paths ---------- */
 
@@ -850,15 +951,17 @@ var AbundanceModel = (function () {
     { m_2030: 0.3, d_2030: 0.4, a_anchor: 0.35, g_a: 0.028, psi: 0.75, rho: 0.25, mu: 0.08, theta_H: 0.25 },
     { m_2030: 0.5, d_2030: 0.6, a_anchor: 0.45, g_a: 0.10, psi: 0.90, rho: 0.0, mu: 0.04, theta_H: 0.50 }
   ];
-  var YEARS = CAL.tRead - CAL.tAnchor;
+  var YEARS = US.tRead - US.tAnchor;
 
   function has(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
 
-  function scenarioAt(pace, pinned) {
+  function scenarioAt(pace, pinned, country) {
+    var normal = COUNTRIES[country || 'us'].cal;
     var p = pinned || {}, lower = Math.min(1, Math.floor(pace)), w = pace - lower;
     var sc = {}, cal = {}, k;
     for (k in POINTS[0]) sc[k] = (1 - w) * POINTS[lower][k] + w * POINTS[lower + 1][k];
-    for (k in CAL) cal[k] = CAL[k];
+    for (k in normal) cal[k] = normal[k];
+    sc.mu *= cal.mu_bar / US.mu_bar;   // the same number of months in every country
     if (has(p, 'reach')) sc.m_2030 = p.reach;
     if (has(p, 'use')) sc.d_2030 = p.use;
     if (has(p, 'gain')) {
@@ -883,22 +986,48 @@ var AbundanceModel = (function () {
     };
   }
 
-  function run(pace, pinned) {
-    var s = scenarioAt(pace, pinned);
+  function run(pace, pinned, country) {
+    var s = scenarioAt(pace, pinned, country);
     return simulate(s.scenario, s.cal);
   }
 
   /* ---------- extensions/ownership.py ---------- */
 
-  var WEALTH = { bottom50: 0.023 / 0.50, next40: 0.288 / 0.40, next9: 0.364 / 0.09, top1: 0.325 / 0.01 };
-  var HOUSEHOLDS = [
-    { key: 'knowledge_low', group: 'C', employed: true, wealth: WEALTH.bottom50 },
-    { key: 'knowledge_mid', group: 'C', employed: true, wealth: WEALTH.next40 },
-    { key: 'knowledge_out', group: 'C', employed: false, wealth: WEALTH.bottom50 },
-    { key: 'manual_low', group: 'N', employed: true, wealth: WEALTH.bottom50 },
-    { key: 'manual_mid', group: 'N', employed: true, wealth: WEALTH.next40 },
-    { key: 'owner', group: 'C', employed: true, wealth: WEALTH.top1 }
-  ];
+  /* Shares of household net worth over shares of households, poorest group first. */
+  function owns(shares, people) {
+    return shares.map(function (v, i) { return v / people[i]; });
+  }
+  var OWNS_US = owns([0.023, 0.288, 0.364, 0.325], [0.50, 0.40, 0.09, 0.01]);
+  var OWNS_DE = owns([0.0219, 1 - 0.0219 - 0.5971, 0.5971 - 0.4620, 0.4620], [0.50, 0.40, 0.05, 0.05]);
+
+  function person(key, group, employed, wealth, benefit) {
+    return { key: key, group: group, employed: employed, wealth: wealth, benefit: benefit || 0 };
+  }
+  var COUNTRIES = {
+    us: {
+      cal: US, bottom50: 0.023, top10: 0.364 + 0.325,
+      households: [
+        person('knowledge_low', 'C', true, OWNS_US[0]),
+        person('knowledge_mid', 'C', true, OWNS_US[1]),
+        person('knowledge_out', 'C', false, OWNS_US[0]),
+        person('manual_low', 'N', true, OWNS_US[0]),
+        person('manual_mid', 'N', true, OWNS_US[1]),
+        person('owner', 'C', true, OWNS_US[3])
+      ]
+    },
+    de: {
+      cal: DE, bottom50: 0.0219, top10: 0.5971,
+      households: [
+        person('knowledge_low', 'C', true, OWNS_DE[0]),
+        person('knowledge_mid', 'C', true, OWNS_DE[1]),
+        person('knowledge_benefit', 'C', false, OWNS_DE[0], 0.60),
+        person('knowledge_out', 'C', false, OWNS_DE[0]),
+        person('manual_low', 'N', true, OWNS_DE[0]),
+        person('manual_mid', 'N', true, OWNS_DE[1]),
+        person('owner', 'C', true, OWNS_DE[3])
+      ]
+    }
+  };
 
   function accounts(sim) {
     var s = sim.series, k = sim.last, cal = sim.cal;
@@ -914,22 +1043,24 @@ var AbundanceModel = (function () {
     return acc;
   }
 
-  function incomeChange(acc, hh, shared) {
-    var wage = hh.employed ? (hh.group === 'C' ? acc.wage_C : acc.wage_N) : 0;
-    var owned = hh.wealth * (acc.capital_0 + (1 - shared) * acc.pool);
-    return (wage + owned + shared * acc.pool) / (acc.wage_0 + hh.wealth * acc.capital_0) - 1;
+  /* abroad: the part of the pool that leaves the country; shared: the part of the rest that all share. */
+  function incomeChange(acc, hh, shared, abroad) {
+    var home = (1 - (abroad || 0)) * acc.pool;
+    var work = hh.employed ? (hh.group === 'C' ? acc.wage_C : acc.wage_N) : hh.benefit * acc.wage_0;
+    var owned = hh.wealth * (acc.capital_0 + (1 - shared) * home);
+    return (work + owned + shared * home) / (acc.wage_0 + hh.wealth * acc.capital_0) - 1;
   }
 
   /* 0 if the household loses nothing even without sharing, null if no sharing is enough. */
-  function breakEvenShare(acc, hh) {
-    var none = incomeChange(acc, hh, 0), all = incomeChange(acc, hh, 1);
+  function breakEvenShare(acc, hh, abroad) {
+    var none = incomeChange(acc, hh, 0, abroad), all = incomeChange(acc, hh, 1, abroad);
     if (none >= 0) return 0;
     if (all < 0) return null;
     return none / (none - all);
   }
 
   return {
-    SERIES: SERIES, HOUSEHOLDS: HOUSEHOLDS, run: run, scenarioAt: scenarioAt, simulate: simulate,
+    SERIES: SERIES, COUNTRIES: COUNTRIES, run: run, scenarioAt: scenarioAt, simulate: simulate,
     dialsOf: dialsOf, accounts: accounts, incomeChange: incomeChange, breakEvenShare: breakEvenShare
   };
 })();
@@ -944,8 +1075,9 @@ if (typeof module !== 'undefined') module.exports = AbundanceModel;
   var PRESETS = ['modest', 'substantial', 'extreme'];
   var EPS = 1e-9;
 
-  var state = { pace: 1, shared: 0, pinned: {}, household: 'knowledge_low' };
-  var presets = [], grid = [], fineGrid = true, current = null;
+  var root = document.documentElement;
+  var state = { country: root.dataset.country, pace: 1, shared: 0, abroad: 0, pinned: {}, household: 'knowledge_low' };
+  var published = {}, presets = [], grid = [], fineGrid = true, current = null;
 
   function $(id) { return document.getElementById(id); }
 
@@ -968,9 +1100,13 @@ if (typeof module !== 'undefined') module.exports = AbundanceModel;
     return template.replace(/\{(\w+)\}/g, function (all, key) { return values[key]; });
   }
   function level(series, k) { return Math.exp(series[k]) - 1; }
+  function households() { return M.COUNTRIES[state.country].households; }
   function household(key) {
-    return M.HOUSEHOLDS.filter(function (h) { return h.key === key; })[0];
+    return households().filter(function (h) { return h.key === key; })[0];
   }
+  function nameOf(key) { return T.households[state.country][key]; }
+  /* The paper knows no other countries. Only the German page asks what goes abroad. */
+  function abroad() { return state.country === 'de' ? state.abroad : 0; }
 
   /* ---------- drawing ---------- */
 
@@ -1141,11 +1277,12 @@ if (typeof module !== 'undefined') module.exports = AbundanceModel;
 
   function drawHouseholds() {
     var holder = $('households'), w = Math.max(280, holder.clientWidth), wide = w >= 640;
-    var rows = M.HOUSEHOLDS.map(function (h) {
+    var rows = households().map(function (h) {
       return {
-        name: T.households[h.key][0], sub: T.households[h.key][1],
-        none: M.incomeChange(current.acc, h, 0), all: M.incomeChange(current.acc, h, 1),
-        now: M.incomeChange(current.acc, h, state.shared), breakEven: M.breakEvenShare(current.acc, h)
+        name: nameOf(h.key)[0], sub: nameOf(h.key)[1],
+        none: M.incomeChange(current.acc, h, 0, abroad()), all: M.incomeChange(current.acc, h, 1, abroad()),
+        now: M.incomeChange(current.acc, h, state.shared, abroad()),
+        breakEven: M.breakEvenShare(current.acc, h, abroad())
       };
     });
     var top = rows.reduce(function (m, r) { return Math.max(m, r.none, r.all); }, 1);
@@ -1194,7 +1331,7 @@ if (typeof module !== 'undefined') module.exports = AbundanceModel;
     var holder = $('map'), w = Math.max(280, holder.clientWidth), h = w < 560 ? 340 : 400;
     var left = 46, right = w - 14, top = 28, bottom = h - 40, small = w < 560;
     var x = linear(0, 2, left, right), y = linear(0, 1, bottom, top);
-    var hh = household(state.household), name = T.households[state.household].join(', ');
+    var hh = household(state.household), name = nameOf(state.household).join(', ');
     var svg = canvas(holder, w, h, fill(T.map_label, { household: name }));
     map = { svg: svg, w: w, x0: left, x1: right, y0: bottom, y1: top };
 
@@ -1203,8 +1340,8 @@ if (typeof module !== 'undefined') module.exports = AbundanceModel;
 
     // Income is linear in the shared part: change = none + (all - none) * shared at every pace.
     var known = grid.filter(function (g) { return g.acc; }).map(function (g) {
-      var none = M.incomeChange(g.acc, hh, 0);
-      return { pace: g.pace, none: none, slope: M.incomeChange(g.acc, hh, 1) - none };
+      var none = M.incomeChange(g.acc, hh, 0, abroad());
+      return { pace: g.pace, none: none, slope: M.incomeChange(g.acc, hh, 1, abroad()) - none };
     });
     var fine = [], i, j;
     for (i = 0; i + 1 < known.length; i++) {
@@ -1287,7 +1424,7 @@ if (typeof module !== 'undefined') module.exports = AbundanceModel;
       el(svg, 'text', { x: x(p.at[0]), y: y(p.at[1]), 'text-anchor': p.anchor, 'class': 'place' + (small ? ' halo' : '') }, p.text);
     });
 
-    el(svg, 'text', { x: 0, y: 12, 'class': 'sub' }, T.axis_shared);
+    el(svg, 'text', { x: 0, y: 12, 'class': 'sub' }, abroad() > 0 ? T.axis_shared_home : T.axis_shared);
     [0, 0.5, 1].forEach(function (v) {
       el(svg, 'text', { x: left - 7, y: y(v) + 4, 'text-anchor': 'end' }, percent(v));
     });
@@ -1301,9 +1438,11 @@ if (typeof module !== 'undefined') module.exports = AbundanceModel;
     el(svg, 'line', { x1: left, x2: x(state.pace), y1: y(state.shared), y2: y(state.shared), stroke: 'var(--ink)', 'stroke-width': 1, 'stroke-dasharray': '2 3' });
     el(svg, 'circle', { cx: x(state.pace), cy: y(state.shared), r: 8, fill: 'var(--ink)', stroke: 'var(--surface)', 'stroke-width': 2.5 });
 
-    var be = M.breakEvenShare(current.acc, hh);
-    $('verdict').textContent = fill(be === null ? T.verdict.never : (be === 0 ? T.verdict.no_loss : T.verdict.needs), {
-      household: name, share: be === null ? '' : percent(be), change: change(M.incomeChange(current.acc, hh, state.shared))
+    var be = M.breakEvenShare(current.acc, hh, abroad());
+    var needs = abroad() > 0 ? T.verdict.needs_home : T.verdict.needs;
+    $('verdict').textContent = fill(be === null ? T.verdict.never : (be === 0 ? T.verdict.no_loss : needs), {
+      household: name, share: be === null ? '' : percent(be),
+      change: change(M.incomeChange(current.acc, hh, state.shared, abroad()))
     });
   }
 
@@ -1356,6 +1495,7 @@ if (typeof module !== 'undefined') module.exports = AbundanceModel;
   $('reset').addEventListener('click', function () { fineGrid = true; set({ pinned: {} }); });
   $('pace').addEventListener('input', function (e) { set({ pace: Number(e.target.value) }); });
   $('shared').addEventListener('input', function (e) { set({ shared: Number(e.target.value) / 100 }); });
+  $('abroad').addEventListener('input', function (e) { set({ abroad: Number(e.target.value) / 100 }); });
   $('household').addEventListener('change', function (e) { set({ household: e.target.value }); });
   Array.prototype.forEach.call(document.querySelectorAll('.ticks button'), function (b) {
     b.addEventListener('click', function () {
@@ -1364,11 +1504,50 @@ if (typeof module !== 'undefined') module.exports = AbundanceModel;
       set(patch);
     });
   });
-  M.HOUSEHOLDS.forEach(function (h) {
-    var o = document.createElement('option');
-    o.value = h.key;
-    o.textContent = T.households[h.key].join(', ');
-    $('household').appendChild(o);
+
+  /* ---------- the country ---------- */
+
+  function drawInputs() {
+    var us = M.COUNTRIES.us, de = M.COUNTRIES.de;
+    function row(key, value) { return [T.inputs[key][0], value(us), value(de), T.inputs[key][1]]; }
+    table($('table-inputs'), T.inputs.head, [
+      row('cognitive', function (c) { return percent(c.cal.shareC); }),
+      row('labor_share', function (c) { return percent(c.cal.s_L); }),
+      row('capital', function (c) { return number(c.cal.s_K / c.cal.r_bar, 1); }),
+      row('jobless', function (c) { return percent(c.cal.U_bar, 1); }),
+      row('separations', function (c) { return percent(c.cal.qAnnual); }),
+      row('filling', function (c) { return percent(c.cal.piBar); }),
+      row('switching', function (c) { return number(c.cal.mu_bar, 2); }),
+      row('bottom50', function (c) { return percent(c.bottom50, 1); }),
+      row('top10', function (c) { return percent(c.top10); })
+    ]);
+  }
+  /* Everything that hangs on the country and on nothing else. The prose is switched by the style sheet. */
+  function enter(country) {
+    state.country = country;
+    root.dataset.country = country;
+    presets = published[country] || (published[country] = [0, 1, 2].map(function (p) { return M.run(p, {}, country); }));
+    if (!household(state.household)) state.household = 'knowledge_low';
+    $('household').textContent = '';
+    households().forEach(function (h) {
+      var o = document.createElement('option');
+      o.value = h.key;
+      o.textContent = nameOf(h.key).join(', ');
+      $('household').appendChild(o);
+    });
+    choices.forEach(function (b) { b.setAttribute('aria-pressed', String(b.value === country)); });
+    var other = $('other-language');
+    other.href = other.getAttribute('href').split('?')[0] + '?country=' + country;
+  }
+  var choices = Array.prototype.slice.call(document.querySelectorAll('.choice button'));
+  choices.forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (b.value === state.country) return;
+      enter(b.value);
+      fineGrid = true;
+      set({ pinned: state.pinned });
+      try { window.history.replaceState(null, '', '?country=' + b.value); } catch (e) { /* a local file */ }
+    });
   });
 
   function paceName() {
@@ -1385,11 +1564,14 @@ if (typeof module !== 'undefined') module.exports = AbundanceModel;
     $('shared').value = Math.round(100 * state.shared);
     $('shared').setAttribute('aria-valuetext', percent(state.shared));
     $('shared-out').textContent = percent(state.shared);
+    $('abroad').value = Math.round(100 * state.abroad);
+    $('abroad').setAttribute('aria-valuetext', percent(state.abroad));
+    $('abroad-out').textContent = percent(state.abroad);
     $('household').value = state.household;
     Array.prototype.forEach.call(document.querySelectorAll('.ticks button'), function (b) {
       b.setAttribute('aria-pressed', String(Math.abs(state[b.dataset.control] - Number(b.value)) < EPS));
     });
-    var s = M.scenarioAt(state.pace, state.pinned), dials = M.dialsOf(s.scenario, s.cal);
+    var s = M.scenarioAt(state.pace, state.pinned, state.country), dials = M.dialsOf(s.scenario, s.cal);
     Object.keys(DIALS).forEach(function (key) {
       var pinned = Object.prototype.hasOwnProperty.call(state.pinned, key);
       if (!pinned) $('dial-' + key).value = dials[key];
@@ -1404,7 +1586,7 @@ if (typeof module !== 'undefined') module.exports = AbundanceModel;
 
   function attempt(pace, pinned) {
     try {
-      var sim = M.run(pace, pinned);
+      var sim = M.run(pace, pinned, state.country);
       return { pace: pace, sim: sim, acc: M.accounts(sim) };
     } catch (e) {
       return { pace: pace, sim: null, acc: null };   // no equilibrium at these assumptions
@@ -1423,12 +1605,15 @@ if (typeof module !== 'undefined') module.exports = AbundanceModel;
     $('readout').textContent = fill(level(s.lnY, k) >= 0 ? T.readout : T.readout_less, {
       gdp: percent(Math.abs(level(s.lnY, k)), 1),
       labor: percent(current.sim.cal.s_L * Math.exp(s.lnSL[k])),
+      labor_before: percent(current.sim.cal.s_L),
       jobless: percent(rateC(s, k)),
       before: percent(rateC(s, 0))
     });
     $('pool').textContent = acc.pool <= 0.0005 ? T.pool_none : fill(T.pool, {
       pool: percent(acc.pool, 1), existing: percent(acc.pool_existing / acc.pool), fresh: percent(acc.pool_new / acc.pool)
-    });
+    }) + (abroad() > 0 ? ' ' + fill(T.pool_abroad, {
+      abroad: percent(abroad()), home: percent((1 - abroad()) * acc.pool, 1)
+    }) : '');
   }
 
   function render() {
@@ -1456,7 +1641,9 @@ if (typeof module !== 'undefined') module.exports = AbundanceModel;
     });
   }
 
-  presets = [0, 1, 2].map(function (p) { return M.run(p); });
+  var asked = /[?&]country=(us|de)\b/.exec(window.location.search);
+  enter(asked ? asked[1] : state.country);
+  drawInputs();
   computeGrid();
   render();
   var width = window.innerWidth;
